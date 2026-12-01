@@ -407,7 +407,8 @@ def triage_new_complaint(
     with _state_lock:
         if not state.ready:
             load_or_build_cache()
-        assert state.df is not None and state.embeddings is not None and state.centroids is not None
+        if state.df is None or state.embeddings is None or state.centroids is None:
+            raise RuntimeError("Analysis state is not initialized.")
         ensure_query_embedder_ready(state.df["complaint_text"].tolist(), state.embedding_mode)
 
         q_emb = embed_query(complaint_text, state.embedding_mode)

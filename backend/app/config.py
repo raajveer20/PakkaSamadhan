@@ -1,10 +1,26 @@
 import os
 from pathlib import Path
+import secrets
 from typing import List
 from dotenv import load_dotenv
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BACKEND_DIR / ".env")
+
+
+def _load_or_create_anon_salt(cache_dir: Path) -> str:
+    env_salt = os.getenv("ANON_SALT", "").strip()
+    if env_salt:
+        return env_salt
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    salt_file = cache_dir / ".anon_salt"
+    if salt_file.exists():
+        stored = salt_file.read_text(encoding="utf-8").strip()
+        if stored:
+            return stored
+    generated = secrets.token_hex(16)
+    salt_file.write_text(generated, encoding="utf-8")
+    return generated
 
 
 def _parse_allowed_origins() -> List[str]:
@@ -45,7 +61,7 @@ class Settings:
         "application/octet-stream",
         "",
     }
-    ANON_SALT: str = os.getenv("ANON_SALT", "pakkasamadhan-civic-privacy-v1")
+    ANON_SALT: str = _load_or_create_anon_salt(BACKEND_DIR / os.getenv("CACHE_DIR", "data/cache"))
 
     # Rate limits (requests per 60s sliding window)
     RATE_LIMIT_ENABLED: bool = os.getenv("RATE_LIMIT_ENABLED", "true").lower() != "false"

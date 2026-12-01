@@ -42,7 +42,7 @@ def sanitize_cell_text(value: str, max_len: int = 2000) -> str:
     cleaned = _CONTROL_CHAR_RE.sub("", str(value or "")).strip()
     if len(cleaned) > max_len:
         cleaned = cleaned[:max_len]
-    if cleaned.startswith(("=", "+", "@")):
+    if cleaned.startswith(("=", "+", "@")) or re.match(r"^-[^0-9]", cleaned):
         cleaned = "'" + cleaned
     return cleaned
 

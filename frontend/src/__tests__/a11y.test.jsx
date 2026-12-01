@@ -196,12 +196,39 @@ async function assertNoAxeViolations(container) {
 
 describe("PakkaSamadhan Accessibility & Keyboard Navigation", () => {
   beforeEach(() => {
+    window.HTMLCanvasElement.prototype.getContext = () => null;
     vi.spyOn(api, "getSummary").mockResolvedValue(MOCK_SUMMARY);
     vi.spyOn(api, "getClusters").mockResolvedValue(MOCK_CLUSTERS);
     vi.spyOn(api, "getClusterDetail").mockResolvedValue(MOCK_DETAIL);
     vi.spyOn(api, "getHotspots").mockResolvedValue(MOCK_HOTSPOTS);
     vi.spyOn(api, "getAlerts").mockResolvedValue(MOCK_ALERTS);
     vi.spyOn(api, "getDepartments").mockResolvedValue(MOCK_DEPTS);
+    vi.spyOn(api, "triageComplaint").mockResolvedValue({
+      matched_cluster_id: 0,
+      matched_cluster_label: "Water Pressure & Pump",
+      issue_title: "Recurring Low Water Pressure & Tri-Weekly Pump Failures",
+      category: "Water Supply",
+      department: "Water Works",
+      similarity_score: 0.88,
+      is_likely_repeat: true,
+      repeat_reasons: ["Matches high-recurrence cluster (72.1% repeat rate)"],
+      cluster_repeat_rate: 72.1,
+      root_cause: "Aging feeder pipeline leaks combined with booster pump failures.",
+      suggested_fix: "Replace starter relay and verify PSI.",
+      recommended_actions: ["Replace starter relay and verify PSI.", "Audit line valves."],
+      preventive_measures: ["Schedule 15-day preventive pump maintenance."],
+      similar_past_complaints: [
+        {
+          id: "GRV-00001",
+          complaint_text: "Paani bilkul nahi aa raha subah se",
+          ward: "Ward 04",
+          status: "reopened",
+          date_filed: "2026-11-20",
+          resolution_remark: "issue resolved",
+          similarity: 0.89,
+        },
+      ],
+    });
   });
 
   it("App shell has skip link, landmarks, aria-current, and passes axe", async () => {
@@ -298,5 +325,24 @@ describe("PakkaSamadhan Accessibility & Keyboard Navigation", () => {
     fireEvent.click(screen.getByRole("button", { name: /analyze & match root cause/i }));
     const alert = screen.getByRole("alert");
     expect(alert.textContent).toMatch(/at least 5 characters/i);
+  });
+
+  it("navigates across pages via sidebar buttons and completes triage workflow", async () => {
+    render(<App />);
+    await waitFor(() => expect(screen.getByText("1,500")).toBeTruthy());
+
+    const triageNav = screen.getByRole("button", { name: /new triage/i });
+    fireEvent.click(triageNav);
+    expect(triageNav.getAttribute("aria-current")).toBe("page");
+
+    const sampleBtn = screen.getByRole("button", { name: /low water pressure \(hinglish\)/i });
+    fireEvent.click(sampleBtn);
+    fireEvent.click(screen.getByRole("button", { name: /analyze & match root cause/i }));
+
+    await waitFor(() => expect(screen.getByText("Likely Repeat Complaint")).toBeTruthy());
+    fireEvent.click(screen.getByRole("button", { name: /open full cluster profile/i }));
+
+    await waitFor(() => expect(screen.getByText("Representative Complaints")).toBeTruthy());
+    expect(screen.getByRole("button", { name: /issue explorer/i }).getAttribute("aria-current")).toBe("page");
   });
 });

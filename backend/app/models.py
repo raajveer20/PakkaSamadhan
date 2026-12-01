@@ -1,6 +1,6 @@
 import re
 from typing import List, Optional
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 _CONTROL_CHAR_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 
@@ -197,6 +197,8 @@ class DepartmentsResponse(BaseModel):
 class TriageRequest(BaseModel):
     """Strict validated payload for incoming grievance triage."""
 
+    model_config = ConfigDict(extra="forbid")
+
     complaint_text: str = Field(..., min_length=5, max_length=2000)
     category: Optional[str] = Field(default=None, max_length=80)
     ward: Optional[str] = Field(default=None, max_length=60)
@@ -245,6 +247,8 @@ class TriageResponse(BaseModel):
 
 
 class ReanalyzeRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     use_seed: bool = False
 
 

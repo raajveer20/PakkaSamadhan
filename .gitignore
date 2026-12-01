@@ -19,6 +19,7 @@ frontend/dist/
 
 # Transient runtime data
 backend/data/active_complaints.csv
+backend/data/cache/.anon_salt
 
 # OS / Editor
 .DS_Store

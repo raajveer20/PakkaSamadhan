@@ -1285,28 +1285,11 @@
           "date_closed": "2026-10-27",
           "status": "closed",
           "resolution_remark": "checked and ok",
-          "citizen_id": "ANON-ab728d28",
+          "citizen_id": "ANON-a305083c",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
             "Repeat count (1)"
-          ]
-        },
-        {
-          "id": "GRV-00828",
-          "complaint_text": "Dark road near Station Road school after rain shower; lights were fixed last month and failed again.",
-          "category": "Streetlights",
-          "ward": "Ward 10",
-          "department": "Electrical Maintenance",
-          "date_filed": "2026-07-09",
-          "date_closed": "2026-07-21",
-          "status": "closed",
-          "resolution_remark": "rectified temporarily",
-          "citizen_id": "ANON-ca9aed9c",
-          "repeat_count": 2,
-          "is_repeat": true,
-          "repeat_reasons": [
-            "Repeat count (2)"
           ]
         },
         {
@@ -1319,7 +1302,39 @@
           "date_closed": "2026-06-15",
           "status": "closed",
           "resolution_remark": "resolved",
-          "citizen_id": "ANON-a8152213",
+          "citizen_id": "ANON-a53250f7",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-00828",
+          "complaint_text": "Dark road near Station Road school after rain shower; lights were fixed last month and failed again.",
+          "category": "Streetlights",
+          "ward": "Ward 10",
+          "department": "Electrical Maintenance",
+          "date_filed": "2026-07-09",
+          "date_closed": "2026-07-21",
+          "status": "closed",
+          "resolution_remark": "rectified temporarily",
+          "citizen_id": "ANON-45cb3a9b",
+          "repeat_count": 2,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Repeat count (2)"
+          ]
+        },
+        {
+          "id": "GRV-00598",
+          "complaint_text": "Damaged footpath slabs and uneven road edge near Model Town bus stop.",
+          "category": "Roads & Footpaths",
+          "ward": "Ward 11",
+          "department": "Public Works",
+          "date_filed": "2026-05-15",
+          "date_closed": null,
+          "status": "open",
+          "resolution_remark": "assigned to junior engineer",
+          "citizen_id": "ANON-a3f7e7de",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -1334,12 +1349,47 @@
           "date_closed": "2026-10-12",
           "status": "reopened",
           "resolution_remark": "matter closed",
-          "citizen_id": "ANON-32029de8",
+          "citizen_id": "ANON-b58503e8",
           "repeat_count": 3,
           "is_repeat": true,
           "repeat_reasons": [
             "Ticket reopened after closure",
             "Repeat count (3)"
+          ]
+        },
+        {
+          "id": "GRV-00669",
+          "complaint_text": "Moisture entering underground streetlight cable in Ward 10, causing frequent post-rain blackouts.",
+          "category": "Streetlights",
+          "ward": "Ward 10",
+          "department": "Electrical Maintenance",
+          "date_filed": "2026-05-31",
+          "date_closed": "2026-06-08",
+          "status": "closed",
+          "resolution_remark": "Deployed backup compactor truck and updated Monday/Thursday beat roster",
+          "citizen_id": "ANON-60de1ea2",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Repeat count (1)",
+            "Same citizen refiled within 30d"
+          ]
+        },
+        {
+          "id": "GRV-00702",
+          "complaint_text": "Dark road near Station Road school after rain shower; lights were fixed last month and failed again.",
+          "category": "Streetlights",
+          "ward": "Ward 10",
+          "department": "Electrical Maintenance",
+          "date_filed": "2026-06-12",
+          "date_closed": "2026-06-15",
+          "status": "closed",
+          "resolution_remark": "Completed biometric verification and pushed batch to treasury clearance",
+          "citizen_id": "ANON-816dd069",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Repeat count (1)"
           ]
         },
         {
@@ -1352,10 +1402,46 @@
           "date_closed": "2026-05-07",
           "status": "closed",
           "resolution_remark": "Replaced faulty submersible starter relay and pressure-tested feeder line",
-          "citizen_id": "ANON-dce8fa75",
+          "citizen_id": "ANON-5413b693",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
+        },
+        {
+          "id": "GRV-01029",
+          "complaint_text": "Dark road near Old Bus Stand school after rain shower; lights were fixed last month and failed again.",
+          "category": "Streetlights",
+          "ward": "Ward 10",
+          "department": "Electrical Maintenance",
+          "date_filed": "2026-08-27",
+          "date_closed": "2026-09-05",
+          "status": "closed",
+          "resolution_remark": "Completed biometric verification and pushed batch to treasury clearance",
+          "citizen_id": "ANON-4ea6d10b",
+          "repeat_count": 3,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Repeat count (3)",
+            "Same citizen refiled within 30d"
+          ]
+        },
+        {
+          "id": "GRV-00931",
+          "complaint_text": "Dark road near Ambedkar Park school after rain shower; lights were fixed last month and failed again.",
+          "category": "Streetlights",
+          "ward": "Ward 10",
+          "department": "Electrical Maintenance",
+          "date_filed": "2026-08-02",
+          "date_closed": "2026-08-08",
+          "status": "reopened",
+          "resolution_remark": "resolved",
+          "citizen_id": "ANON-43ac52b0",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)"
+          ]
         },
         {
           "id": "GRV-00988",
@@ -1367,28 +1453,13 @@
           "date_closed": "2026-08-26",
           "status": "reopened",
           "resolution_remark": "checked and ok",
-          "citizen_id": "ANON-7db1c2e5",
+          "citizen_id": "ANON-edaa37b9",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
             "Ticket reopened after closure",
             "Repeat count (1)"
           ]
-        },
-        {
-          "id": "GRV-01027",
-          "complaint_text": "Barish ke baad Ward 10 ki saari street lights band ho gayi hain, raat mein pura andhera hai.",
-          "category": "Streetlights",
-          "ward": "Ward 10",
-          "department": "Electrical Maintenance",
-          "date_filed": "2026-08-27",
-          "date_closed": "2026-09-04",
-          "status": "closed",
-          "resolution_remark": "checked and ok",
-          "citizen_id": "ANON-f7b82521",
-          "repeat_count": 0,
-          "is_repeat": false,
-          "repeat_reasons": []
         },
         {
           "id": "GRV-00999",
@@ -1400,7 +1471,7 @@
           "date_closed": "2026-09-02",
           "status": "reopened",
           "resolution_remark": "resolved",
-          "citizen_id": "ANON-ce84dea1",
+          "citizen_id": "ANON-5394adaa",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -1419,27 +1490,27 @@
           "date_closed": null,
           "status": "open",
           "resolution_remark": "assigned to junior engineer",
-          "citizen_id": "ANON-84e8d4a1",
+          "citizen_id": "ANON-961f8604",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
         },
         {
-          "id": "GRV-00669",
+          "id": "GRV-00878",
           "complaint_text": "Moisture entering underground streetlight cable in Ward 10, causing frequent post-rain blackouts.",
           "category": "Streetlights",
           "ward": "Ward 10",
           "department": "Electrical Maintenance",
-          "date_filed": "2026-05-31",
-          "date_closed": "2026-06-08",
-          "status": "closed",
-          "resolution_remark": "Deployed backup compactor truck and updated Monday/Thursday beat roster",
-          "citizen_id": "ANON-3b4e6e7c",
+          "date_filed": "2026-07-24",
+          "date_closed": "2026-07-27",
+          "status": "reopened",
+          "resolution_remark": "matter closed",
+          "citizen_id": "ANON-933514fe",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
-            "Repeat count (1)",
-            "Same citizen refiled within 30d"
+            "Ticket reopened after closure",
+            "Repeat count (1)"
           ]
         },
         {
@@ -1452,79 +1523,11 @@
           "date_closed": null,
           "status": "open",
           "resolution_remark": "assigned to junior engineer",
-          "citizen_id": "ANON-e040716b",
+          "citizen_id": "ANON-5306392b",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
             "Repeat count (1)"
-          ]
-        },
-        {
-          "id": "GRV-00702",
-          "complaint_text": "Dark road near Station Road school after rain shower; lights were fixed last month and failed again.",
-          "category": "Streetlights",
-          "ward": "Ward 10",
-          "department": "Electrical Maintenance",
-          "date_filed": "2026-06-12",
-          "date_closed": "2026-06-15",
-          "status": "closed",
-          "resolution_remark": "Completed biometric verification and pushed batch to treasury clearance",
-          "citizen_id": "ANON-e3601079",
-          "repeat_count": 1,
-          "is_repeat": true,
-          "repeat_reasons": [
-            "Repeat count (1)"
-          ]
-        },
-        {
-          "id": "GRV-00931",
-          "complaint_text": "Dark road near Ambedkar Park school after rain shower; lights were fixed last month and failed again.",
-          "category": "Streetlights",
-          "ward": "Ward 10",
-          "department": "Electrical Maintenance",
-          "date_filed": "2026-08-02",
-          "date_closed": "2026-08-08",
-          "status": "reopened",
-          "resolution_remark": "resolved",
-          "citizen_id": "ANON-5db3c0b8",
-          "repeat_count": 1,
-          "is_repeat": true,
-          "repeat_reasons": [
-            "Ticket reopened after closure",
-            "Repeat count (1)"
-          ]
-        },
-        {
-          "id": "GRV-00598",
-          "complaint_text": "Damaged footpath slabs and uneven road edge near Model Town bus stop.",
-          "category": "Roads & Footpaths",
-          "ward": "Ward 11",
-          "department": "Public Works",
-          "date_filed": "2026-05-15",
-          "date_closed": null,
-          "status": "open",
-          "resolution_remark": "assigned to junior engineer",
-          "citizen_id": "ANON-ae81bd2e",
-          "repeat_count": 0,
-          "is_repeat": false,
-          "repeat_reasons": []
-        },
-        {
-          "id": "GRV-01029",
-          "complaint_text": "Dark road near Old Bus Stand school after rain shower; lights were fixed last month and failed again.",
-          "category": "Streetlights",
-          "ward": "Ward 10",
-          "department": "Electrical Maintenance",
-          "date_filed": "2026-08-27",
-          "date_closed": "2026-09-05",
-          "status": "closed",
-          "resolution_remark": "Completed biometric verification and pushed batch to treasury clearance",
-          "citizen_id": "ANON-552bf669",
-          "repeat_count": 3,
-          "is_repeat": true,
-          "repeat_reasons": [
-            "Repeat count (3)",
-            "Same citizen refiled within 30d"
           ]
         }
       ]
@@ -1777,7 +1780,7 @@
           "date_closed": "2026-02-05",
           "status": "closed",
           "resolution_remark": "rectified temporarily",
-          "citizen_id": "ANON-380d255b",
+          "citizen_id": "ANON-bf8f5585",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -1792,7 +1795,7 @@
           "date_closed": "2026-02-17",
           "status": "reopened",
           "resolution_remark": "checked and ok",
-          "citizen_id": "ANON-82a711a6",
+          "citizen_id": "ANON-a758b9c2",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -1810,7 +1813,7 @@
           "date_closed": "2026-02-14",
           "status": "reopened",
           "resolution_remark": "checked and ok",
-          "citizen_id": "ANON-7d411115",
+          "citizen_id": "ANON-7c431281",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -1829,7 +1832,7 @@
           "date_closed": "2026-05-16",
           "status": "closed",
           "resolution_remark": "Milled damaged asphalt layer and laid hot-mix bitumen with side drain slope",
-          "citizen_id": "ANON-e84c99b8",
+          "citizen_id": "ANON-383a66d3",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -1844,7 +1847,7 @@
           "date_closed": "2026-05-27",
           "status": "reopened",
           "resolution_remark": "issue resolved",
-          "citizen_id": "ANON-b7c0b5c0",
+          "citizen_id": "ANON-3c654ade",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -1862,7 +1865,7 @@
           "date_closed": "2026-06-08",
           "status": "closed",
           "resolution_remark": "forwarded to department",
-          "citizen_id": "ANON-4b7077d4",
+          "citizen_id": "ANON-ddbe5c17",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -1877,7 +1880,7 @@
           "date_closed": "2026-05-15",
           "status": "reopened",
           "resolution_remark": "resolved",
-          "citizen_id": "ANON-6b6f76e9",
+          "citizen_id": "ANON-aac2d158",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -1895,7 +1898,7 @@
           "date_closed": "2026-08-17",
           "status": "reopened",
           "resolution_remark": "done",
-          "citizen_id": "ANON-fbcccba4",
+          "citizen_id": "ANON-a1c5e913",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -1913,7 +1916,7 @@
           "date_closed": "2026-11-20",
           "status": "closed",
           "resolution_remark": "Sealed underground junction box with waterproof resin and replaced MCB",
-          "citizen_id": "ANON-fc26feb4",
+          "citizen_id": "ANON-201ac6be",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -1928,7 +1931,7 @@
           "date_closed": "2026-10-19",
           "status": "closed",
           "resolution_remark": "Deployed backup compactor truck and updated Monday/Thursday beat roster",
-          "citizen_id": "ANON-4966b53f",
+          "citizen_id": "ANON-06cf21f7",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -1943,7 +1946,7 @@
           "date_closed": "2026-09-01",
           "status": "closed",
           "resolution_remark": "action taken",
-          "citizen_id": "ANON-73948262",
+          "citizen_id": "ANON-59943aa5",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -1958,7 +1961,7 @@
           "date_closed": "2026-10-26",
           "status": "closed",
           "resolution_remark": "attended by field staff",
-          "citizen_id": "ANON-48583aaa",
+          "citizen_id": "ANON-486440bc",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -1975,7 +1978,7 @@
           "date_closed": "2026-04-18",
           "status": "closed",
           "resolution_remark": "Deployed backup compactor truck and updated Monday/Thursday beat roster",
-          "citizen_id": "ANON-003339a4",
+          "citizen_id": "ANON-a40d5fe7",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -1992,7 +1995,7 @@
           "date_closed": "2026-02-22",
           "status": "closed",
           "resolution_remark": "forwarded to department",
-          "citizen_id": "ANON-e291a310",
+          "citizen_id": "ANON-be10d935",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -2007,7 +2010,7 @@
           "date_closed": "2026-11-26",
           "status": "closed",
           "resolution_remark": "Desilted 120m main sewer trunk with suction jetting unit and removed debris",
-          "citizen_id": "ANON-2ef048f9",
+          "citizen_id": "ANON-19f56f3d",
           "repeat_count": 2,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2261,7 +2264,7 @@
           "date_closed": "2026-01-03",
           "status": "reopened",
           "resolution_remark": "matter closed",
-          "citizen_id": "ANON-4cd73319",
+          "citizen_id": "ANON-585ab9ab",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2279,7 +2282,7 @@
           "date_closed": "2026-02-08",
           "status": "reopened",
           "resolution_remark": "resolved",
-          "citizen_id": "ANON-6ed10c58",
+          "citizen_id": "ANON-8970e1c6",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2297,7 +2300,7 @@
           "date_closed": "2026-03-28",
           "status": "closed",
           "resolution_remark": "issue resolved",
-          "citizen_id": "ANON-26c4de3f",
+          "citizen_id": "ANON-b384600f",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -2312,7 +2315,7 @@
           "date_closed": "2026-07-12",
           "status": "closed",
           "resolution_remark": "attended by field staff",
-          "citizen_id": "ANON-6143e6fc",
+          "citizen_id": "ANON-5916259e",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -2327,7 +2330,7 @@
           "date_closed": "2026-07-05",
           "status": "closed",
           "resolution_remark": "checked and ok",
-          "citizen_id": "ANON-6bc296d4",
+          "citizen_id": "ANON-bde40022",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2345,7 +2348,7 @@
           "date_closed": "2026-07-06",
           "status": "closed",
           "resolution_remark": "forwarded to department",
-          "citizen_id": "ANON-839989f4",
+          "citizen_id": "ANON-bc3af8e2",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -2360,7 +2363,7 @@
           "date_closed": "2026-05-20",
           "status": "reopened",
           "resolution_remark": "done",
-          "citizen_id": "ANON-ee76b5c3",
+          "citizen_id": "ANON-7b85e403",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2378,7 +2381,7 @@
           "date_closed": "2026-04-03",
           "status": "closed",
           "resolution_remark": "forwarded to department",
-          "citizen_id": "ANON-e49b08b3",
+          "citizen_id": "ANON-6654d0bb",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -2393,7 +2396,7 @@
           "date_closed": "2026-11-24",
           "status": "reopened",
           "resolution_remark": "action taken",
-          "citizen_id": "ANON-9c82a25a",
+          "citizen_id": "ANON-a814da9f",
           "repeat_count": 5,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2411,7 +2414,7 @@
           "date_closed": "2026-10-20",
           "status": "closed",
           "resolution_remark": "forwarded to department",
-          "citizen_id": "ANON-4bf7c9bc",
+          "citizen_id": "ANON-b4fcc081",
           "repeat_count": 2,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2428,7 +2431,7 @@
           "date_closed": "2026-10-05",
           "status": "reopened",
           "resolution_remark": "resolved",
-          "citizen_id": "ANON-1b244ff1",
+          "citizen_id": "ANON-d8a221d9",
           "repeat_count": 2,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2446,7 +2449,7 @@
           "date_closed": "2026-11-08",
           "status": "reopened",
           "resolution_remark": "forwarded to department",
-          "citizen_id": "ANON-d016948b",
+          "citizen_id": "ANON-d61a018d",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2464,7 +2467,7 @@
           "date_closed": "2026-10-11",
           "status": "reopened",
           "resolution_remark": "checked and ok",
-          "citizen_id": "ANON-daacd93a",
+          "citizen_id": "ANON-a2486a18",
           "repeat_count": 3,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2483,7 +2486,7 @@
           "date_closed": "2026-09-18",
           "status": "reopened",
           "resolution_remark": "resolved",
-          "citizen_id": "ANON-373a0220",
+          "citizen_id": "ANON-d2934730",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2501,7 +2504,7 @@
           "date_closed": "2026-08-01",
           "status": "closed",
           "resolution_remark": "rectified temporarily",
-          "citizen_id": "ANON-77db562a",
+          "citizen_id": "ANON-d86e90b5",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -2740,7 +2743,7 @@
           "date_closed": "2026-02-13",
           "status": "closed",
           "resolution_remark": "Installed new LED luminaire driver and tightened overhead neutral clamp",
-          "citizen_id": "ANON-7d50b0e7",
+          "citizen_id": "ANON-484f58fc",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -2755,7 +2758,7 @@
           "date_closed": "2026-01-21",
           "status": "reopened",
           "resolution_remark": "issue resolved",
-          "citizen_id": "ANON-bdc02403",
+          "citizen_id": "ANON-5a82ce54",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2773,7 +2776,7 @@
           "date_closed": null,
           "status": "open",
           "resolution_remark": "inspection scheduled",
-          "citizen_id": "ANON-257be7b5",
+          "citizen_id": "ANON-f96825dc",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -2788,7 +2791,7 @@
           "date_closed": null,
           "status": "open",
           "resolution_remark": "assigned to junior engineer",
-          "citizen_id": "ANON-dc48a47a",
+          "citizen_id": "ANON-eef96191",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -2803,7 +2806,7 @@
           "date_closed": null,
           "status": "open",
           "resolution_remark": "(none)",
-          "citizen_id": "ANON-aba26cec",
+          "citizen_id": "ANON-09d4be01",
           "repeat_count": 4,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2820,7 +2823,7 @@
           "date_closed": "2026-05-13",
           "status": "closed",
           "resolution_remark": "Balanced 3-phase transformer load and replaced burnt LT feeder fuse",
-          "citizen_id": "ANON-a6240be0",
+          "citizen_id": "ANON-e731ddfc",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2837,7 +2840,7 @@
           "date_closed": null,
           "status": "open",
           "resolution_remark": "(none)",
-          "citizen_id": "ANON-5423b184",
+          "citizen_id": "ANON-bc20c363",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -2852,7 +2855,7 @@
           "date_closed": "2026-04-28",
           "status": "closed",
           "resolution_remark": "Milled damaged asphalt layer and laid hot-mix bitumen with side drain slope",
-          "citizen_id": "ANON-f704f65f",
+          "citizen_id": "ANON-a10dba8d",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2869,7 +2872,7 @@
           "date_closed": "2026-09-05",
           "status": "reopened",
           "resolution_remark": "checked and ok",
-          "citizen_id": "ANON-50737ab7",
+          "citizen_id": "ANON-36261f85",
           "repeat_count": 3,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2887,7 +2890,7 @@
           "date_closed": "2026-07-31",
           "status": "reopened",
           "resolution_remark": "checked and ok",
-          "citizen_id": "ANON-839989f4",
+          "citizen_id": "ANON-bc3af8e2",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2905,7 +2908,7 @@
           "date_closed": "2026-09-22",
           "status": "reopened",
           "resolution_remark": "resolved",
-          "citizen_id": "ANON-a87ce221",
+          "citizen_id": "ANON-8e1b5eca",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2923,7 +2926,7 @@
           "date_closed": "2026-11-01",
           "status": "reopened",
           "resolution_remark": "forwarded to department",
-          "citizen_id": "ANON-64449f10",
+          "citizen_id": "ANON-3d1ae285",
           "repeat_count": 2,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2941,7 +2944,7 @@
           "date_closed": "2026-02-08",
           "status": "reopened",
           "resolution_remark": "matter closed",
-          "citizen_id": "ANON-80fad25a",
+          "citizen_id": "ANON-7661a634",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2959,7 +2962,7 @@
           "date_closed": "2026-03-01",
           "status": "reopened",
           "resolution_remark": "matter closed",
-          "citizen_id": "ANON-0a238472",
+          "citizen_id": "ANON-3295fea6",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2977,7 +2980,7 @@
           "date_closed": "2026-01-22",
           "status": "reopened",
           "resolution_remark": "attended by field staff",
-          "citizen_id": "ANON-5bc3f1fd",
+          "citizen_id": "ANON-4555d71c",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3200,7 +3203,7 @@
           "date_closed": null,
           "status": "open",
           "resolution_remark": "assigned to junior engineer",
-          "citizen_id": "ANON-42ac8ce8",
+          "citizen_id": "ANON-0d480481",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -3215,7 +3218,7 @@
           "date_closed": "2026-01-27",
           "status": "closed",
           "resolution_remark": "checked and ok",
-          "citizen_id": "ANON-e15aa695",
+          "citizen_id": "ANON-7d486dc3",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -3230,7 +3233,7 @@
           "date_closed": "2026-01-29",
           "status": "closed",
           "resolution_remark": "resolved",
-          "citizen_id": "ANON-3c18468a",
+          "citizen_id": "ANON-d290de64",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -3245,7 +3248,7 @@
           "date_closed": "2026-04-18",
           "status": "reopened",
           "resolution_remark": "attended by field staff",
-          "citizen_id": "ANON-820da72b",
+          "citizen_id": "ANON-e1def878",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3263,7 +3266,7 @@
           "date_closed": "2026-04-19",
           "status": "closed",
           "resolution_remark": "forwarded to department",
-          "citizen_id": "ANON-d747e37b",
+          "citizen_id": "ANON-975b8c8e",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -3278,7 +3281,7 @@
           "date_closed": "2026-05-30",
           "status": "closed",
           "resolution_remark": "checked and ok",
-          "citizen_id": "ANON-4dc8436a",
+          "citizen_id": "ANON-57691fc8",
           "repeat_count": 2,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3295,7 +3298,7 @@
           "date_closed": "2026-08-07",
           "status": "reopened",
           "resolution_remark": "forwarded to department",
-          "citizen_id": "ANON-98157fc4",
+          "citizen_id": "ANON-47e6199e",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3313,7 +3316,7 @@
           "date_closed": "2026-07-06",
           "status": "closed",
           "resolution_remark": "action taken",
-          "citizen_id": "ANON-8cfae0a3",
+          "citizen_id": "ANON-039857d3",
           "repeat_count": 2,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3330,7 +3333,7 @@
           "date_closed": "2026-06-19",
           "status": "closed",
           "resolution_remark": "forwarded to department",
-          "citizen_id": "ANON-634d43d6",
+          "citizen_id": "ANON-ba060dd6",
           "repeat_count": 3,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3347,7 +3350,7 @@
           "date_closed": "2026-06-24",
           "status": "reopened",
           "resolution_remark": "matter closed",
-          "citizen_id": "ANON-dfc21b76",
+          "citizen_id": "ANON-7bc25f55",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3365,7 +3368,7 @@
           "date_closed": null,
           "status": "open",
           "resolution_remark": "assigned to junior engineer",
-          "citizen_id": "ANON-5733fbe2",
+          "citizen_id": "ANON-a478a5ce",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -3380,7 +3383,7 @@
           "date_closed": "2026-05-31",
           "status": "closed",
           "resolution_remark": "matter closed",
-          "citizen_id": "ANON-820da72b",
+          "citizen_id": "ANON-e1def878",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3397,7 +3400,7 @@
           "date_closed": "2026-06-07",
           "status": "closed",
           "resolution_remark": "Sealed underground junction box with waterproof resin and replaced MCB",
-          "citizen_id": "ANON-d619fe18",
+          "citizen_id": "ANON-7a48488c",
           "repeat_count": 9,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3415,7 +3418,7 @@
           "date_closed": "2026-05-09",
           "status": "closed",
           "resolution_remark": "matter closed",
-          "citizen_id": "ANON-4d516793",
+          "citizen_id": "ANON-7236ff1b",
           "repeat_count": 4,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3432,7 +3435,7 @@
           "date_closed": "2026-05-09",
           "status": "closed",
           "resolution_remark": "checked and ok",
-          "citizen_id": "ANON-3c18468a",
+          "citizen_id": "ANON-d290de64",
           "repeat_count": 2,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3697,7 +3700,7 @@
           "date_closed": "2026-01-23",
           "status": "reopened",
           "resolution_remark": "issue resolved",
-          "citizen_id": "ANON-a373d59b",
+          "citizen_id": "ANON-96c30366",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3715,7 +3718,7 @@
           "date_closed": "2026-02-21",
           "status": "closed",
           "resolution_remark": "checked and ok",
-          "citizen_id": "ANON-d619fe18",
+          "citizen_id": "ANON-7a48488c",
           "repeat_count": 3,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3733,7 +3736,7 @@
           "date_closed": "2026-01-24",
           "status": "closed",
           "resolution_remark": "rectified temporarily",
-          "citizen_id": "ANON-e22b4174",
+          "citizen_id": "ANON-8f1522ca",
           "repeat_count": 2,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3750,7 +3753,7 @@
           "date_closed": "2026-03-28",
           "status": "reopened",
           "resolution_remark": "matter closed",
-          "citizen_id": "ANON-4085afd3",
+          "citizen_id": "ANON-5975342a",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3768,7 +3771,7 @@
           "date_closed": "2026-06-05",
           "status": "reopened",
           "resolution_remark": "action taken",
-          "citizen_id": "ANON-b1be68f4",
+          "citizen_id": "ANON-e7e54d12",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3786,7 +3789,7 @@
           "date_closed": "2026-05-24",
           "status": "closed",
           "resolution_remark": "matter closed",
-          "citizen_id": "ANON-4d516793",
+          "citizen_id": "ANON-7236ff1b",
           "repeat_count": 5,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3804,7 +3807,7 @@
           "date_closed": "2026-04-15",
           "status": "closed",
           "resolution_remark": "action taken",
-          "citizen_id": "ANON-4e79311d",
+          "citizen_id": "ANON-49e8b12a",
           "repeat_count": 2,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3821,7 +3824,7 @@
           "date_closed": "2026-04-01",
           "status": "reopened",
           "resolution_remark": "issue resolved",
-          "citizen_id": "ANON-c3e36c19",
+          "citizen_id": "ANON-8c97ec91",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3839,7 +3842,7 @@
           "date_closed": "2026-06-16",
           "status": "closed",
           "resolution_remark": "action taken",
-          "citizen_id": "ANON-b99edbf1",
+          "citizen_id": "ANON-3ee76910",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -3854,7 +3857,7 @@
           "date_closed": "2026-10-25",
           "status": "closed",
           "resolution_remark": "matter closed",
-          "citizen_id": "ANON-68d3aacf",
+          "citizen_id": "ANON-a25ecfee",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3871,7 +3874,7 @@
           "date_closed": "2026-10-31",
           "status": "closed",
           "resolution_remark": "rectified temporarily",
-          "citizen_id": "ANON-6a657117",
+          "citizen_id": "ANON-cbb55261",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -3886,7 +3889,7 @@
           "date_closed": "2026-11-16",
           "status": "reopened",
           "resolution_remark": "matter closed",
-          "citizen_id": "ANON-42ac8ce8",
+          "citizen_id": "ANON-0d480481",
           "repeat_count": 4,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3904,7 +3907,7 @@
           "date_closed": "2026-09-06",
           "status": "reopened",
           "resolution_remark": "done",
-          "citizen_id": "ANON-a84b6389",
+          "citizen_id": "ANON-113cc0fb",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3922,7 +3925,7 @@
           "date_closed": "2026-09-17",
           "status": "reopened",
           "resolution_remark": "action taken",
-          "citizen_id": "ANON-20f3641f",
+          "citizen_id": "ANON-c435df81",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3940,7 +3943,7 @@
           "date_closed": "2026-10-10",
           "status": "reopened",
           "resolution_remark": "done",
-          "citizen_id": "ANON-8f29db68",
+          "citizen_id": "ANON-cc702f05",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -4185,7 +4188,7 @@
           "date_closed": "2025-12-07",
           "status": "reopened",
           "resolution_remark": "resolved",
-          "citizen_id": "ANON-8a09a858",
+          "citizen_id": "ANON-8c836beb",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -4203,7 +4206,7 @@
           "date_closed": null,
           "status": "open",
           "resolution_remark": "inspection scheduled",
-          "citizen_id": "ANON-f9222ed7",
+          "citizen_id": "ANON-c59988ff",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -4218,7 +4221,7 @@
           "date_closed": null,
           "status": "open",
           "resolution_remark": "inspection scheduled",
-          "citizen_id": "ANON-75bbe886",
+          "citizen_id": "ANON-978db296",
           "repeat_count": 11,
           "is_repeat": true,
           "repeat_reasons": [
@@ -4235,7 +4238,7 @@
           "date_closed": "2026-05-25",
           "status": "closed",
           "resolution_remark": "resolved",
-          "citizen_id": "ANON-3943be32",
+          "citizen_id": "ANON-fc3ce562",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -4253,7 +4256,7 @@
           "date_closed": "2026-11-17",
           "status": "reopened",
           "resolution_remark": "checked and ok",
-          "citizen_id": "ANON-820da72b",
+          "citizen_id": "ANON-e1def878",
           "repeat_count": 3,
           "is_repeat": true,
           "repeat_reasons": [
@@ -4271,7 +4274,7 @@
           "date_closed": "2026-11-19",
           "status": "closed",
           "resolution_remark": "matter closed",
-          "citizen_id": "ANON-3209be38",
+          "citizen_id": "ANON-f868bf77",
           "repeat_count": 4,
           "is_repeat": true,
           "repeat_reasons": [
@@ -4288,7 +4291,7 @@
           "date_closed": "2026-04-01",
           "status": "reopened",
           "resolution_remark": "rectified temporarily",
-          "citizen_id": "ANON-b06caca5",
+          "citizen_id": "ANON-4c0e01d9",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -4306,7 +4309,7 @@
           "date_closed": "2025-12-15",
           "status": "closed",
           "resolution_remark": "Replaced faulty submersible starter relay and pressure-tested feeder line",
-          "citizen_id": "ANON-634d43d6",
+          "citizen_id": "ANON-ba060dd6",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -4321,7 +4324,7 @@
           "date_closed": "2026-09-18",
           "status": "reopened",
           "resolution_remark": "resolved",
-          "citizen_id": "ANON-abd878f6",
+          "citizen_id": "ANON-f76571f2",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -4339,7 +4342,7 @@
           "date_closed": "2026-05-09",
           "status": "closed",
           "resolution_remark": "Deployed backup compactor truck and updated Monday/Thursday beat roster",
-          "citizen_id": "ANON-a39a7fa1",
+          "citizen_id": "ANON-6aeeb972",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -4354,7 +4357,7 @@
           "date_closed": "2026-03-09",
           "status": "closed",
           "resolution_remark": "action taken",
-          "citizen_id": "ANON-333af6f8",
+          "citizen_id": "ANON-5afc5840",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -4369,7 +4372,7 @@
           "date_closed": "2026-05-13",
           "status": "reopened",
           "resolution_remark": "attended by field staff",
-          "citizen_id": "ANON-d918fe51",
+          "citizen_id": "ANON-0d9f216a",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -4387,7 +4390,7 @@
           "date_closed": "2026-03-30",
           "status": "closed",
           "resolution_remark": "issue resolved",
-          "citizen_id": "ANON-8a795387",
+          "citizen_id": "ANON-2849d022",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -4402,7 +4405,7 @@
           "date_closed": "2025-12-17",
           "status": "reopened",
           "resolution_remark": "checked and ok",
-          "citizen_id": "ANON-8dbd5ee7",
+          "citizen_id": "ANON-cd6fdcd2",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -4420,7 +4423,7 @@
           "date_closed": "2026-05-15",
           "status": "closed",
           "resolution_remark": "resolved",
-          "citizen_id": "ANON-16f62dfd",
+          "citizen_id": "ANON-049d495d",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -4675,7 +4678,7 @@
           "date_closed": null,
           "status": "open",
           "resolution_remark": "(none)",
-          "citizen_id": "ANON-8f90a81c",
+          "citizen_id": "ANON-e9a9477d",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -4690,7 +4693,7 @@
           "date_closed": "2026-01-18",
           "status": "reopened",
           "resolution_remark": "rectified temporarily",
-          "citizen_id": "ANON-be14c205",
+          "citizen_id": "ANON-00f8457a",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -4708,7 +4711,7 @@
           "date_closed": null,
           "status": "open",
           "resolution_remark": "inspection scheduled",
-          "citizen_id": "ANON-a2fa96b9",
+          "citizen_id": "ANON-f22fdb81",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -4723,7 +4726,7 @@
           "date_closed": "2026-02-20",
           "status": "closed",
           "resolution_remark": "Balanced 3-phase transformer load and replaced burnt LT feeder fuse",
-          "citizen_id": "ANON-dbb18c8f",
+          "citizen_id": "ANON-7b82c011",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -4738,7 +4741,7 @@
           "date_closed": "2026-04-23",
           "status": "closed",
           "resolution_remark": "Balanced 3-phase transformer load and replaced burnt LT feeder fuse",
-          "citizen_id": "ANON-50f612b1",
+          "citizen_id": "ANON-6264c169",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -4753,7 +4756,7 @@
           "date_closed": "2026-05-18",
           "status": "closed",
           "resolution_remark": "issue resolved",
-          "citizen_id": "ANON-903e82a7",
+          "citizen_id": "ANON-bee0e49e",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -4768,7 +4771,7 @@
           "date_closed": null,
           "status": "open",
           "resolution_remark": "assigned to junior engineer",
-          "citizen_id": "ANON-78276cf5",
+          "citizen_id": "ANON-9ae4c1a8",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -4783,7 +4786,7 @@
           "date_closed": "2026-03-25",
           "status": "reopened",
           "resolution_remark": "forwarded to department",
-          "citizen_id": "ANON-883c1e12",
+          "citizen_id": "ANON-f8ac0fc4",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -4801,7 +4804,7 @@
           "date_closed": "2026-06-11",
           "status": "closed",
           "resolution_remark": "forwarded to department",
-          "citizen_id": "ANON-57241c1b",
+          "citizen_id": "ANON-6e1db59a",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -4816,7 +4819,7 @@
           "date_closed": null,
           "status": "open",
           "resolution_remark": "(none)",
-          "citizen_id": "ANON-4d040536",
+          "citizen_id": "ANON-e52a852b",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -4831,7 +4834,7 @@
           "date_closed": "2026-08-01",
           "status": "closed",
           "resolution_remark": "issue resolved",
-          "citizen_id": "ANON-6d00b208",
+          "citizen_id": "ANON-3c525ca7",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -4848,7 +4851,7 @@
           "date_closed": "2026-11-06",
           "status": "closed",
           "resolution_remark": "checked and ok",
-          "citizen_id": "ANON-cbbb959f",
+          "citizen_id": "ANON-619f0b98",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -4865,7 +4868,7 @@
           "date_closed": null,
           "status": "open",
           "resolution_remark": "assigned to junior engineer",
-          "citizen_id": "ANON-d66d69d4",
+          "citizen_id": "ANON-76174321",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -4882,7 +4885,7 @@
           "date_closed": "2026-08-17",
           "status": "reopened",
           "resolution_remark": "rectified temporarily",
-          "citizen_id": "ANON-53501e3f",
+          "citizen_id": "ANON-80a12e6e",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -4900,7 +4903,7 @@
           "date_closed": "2026-08-01",
           "status": "closed",
           "resolution_remark": "checked and ok",
-          "citizen_id": "ANON-a4aa2d78",
+          "citizen_id": "ANON-dd6ecc58",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -5135,7 +5138,7 @@
           "date_closed": "2025-12-25",
           "status": "closed",
           "resolution_remark": "Milled damaged asphalt layer and laid hot-mix bitumen with side drain slope",
-          "citizen_id": "ANON-8a169aa6",
+          "citizen_id": "ANON-28383e66",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -5150,7 +5153,7 @@
           "date_closed": null,
           "status": "open",
           "resolution_remark": "(none)",
-          "citizen_id": "ANON-20f297f2",
+          "citizen_id": "ANON-9ce56b82",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -5165,7 +5168,7 @@
           "date_closed": "2026-05-03",
           "status": "closed",
           "resolution_remark": "issue resolved",
-          "citizen_id": "ANON-dbb18c8f",
+          "citizen_id": "ANON-7b82c011",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -5180,7 +5183,7 @@
           "date_closed": "2026-04-10",
           "status": "closed",
           "resolution_remark": "Desilted 120m main sewer trunk with suction jetting unit and removed debris",
-          "citizen_id": "ANON-8a795387",
+          "citizen_id": "ANON-2849d022",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -5195,7 +5198,7 @@
           "date_closed": "2026-07-09",
           "status": "closed",
           "resolution_remark": "issue resolved",
-          "citizen_id": "ANON-a39a7fa1",
+          "citizen_id": "ANON-6aeeb972",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -5210,7 +5213,7 @@
           "date_closed": "2026-08-01",
           "status": "closed",
           "resolution_remark": "rectified temporarily",
-          "citizen_id": "ANON-3d70d0d6",
+          "citizen_id": "ANON-6c96003f",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -5227,7 +5230,7 @@
           "date_closed": "2026-06-13",
           "status": "closed",
           "resolution_remark": "Balanced 3-phase transformer load and replaced burnt LT feeder fuse",
-          "citizen_id": "ANON-d997e73b",
+          "citizen_id": "ANON-a0ae317f",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -5242,7 +5245,7 @@
           "date_closed": "2026-06-14",
           "status": "closed",
           "resolution_remark": "Completed biometric verification and pushed batch to treasury clearance",
-          "citizen_id": "ANON-0d06bacd",
+          "citizen_id": "ANON-0ee35da4",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -5257,7 +5260,7 @@
           "date_closed": "2026-11-30",
           "status": "closed",
           "resolution_remark": "Completed biometric verification and pushed batch to treasury clearance",
-          "citizen_id": "ANON-ff57474f",
+          "citizen_id": "ANON-9a0732f4",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -5272,7 +5275,7 @@
           "date_closed": "2026-03-05",
           "status": "reopened",
           "resolution_remark": "rectified temporarily",
-          "citizen_id": "ANON-bbe19648",
+          "citizen_id": "ANON-bdc1c064",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -5290,7 +5293,7 @@
           "date_closed": "2026-07-19",
           "status": "reopened",
           "resolution_remark": "resolved",
-          "citizen_id": "ANON-2df0acb5",
+          "citizen_id": "ANON-4b83f6b2",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -5308,7 +5311,7 @@
           "date_closed": null,
           "status": "open",
           "resolution_remark": "assigned to junior engineer",
-          "citizen_id": "ANON-ecd8aef4",
+          "citizen_id": "ANON-5885ba8c",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -5323,7 +5326,7 @@
           "date_closed": "2026-04-28",
           "status": "reopened",
           "resolution_remark": "done",
-          "citizen_id": "ANON-bbd50d0f",
+          "citizen_id": "ANON-15bfa99e",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -5341,7 +5344,7 @@
           "date_closed": "2026-09-02",
           "status": "closed",
           "resolution_remark": "Replaced faulty submersible starter relay and pressure-tested feeder line",
-          "citizen_id": "ANON-380d255b",
+          "citizen_id": "ANON-bf8f5585",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -5358,7 +5361,7 @@
           "date_closed": null,
           "status": "open",
           "resolution_remark": "(none)",
-          "citizen_id": "ANON-ce84dea1",
+          "citizen_id": "ANON-5394adaa",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []

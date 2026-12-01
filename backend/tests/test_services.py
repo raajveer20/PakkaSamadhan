@@ -1,3 +1,4 @@
+from unittest.mock import patch
 import pandas as pd
 import pytest
 
@@ -5,6 +6,7 @@ from app.rate_limit import SlidingWindowRateLimiter
 from services.alert_service import detect_early_warning_alerts
 from services.data_service import mask_citizen_id, normalize_dataframe, sanitize_cell_text
 from services.repeat_service import detect_repeats_and_quality, is_shallow_remark
+from services.rootcause_service import analyze_cluster_root_causes
 
 
 def test_mask_citizen_id_anonymizes_deterministically():
@@ -22,6 +24,7 @@ def test_mask_citizen_id_anonymizes_deterministically():
 def test_sanitize_cell_text_blocks_formula_injection_and_control_chars():
     assert sanitize_cell_text("=CMD|'/C calc'!A0") == "'=CMD|'/C calc'!A0"
     assert sanitize_cell_text("+1+1") == "'+1+1"
+    assert sanitize_cell_text("-CMD") == "'-CMD"
     assert sanitize_cell_text("@SUM(A1:A2)") == "'@SUM(A1:A2)"
     assert sanitize_cell_text("Water\x00 issue\x07") == "Water issue"
     assert len(sanitize_cell_text("a" * 3000, max_len=200)) == 200
@@ -93,4 +96,33 @@ def test_sliding_window_rate_limiter_enforces_limit_and_reset():
     assert retry_after >= 1
     limiter.reset()
     assert limiter.check("127.0.0.1", "triage", 2) == (True, 0)
+
+
+def test_rootcause_rule_based_and_gemini_fallback():
+    df = normalize_dataframe(
+        pd.DataFrame(
+            [
+                {
+                    "id": "R-1",
+                    "complaint_text": "Very low water pressure and pump failure in Ward 04",
+                    "ward": "Ward 04",
+                    "department": "Water Works",
+                    "date_filed": "2026-10-01",
+                    "status": "reopened",
+                    "resolution_remark": "issue resolved",
+                    "citizen_id": "CIT-1",
+                    "repeat_count": 1,
+                }
+            ]
+        )
+    )
+    df["cluster_id"] = [0]
+    df["is_repeat"] = [True]
+    df["is_shallow_closure"] = [True]
+
+    with patch("services.rootcause_service.settings.GEMINI_API_KEY", ""):
+        res, mode = analyze_cluster_root_causes(df, {0: "Water Pressure & Pump"})
+    assert mode == "rule_based"
+    assert "Pump" in res[0]["issue_title"]
+    assert len(res[0]["recommended_actions"]) >= 2
 

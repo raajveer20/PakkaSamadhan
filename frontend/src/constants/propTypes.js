@@ -132,3 +132,68 @@ export const DepartmentMetricShape = PropTypes.shape({
 export const DepartmentsDataShape = PropTypes.shape({
   departments: PropTypes.arrayOf(DepartmentMetricShape).isRequired,
 });
+
+export const ComplaintSampleShape = PropTypes.shape({
+  id: PropTypes.string.isRequired,
+  complaint_text: PropTypes.string.isRequired,
+  category: PropTypes.string.isRequired,
+  ward: PropTypes.string.isRequired,
+  department: PropTypes.string.isRequired,
+  date_filed: PropTypes.string.isRequired,
+  date_closed: PropTypes.string,
+  status: PropTypes.string.isRequired,
+  resolution_remark: PropTypes.string.isRequired,
+  citizen_id: PropTypes.string.isRequired,
+  repeat_count: PropTypes.number.isRequired,
+  is_repeat: PropTypes.bool,
+  repeat_reasons: PropTypes.arrayOf(PropTypes.string),
+});
+
+export const ClusterDetailShape = PropTypes.shape({
+  id: PropTypes.number.isRequired,
+  label: PropTypes.string.isRequired,
+  issue_title: PropTypes.string.isRequired,
+  category: PropTypes.string.isRequired,
+  count: PropTypes.number.isRequired,
+  repeat_count: PropTypes.number.isRequired,
+  repeat_rate: PropTypes.number.isRequired,
+  reopen_rate: PropTypes.number.isRequired,
+  shallow_closure_rate: PropTypes.number.isRequired,
+  root_cause: PropTypes.string.isRequired,
+  evidence: PropTypes.arrayOf(PropTypes.string).isRequired,
+  confidence: PropTypes.string.isRequired,
+  severity: PropTypes.string.isRequired,
+  affected_wards: PropTypes.arrayOf(PropTypes.string).isRequired,
+  top_departments: PropTypes.arrayOf(PropTypes.string).isRequired,
+  recommended_actions: PropTypes.arrayOf(PropTypes.string).isRequired,
+  preventive_measures: PropTypes.arrayOf(PropTypes.string).isRequired,
+  timeline: PropTypes.arrayOf(TrendPointShape).isRequired,
+  sample_complaints: PropTypes.arrayOf(ComplaintSampleShape).isRequired,
+});
+
+export const TriageResultShape = PropTypes.shape({
+  matched_cluster_id: PropTypes.number.isRequired,
+  matched_cluster_label: PropTypes.string.isRequired,
+  issue_title: PropTypes.string.isRequired,
+  category: PropTypes.string.isRequired,
+  department: PropTypes.string.isRequired,
+  similarity_score: PropTypes.number.isRequired,
+  is_likely_repeat: PropTypes.bool.isRequired,
+  repeat_reasons: PropTypes.arrayOf(PropTypes.string).isRequired,
+  cluster_repeat_rate: PropTypes.number.isRequired,
+  root_cause: PropTypes.string.isRequired,
+  suggested_fix: PropTypes.string.isRequired,
+  recommended_actions: PropTypes.arrayOf(PropTypes.string).isRequired,
+  preventive_measures: PropTypes.arrayOf(PropTypes.string).isRequired,
+  similar_past_complaints: PropTypes.arrayOf(
+    PropTypes.shape({
+      id: PropTypes.string.isRequired,
+      complaint_text: PropTypes.string.isRequired,
+      ward: PropTypes.string.isRequired,
+      status: PropTypes.string.isRequired,
+      date_filed: PropTypes.string.isRequired,
+      resolution_remark: PropTypes.string.isRequired,
+      similarity: PropTypes.number.isRequired,
+    })
+  ).isRequired,
+});

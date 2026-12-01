@@ -56,6 +56,8 @@ def test_security_headers_and_cors_restricted(api_client: httpx.Client):
     assert resp.headers.get("referrer-policy") == "strict-origin-when-cross-origin"
     assert "content-security-policy" in resp.headers
     assert "permissions-policy" in resp.headers
+    assert resp.headers.get("cross-origin-opener-policy") == "same-origin"
+    assert resp.headers.get("cross-origin-resource-policy") == "same-origin"
     assert "access-control-allow-origin" not in resp.headers
 
     ok_cors = api_client.get("/api/health", headers={"Origin": "http://localhost:5173"})
@@ -92,6 +94,15 @@ def test_triage_validation_and_matching(api_client: httpx.Client):
         json={"complaint_text": "Water pressure very low", "citizen_id": "<script>alert(1)</script>"},
     )
     assert bad_cid.status_code == 422
+
+    extra_field = api_client.post(
+        "/api/triage",
+        json={"complaint_text": "Water pressure very low", "unexpected": "drop"},
+    )
+    assert extra_field.status_code == 422
+
+    bad_reanalyze = api_client.post("/api/reanalyze", json={"use_seed": False, "unknown": 1})
+    assert bad_reanalyze.status_code == 422
 
     good = api_client.post(
         "/api/triage",

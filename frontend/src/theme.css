@@ -23,8 +23,8 @@
   --text-inverse: #ffffff;        /* Fill in: text on primary accent buttons */
 
   /* Borders & Dividers */
-  --border-subtle: #e2e2e2;       /* Fill in: card & table dividers */
-  --border-strong: #b8b8b8;       /* Fill in: focused inputs & active borders */
+  --border-subtle: #949494;       /* Fill in: card & table dividers (>=3:1 vs #fff) */
+  --border-strong: #767676;       /* Fill in: focused inputs & active borders (>=4.5:1 vs #fff) */
 
   /* Interactive Accent */
   --accent-primary: #1f1f1f;      /* Fill in: primary action & active nav color */
@@ -76,8 +76,8 @@
 
   /* Charts (Recharts) */
   --chart-1: #1f1f1f;             /* Fill in: primary chart series */
-  --chart-2: #6e6e6e;             /* Fill in: secondary chart series */
-  --chart-3: #ababab;             /* Fill in: tertiary / baseline series */
+  --chart-2: #595959;             /* Fill in: secondary chart series */
+  --chart-3: #8a8a8a;             /* Fill in: tertiary / baseline series (>=3:1 vs #fff) */
   --chart-grid: #e5e5e5;          /* Fill in: chart gridlines */
   --chart-axis: #737373;          /* Fill in: chart axis labels */
   --chart-tooltip-bg: #ffffff;    /* Fill in: chart tooltip background */

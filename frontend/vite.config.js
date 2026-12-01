@@ -12,6 +12,17 @@ export default defineConfig({
       },
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          "react-vendor": ["react", "react-dom", "prop-types", "lucide-react"],
+          recharts: ["recharts"],
+          leaflet: ["leaflet"],
+        },
+      },
+    },
+  },
   test: {
     environment: "jsdom",
     globals: true,
