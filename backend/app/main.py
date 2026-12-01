@@ -1,8 +1,11 @@
 from contextlib import asynccontextmanager
 import io
+from pathlib import Path
 import pandas as pd
 from fastapi import FastAPI, HTTPException, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.config import settings
 from app.models import (
@@ -48,6 +51,9 @@ app.add_middleware(
 )
 
 
+FRONTEND_DIST = Path(__file__).resolve().parent.parent.parent / "frontend" / "dist"
+
+
 def _ensure_ready():
     if not state.ready:
         load_or_build_cache()
@@ -56,6 +62,9 @@ def _ensure_ready():
 @app.get("/")
 def root():
     _ensure_ready()
+    index_file = FRONTEND_DIST / "index.html"
+    if index_file.exists():
+        return FileResponse(index_file)
     return {
         "service": "PakkaSamadhan API",
         "status": "ok",
@@ -173,4 +182,23 @@ def post_reanalyze(req: ReanalyzeRequest | None = None):
         "clusters_found": st.summary["recurring_issues_count"],
         "alerts_triggered": st.summary["open_alerts_count"],
     }
+
+
+if (FRONTEND_DIST / "assets").exists():
+    app.mount("/assets", StaticFiles(directory=FRONTEND_DIST / "assets"), name="assets")
+
+
+@app.get("/{full_path:path}", include_in_schema=False)
+def serve_spa(full_path: str):
+    if full_path.startswith("api/"):
+        raise HTTPException(status_code=404, detail="API endpoint not found")
+    index_file = FRONTEND_DIST / "index.html"
+    if not index_file.exists():
+        raise HTTPException(status_code=404, detail="Not found")
+    dist_root = FRONTEND_DIST.resolve()
+    candidate = (dist_root / full_path).resolve()
+    if full_path and candidate.is_relative_to(dist_root) and candidate.is_file():
+        return FileResponse(candidate)
+    return FileResponse(index_file)
+
 

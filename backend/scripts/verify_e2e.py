@@ -44,6 +44,12 @@ def main():
         print("HEALTH:", health)
 
         with httpx.Client(base_url=base_url, timeout=60.0) as client:
+            # 0. Root SPA check
+            r = client.get("/")
+            assert r.status_code == 200, r.text
+            assert "PakkaSamadhan" in r.text
+            print("SPA ROOT OK:", r.status_code, "| bytes:", len(r.text))
+
             # 1. Summary
             r = client.get("/api/summary")
             assert r.status_code == 200, r.text

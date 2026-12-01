@@ -129,6 +129,17 @@ Open `http://localhost:5173`.
 
 ---
 
+## Deploy on Render (Single-Service Blueprint)
+
+A [render.yaml](render.yaml) Blueprint and lightweight [backend/requirements-render.txt](backend/requirements-render.txt) are included so FastAPI serves both `/api/*` and the built React app from a single Render URL (free-tier 512 MB RAM friendly):
+
+1. Push to GitHub (`raajveer20/PakkaSamadhan`).
+2. In Render Dashboard -> **New +** -> **Blueprint** -> connect `raajveer20/PakkaSamadhan`.
+3. Optionally enter `GEMINI_API_KEY` when prompted (leave blank to use the built-in rule-based analyzer).
+4. Click **Apply** — Render builds `frontend/dist`, precomputes the cache, and boots the app at `https://pakkasamadhan.onrender.com`.
+
+---
+
 ## Customizing the Color Palette
 
 All colors live exclusively in `frontend/src/theme.css` as CSS variables (`--bg-app`, `--accent-primary`, `--severity-high-*`, `--confidence-*`, `--heat-0..4`, `--chart-1..3`, etc.). Neutral grayscale placeholders are pre-filled so the UI is legible immediately; replace those values in `frontend/src/theme.css` to apply any custom brand palette across every card, chart, badge, and map marker.

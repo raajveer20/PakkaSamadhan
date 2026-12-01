@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: pakkasamadhan
+    runtime: python
+    plan: free
+    buildCommand: >-
+      cd frontend && npm install --legacy-peer-deps && npm run build &&
+      cd ../backend && pip install -r requirements-render.txt && python scripts/precompute.py
+    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.11"
+      - key: NODE_VERSION
+        value: "20.18.0"
+      - key: GEMINI_API_KEY
+        sync: false
