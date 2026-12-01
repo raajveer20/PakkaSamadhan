@@ -1,0 +1,6376 @@
+{
+  "embedding_mode": "tfidf-svd-fallback",
+  "llm_mode": "rule_based",
+  "dataset_name": "complaints_seed.csv",
+  "cluster_analyses": {
+    "0": {
+      "issue_title": "Post-Rain Streetlight Feeder Short-Circuits",
+      "root_cause": "Unsealed underground junction boxes and degraded cable insulation along road corridors in Ward 10, Ward 06 allow rainwater seepage, tripping MCBs after every rainfall episode.",
+      "evidence": [
+        "306 complaints tightly correlated with rain/drizzle events.",
+        "Concentrated heavily in Ward 10, Ward 06 (38.1% reopen rate).",
+        "Repeated closures using shallow remarks (resolved, rectified temporarily) without waterproofing junction boxes."
+      ],
+      "confidence": "high",
+      "affected_wards": [
+        "Ward 10",
+        "Ward 06",
+        "Ward 11",
+        "Ward 08"
+      ],
+      "recommended_actions": [
+        "Audit and waterproof-seal all underground feeder junction boxes in Ward 10, Ward 06 using IP68 resin joints.",
+        "Replace moisture-damaged earth-leakage breakers and elevate exposed pole terminal boxes."
+      ],
+      "preventive_measures": [
+        "Run pre-monsoon insulation resistance (Megger) testing on South Zone streetlight circuits.",
+        "Require electrician checklist sign-off verifying waterproof sealing before ticket closure."
+      ],
+      "label": "Post-Rain Streetlights",
+      "temporal_pattern": "Steady recurring baseline throughout the 12-month window."
+    },
+    "1": {
+      "issue_title": "Main Sewer Trunk Siltation & Construction Debris Blockage",
+      "root_cause": "Accumulated construction debris and silt inside the main drainage trunk serving Ward 03, Ward 12 is causing rapid sewage backflow. Superficial manual rodding clears flow for only 48 hours.",
+      "evidence": [
+        "280 drainage overflow complaints with Sharp recent surge: 56 complaints in last 14 days vs 10.9 baseline.",
+        "44.2% reopen rate and 47.5% shallow closures.",
+        "Severe spatial clustering in Ward 03, Ward 12."
+      ],
+      "confidence": "high",
+      "affected_wards": [
+        "Ward 03",
+        "Ward 12",
+        "Ward 11",
+        "Ward 08"
+      ],
+      "recommended_actions": [
+        "Deploy high-pressure suction-cum-jetting units to desilt the full trunk line in Ward 03, Ward 12.",
+        "Inspect adjacent excavation/construction sites and install silt traps at major manhole junctions."
+      ],
+      "preventive_measures": [
+        "Mandate contractor debris containment barriers near open storm/sewer inlets.",
+        "Establish monthly silt-level inspections at known chokepoints before monsoon/peak load."
+      ],
+      "label": "Sewer & Drain Overflow",
+      "temporal_pattern": "Sharp recent surge: 56 complaints in last 14 days vs 10.9 baseline."
+    },
+    "2": {
+      "issue_title": "Scheduled Monday/Thursday Solid Waste Collection Breakdown",
+      "root_cause": "Chronic route gaps on Mondays and Thursdays across Ward 09, Ward 02, Ward 05 due to overlapping compactor maintenance schedules and unstaffed beat shifts. Tickets are marked resolved after ad-hoc clearance without fixing the recurring weekday roster deficit.",
+      "evidence": [
+        "217 complaints citing missed door-to-door garbage vans and overflowing bins.",
+        "Temporal pattern: 76% of complaints occur on Thursday and Monday; Sharp recent surge: 24 complaints in last 14 days vs 8.4 baseline.",
+        "56.7% repeat complaint rate with 49.4% shallow closures."
+      ],
+      "confidence": "high",
+      "affected_wards": [
+        "Ward 09",
+        "Ward 02",
+        "Ward 05",
+        "Ward 01"
+      ],
+      "recommended_actions": [
+        "Reassign standby tipper vehicles exclusively to Monday/Thursday morning beats in Ward 09, Ward 02, Ward 05.",
+        "Shift routine fleet servicing from Monday/Thursday to Sunday off-peak hours.",
+        "Require GPS route-completion logs before closing missed-pickup grievances."
+      ],
+      "preventive_measures": [
+        "Enable automated geofence alerts when a collection van misses a ward street for >24 hours.",
+        "Publish live collection schedules and backup vehicle dispatch rules per ward."
+      ],
+      "label": "Missed Garbage Pickup",
+      "temporal_pattern": "76% of complaints occur on Thursday and Monday; Sharp recent surge: 24 complaints in last 14 days vs 8.4 baseline."
+    },
+    "3": {
+      "issue_title": "Welfare & Pension Document Verification Bottleneck",
+      "root_cause": "Centralized stage-2 document verification backlog and officer unavailability cause approved ward-level KYC files to stall indefinitely, prompting citizens to refile multiple times.",
+      "evidence": [
+        "Highest repeat-filing rate (69.1%) and 58.6% reopen rate across Ward 01, Ward 05, Ward 03.",
+        "56.2% of closed tickets carry shallow remarks like 'forwarded' or 'matter closed' without disbursement confirmation."
+      ],
+      "confidence": "high",
+      "affected_wards": [
+        "Ward 01",
+        "Ward 05",
+        "Ward 03",
+        "Ward 09"
+      ],
+      "recommended_actions": [
+        "Clear the stage-2 verification backlog via a 7-day ward-level verification camp and delegate approval limits.",
+        "Integrate automated Aadhaar/bank DBT status sync so tickets cannot close until payment batch ID is attached."
+      ],
+      "preventive_measures": [
+        "Set a 10-day SLA escalation trigger for any pension file stuck at verification.",
+        "Send automated SMS status updates to citizens to eliminate blind repeat filings."
+      ],
+      "label": "Pension Verification Delay",
+      "temporal_pattern": "Spike episodes recur roughly every ~19 days."
+    },
+    "4": {
+      "issue_title": "Recurring Low Water Pressure & Tri-Weekly Pump Failures",
+      "root_cause": "Aging feeder pipeline leaks combined with repeated booster pump starter/relay failures in Ward 04, Ward 07. Field teams perform temporary pump restarts and close tickets superficially without replacing corroded valves or worn pump starters, causing failures to recur roughly every 3 weeks.",
+      "evidence": [
+        "155 complaints clustered around water pressure drops and pump trips.",
+        "Temporal pattern: Spike episodes recur roughly every ~20 days.",
+        "60.0% of closures use generic remarks (resolved, forwarded to department), driving a 54.1% reopen rate.",
+        "Hotspot concentration in Ward 04, Ward 07, Ward 08."
+      ],
+      "confidence": "high",
+      "affected_wards": [
+        "Ward 04",
+        "Ward 07",
+        "Ward 08"
+      ],
+      "recommended_actions": [
+        "Conduct ultrasonic leak detection & pressure logging along the primary feeder line in Ward 04, Ward 07.",
+        "Replace aging booster pump starters/relays and install automated low-voltage cutoff protection.",
+        "Require pressure-gauge photo verification (PSI reading) before closing any Water Works ticket."
+      ],
+      "preventive_measures": [
+        "Schedule 15-day preventive pump maintenance instead of reactive repairs.",
+        "Deploy IoT inline pressure sensors at ward tail-ends to trigger alerts before citizen complaints spike.",
+        "Block generic 'issue resolved' closure remarks in the portal for Water Works."
+      ],
+      "label": "Water Pressure & Pump",
+      "temporal_pattern": "Spike episodes recur roughly every ~20 days."
+    },
+    "5": {
+      "issue_title": "Recurring Low Water Pressure & Tri-Weekly Pump Failures",
+      "root_cause": "Aging feeder pipeline leaks combined with repeated booster pump starter/relay failures in Ward 07, Ward 04. Field teams perform temporary pump restarts and close tickets superficially without replacing corroded valves or worn pump starters, causing failures to recur roughly every 3 weeks.",
+      "evidence": [
+        "125 complaints clustered around water pressure drops and pump trips.",
+        "Temporal pattern: Spike episodes recur roughly every ~17 days.",
+        "56.1% of closures use generic remarks (resolved, matter closed), driving a 40.2% reopen rate.",
+        "Hotspot concentration in Ward 07, Ward 04, Ward 05."
+      ],
+      "confidence": "high",
+      "affected_wards": [
+        "Ward 07",
+        "Ward 04",
+        "Ward 05",
+        "Ward 08"
+      ],
+      "recommended_actions": [
+        "Conduct ultrasonic leak detection & pressure logging along the primary feeder line in Ward 07, Ward 04.",
+        "Replace aging booster pump starters/relays and install automated low-voltage cutoff protection.",
+        "Require pressure-gauge photo verification (PSI reading) before closing any Water Works ticket."
+      ],
+      "preventive_measures": [
+        "Schedule 15-day preventive pump maintenance instead of reactive repairs.",
+        "Deploy IoT inline pressure sensors at ward tail-ends to trigger alerts before citizen complaints spike.",
+        "Block generic 'issue resolved' closure remarks in the portal for Water Works."
+      ],
+      "label": "Water Pressure & Pump",
+      "temporal_pattern": "Spike episodes recur roughly every ~17 days."
+    },
+    "6": {
+      "issue_title": "Recurring Low Water Pressure & Tri-Weekly Pump Failures",
+      "root_cause": "Aging feeder pipeline leaks combined with repeated booster pump starter/relay failures in Ward 08, Ward 07. Field teams perform temporary pump restarts and close tickets superficially without replacing corroded valves or worn pump starters, causing failures to recur roughly every 3 weeks.",
+      "evidence": [
+        "121 complaints clustered around water pressure drops and pump trips.",
+        "Temporal pattern: Steady recurring baseline throughout the 12-month window.",
+        "52.4% of closures use generic remarks (resolved, attended by field staff), driving a 34.3% reopen rate.",
+        "Hotspot concentration in Ward 08, Ward 07, Ward 04."
+      ],
+      "confidence": "high",
+      "affected_wards": [
+        "Ward 08",
+        "Ward 07",
+        "Ward 04",
+        "Ward 01"
+      ],
+      "recommended_actions": [
+        "Conduct ultrasonic leak detection & pressure logging along the primary feeder line in Ward 08, Ward 07.",
+        "Replace aging booster pump starters/relays and install automated low-voltage cutoff protection.",
+        "Require pressure-gauge photo verification (PSI reading) before closing any Water Works ticket."
+      ],
+      "preventive_measures": [
+        "Schedule 15-day preventive pump maintenance instead of reactive repairs.",
+        "Deploy IoT inline pressure sensors at ward tail-ends to trigger alerts before citizen complaints spike.",
+        "Block generic 'issue resolved' closure remarks in the portal for Water Works."
+      ],
+      "label": "Water Pressure & Pump",
+      "temporal_pattern": "Steady recurring baseline throughout the 12-month window."
+    },
+    "7": {
+      "issue_title": "Main Sewer Trunk Siltation & Construction Debris Blockage",
+      "root_cause": "Accumulated construction debris and silt inside the main drainage trunk serving Ward 12, Ward 01 is causing rapid sewage backflow. Superficial manual rodding clears flow for only 48 hours.",
+      "evidence": [
+        "70 drainage overflow complaints with Sharp recent surge: 6 complaints in last 14 days vs 2.8 baseline.",
+        "50.9% reopen rate and 50.9% shallow closures.",
+        "Severe spatial clustering in Ward 12, Ward 01."
+      ],
+      "confidence": "high",
+      "affected_wards": [
+        "Ward 12",
+        "Ward 01",
+        "Ward 03",
+        "Ward 11"
+      ],
+      "recommended_actions": [
+        "Deploy high-pressure suction-cum-jetting units to desilt the full trunk line in Ward 12, Ward 01.",
+        "Inspect adjacent excavation/construction sites and install silt traps at major manhole junctions."
+      ],
+      "preventive_measures": [
+        "Mandate contractor debris containment barriers near open storm/sewer inlets.",
+        "Establish monthly silt-level inspections at known chokepoints before monsoon/peak load."
+      ],
+      "label": "Sewer & Drain Overflow",
+      "temporal_pattern": "Sharp recent surge: 6 complaints in last 14 days vs 2.8 baseline."
+    },
+    "8": {
+      "issue_title": "Evening Peak-Load Transformer Overheating & Phase Imbalance",
+      "root_cause": "Unbalanced 3-phase residential load during 7\u201310 PM peak hours in Ward 11, Ward 06 overheats distribution transformers and triggers repeated LT fuse/feeder trips.",
+      "evidence": [
+        "51 complaints reporting evening voltage swings and transformer trips.",
+        "Temporal pattern: Steady recurring baseline throughout the 12-month window."
+      ],
+      "confidence": "medium",
+      "affected_wards": [
+        "Ward 11",
+        "Ward 06",
+        "Ward 10",
+        "Ward 08"
+      ],
+      "recommended_actions": [
+        "Perform phase-load balancing across LT feeders and upgrade undersized transformer jumpers in Ward 11, Ward 06.",
+        "Inspect transformer oil levels and cooling fins ahead of peak load weeks."
+      ],
+      "preventive_measures": [
+        "Install smart feeder load loggers to flag phase imbalance >20% proactively.",
+        "Plan targeted capacity augmentation for high-growth residential feeders."
+      ],
+      "label": "Voltage & Transformer Trips",
+      "temporal_pattern": "Steady recurring baseline throughout the 12-month window."
+    }
+  },
+  "alerts": [
+    {
+      "id": "ALT-001",
+      "cluster_id": 1,
+      "cluster_label": "Sewer & Drain Overflow",
+      "issue_title": "Main Sewer Trunk Siltation & Construction Debris Blockage",
+      "severity": "high",
+      "z_score": 8.43,
+      "current_weekly_volume": 26,
+      "baseline_weekly_avg": 4.4,
+      "pct_increase": 496.8,
+      "affected_wards": [
+        "Ward 03",
+        "Ward 12",
+        "Ward 11"
+      ],
+      "department": "Sanitation",
+      "summary": "Weekly volume surged +496.8% above 12-month baseline (26.5/wk vs 4.4/wk avg, z=8.43, latest week=33).",
+      "recommended_action": "Deploy high-pressure suction-cum-jetting units to desilt the full trunk line in Ward 03, Ward 12.",
+      "weekly_series": [
+        {
+          "week": "Sep 07",
+          "count": 2,
+          "baseline": 4.4
+        },
+        {
+          "week": "Sep 14",
+          "count": 6,
+          "baseline": 4.4
+        },
+        {
+          "week": "Sep 21",
+          "count": 5,
+          "baseline": 4.4
+        },
+        {
+          "week": "Sep 28",
+          "count": 4,
+          "baseline": 4.4
+        },
+        {
+          "week": "Oct 05",
+          "count": 1,
+          "baseline": 4.4
+        },
+        {
+          "week": "Oct 12",
+          "count": 1,
+          "baseline": 4.4
+        },
+        {
+          "week": "Oct 19",
+          "count": 6,
+          "baseline": 4.4
+        },
+        {
+          "week": "Oct 26",
+          "count": 4,
+          "baseline": 4.4
+        },
+        {
+          "week": "Nov 02",
+          "count": 4,
+          "baseline": 4.4
+        },
+        {
+          "week": "Nov 09",
+          "count": 17,
+          "baseline": 4.4
+        },
+        {
+          "week": "Nov 16",
+          "count": 20,
+          "baseline": 4.4
+        },
+        {
+          "week": "Nov 23",
+          "count": 33,
+          "baseline": 4.4
+        }
+      ]
+    },
+    {
+      "id": "ALT-002",
+      "cluster_id": 2,
+      "cluster_label": "Missed Garbage Pickup",
+      "issue_title": "Scheduled Monday/Thursday Solid Waste Collection Breakdown",
+      "severity": "high",
+      "z_score": 4.03,
+      "current_weekly_volume": 12,
+      "baseline_weekly_avg": 3.8,
+      "pct_increase": 199.5,
+      "affected_wards": [
+        "Ward 09",
+        "Ward 02",
+        "Ward 05"
+      ],
+      "department": "Sanitation",
+      "summary": "Weekly volume surged +199.5% above 12-month baseline (11.5/wk vs 3.8/wk avg, z=4.03, latest week=12).",
+      "recommended_action": "Reassign standby tipper vehicles exclusively to Monday/Thursday morning beats in Ward 09, Ward 02, Ward 05.",
+      "weekly_series": [
+        {
+          "week": "Sep 07",
+          "count": 2,
+          "baseline": 3.8
+        },
+        {
+          "week": "Sep 14",
+          "count": 4,
+          "baseline": 3.8
+        },
+        {
+          "week": "Sep 21",
+          "count": 3,
+          "baseline": 3.8
+        },
+        {
+          "week": "Sep 28",
+          "count": 6,
+          "baseline": 3.8
+        },
+        {
+          "week": "Oct 05",
+          "count": 2,
+          "baseline": 3.8
+        },
+        {
+          "week": "Oct 12",
+          "count": 4,
+          "baseline": 3.8
+        },
+        {
+          "week": "Oct 19",
+          "count": 5,
+          "baseline": 3.8
+        },
+        {
+          "week": "Oct 26",
+          "count": 3,
+          "baseline": 3.8
+        },
+        {
+          "week": "Nov 02",
+          "count": 2,
+          "baseline": 3.8
+        },
+        {
+          "week": "Nov 09",
+          "count": 5,
+          "baseline": 3.8
+        },
+        {
+          "week": "Nov 16",
+          "count": 11,
+          "baseline": 3.8
+        },
+        {
+          "week": "Nov 23",
+          "count": 12,
+          "baseline": 3.8
+        }
+      ]
+    },
+    {
+      "id": "ALT-008",
+      "cluster_id": 8,
+      "cluster_label": "Voltage & Transformer Trips",
+      "issue_title": "Evening Peak-Load Transformer Overheating & Phase Imbalance",
+      "severity": "medium",
+      "z_score": 1.01,
+      "current_weekly_volume": 2,
+      "baseline_weekly_avg": 0.9,
+      "pct_increase": 117.4,
+      "affected_wards": [
+        "Ward 11",
+        "Ward 06",
+        "Ward 10"
+      ],
+      "department": "Power Distribution",
+      "summary": "Weekly volume surged +117.4% above 12-month baseline (2.0/wk vs 0.9/wk avg, z=1.01, latest week=2).",
+      "recommended_action": "Perform phase-load balancing across LT feeders and upgrade undersized transformer jumpers in Ward 11, Ward 06.",
+      "weekly_series": [
+        {
+          "week": "Sep 07",
+          "count": 2,
+          "baseline": 0.9
+        },
+        {
+          "week": "Sep 14",
+          "count": 0,
+          "baseline": 0.9
+        },
+        {
+          "week": "Sep 21",
+          "count": 1,
+          "baseline": 0.9
+        },
+        {
+          "week": "Sep 28",
+          "count": 1,
+          "baseline": 0.9
+        },
+        {
+          "week": "Oct 05",
+          "count": 0,
+          "baseline": 0.9
+        },
+        {
+          "week": "Oct 12",
+          "count": 0,
+          "baseline": 0.9
+        },
+        {
+          "week": "Oct 19",
+          "count": 2,
+          "baseline": 0.9
+        },
+        {
+          "week": "Oct 26",
+          "count": 0,
+          "baseline": 0.9
+        },
+        {
+          "week": "Nov 02",
+          "count": 0,
+          "baseline": 0.9
+        },
+        {
+          "week": "Nov 09",
+          "count": 4,
+          "baseline": 0.9
+        },
+        {
+          "week": "Nov 16",
+          "count": 2,
+          "baseline": 0.9
+        },
+        {
+          "week": "Nov 23",
+          "count": 2,
+          "baseline": 0.9
+        }
+      ]
+    },
+    {
+      "id": "ALT-007",
+      "cluster_id": 7,
+      "cluster_label": "Sewer & Drain Overflow",
+      "issue_title": "Main Sewer Trunk Siltation & Construction Debris Blockage",
+      "severity": "medium",
+      "z_score": 0.99,
+      "current_weekly_volume": 2,
+      "baseline_weekly_avg": 1.3,
+      "pct_increase": 95.3,
+      "affected_wards": [
+        "Ward 12",
+        "Ward 01",
+        "Ward 03"
+      ],
+      "department": "Public Works",
+      "summary": "Weekly volume surged +95.3% above 12-month baseline (2.5/wk vs 1.3/wk avg, z=0.99, latest week=2).",
+      "recommended_action": "Deploy high-pressure suction-cum-jetting units to desilt the full trunk line in Ward 12, Ward 01.",
+      "weekly_series": [
+        {
+          "week": "Sep 07",
+          "count": 1,
+          "baseline": 1.3
+        },
+        {
+          "week": "Sep 14",
+          "count": 2,
+          "baseline": 1.3
+        },
+        {
+          "week": "Sep 21",
+          "count": 2,
+          "baseline": 1.3
+        },
+        {
+          "week": "Sep 28",
+          "count": 0,
+          "baseline": 1.3
+        },
+        {
+          "week": "Oct 05",
+          "count": 2,
+          "baseline": 1.3
+        },
+        {
+          "week": "Oct 12",
+          "count": 2,
+          "baseline": 1.3
+        },
+        {
+          "week": "Oct 19",
+          "count": 2,
+          "baseline": 1.3
+        },
+        {
+          "week": "Oct 26",
+          "count": 2,
+          "baseline": 1.3
+        },
+        {
+          "week": "Nov 02",
+          "count": 1,
+          "baseline": 1.3
+        },
+        {
+          "week": "Nov 09",
+          "count": 7,
+          "baseline": 1.3
+        },
+        {
+          "week": "Nov 16",
+          "count": 3,
+          "baseline": 1.3
+        },
+        {
+          "week": "Nov 23",
+          "count": 2,
+          "baseline": 1.3
+        }
+      ]
+    }
+  ],
+  "departments": [
+    {
+      "department": "Social Welfare",
+      "total_complaints": 175,
+      "open_count": 47,
+      "closed_count": 53,
+      "reopened_count": 75,
+      "reopen_rate": 58.6,
+      "repeat_count": 121,
+      "repeat_rate": 69.1,
+      "shallow_closure_count": 72,
+      "shallow_closure_rate": 56.2,
+      "closure_quality_score": 31.0,
+      "avg_resolution_days": 7.4,
+      "top_shallow_remarks": [
+        {
+          "remark": "resolved",
+          "count": 17
+        },
+        {
+          "remark": "action taken",
+          "count": 14
+        },
+        {
+          "remark": "matter closed",
+          "count": 13
+        },
+        {
+          "remark": "issue resolved",
+          "count": 10
+        }
+      ],
+      "quality_tier": "low"
+    },
+    {
+      "department": "Water Works",
+      "total_complaints": 265,
+      "open_count": 34,
+      "closed_count": 111,
+      "reopened_count": 120,
+      "reopen_rate": 51.9,
+      "repeat_count": 212,
+      "repeat_rate": 80.0,
+      "shallow_closure_count": 138,
+      "shallow_closure_rate": 59.7,
+      "closure_quality_score": 33.4,
+      "avg_resolution_days": 7.4,
+      "top_shallow_remarks": [
+        {
+          "remark": "resolved",
+          "count": 32
+        },
+        {
+          "remark": "action taken",
+          "count": 27
+        },
+        {
+          "remark": "checked and ok",
+          "count": 24
+        },
+        {
+          "remark": "matter closed",
+          "count": 22
+        }
+      ],
+      "quality_tier": "low"
+    },
+    {
+      "department": "Sanitation",
+      "total_complaints": 435,
+      "open_count": 94,
+      "closed_count": 184,
+      "reopened_count": 157,
+      "reopen_rate": 46.0,
+      "repeat_count": 291,
+      "repeat_rate": 66.9,
+      "shallow_closure_count": 188,
+      "shallow_closure_rate": 55.1,
+      "closure_quality_score": 39.8,
+      "avg_resolution_days": 6.8,
+      "top_shallow_remarks": [
+        {
+          "remark": "action taken",
+          "count": 41
+        },
+        {
+          "remark": "checked and ok",
+          "count": 36
+        },
+        {
+          "remark": "resolved",
+          "count": 32
+        },
+        {
+          "remark": "matter closed",
+          "count": 28
+        }
+      ],
+      "quality_tier": "low"
+    },
+    {
+      "department": "Electrical Maintenance",
+      "total_complaints": 190,
+      "open_count": 34,
+      "closed_count": 86,
+      "reopened_count": 70,
+      "reopen_rate": 44.9,
+      "repeat_count": 123,
+      "repeat_rate": 64.7,
+      "shallow_closure_count": 83,
+      "shallow_closure_rate": 53.2,
+      "closure_quality_score": 41.6,
+      "avg_resolution_days": 7.0,
+      "top_shallow_remarks": [
+        {
+          "remark": "resolved",
+          "count": 16
+        },
+        {
+          "remark": "issue resolved",
+          "count": 15
+        },
+        {
+          "remark": "done",
+          "count": 15
+        },
+        {
+          "remark": "matter closed",
+          "count": 15
+        }
+      ],
+      "quality_tier": "low"
+    },
+    {
+      "department": "Public Works",
+      "total_complaints": 165,
+      "open_count": 36,
+      "closed_count": 79,
+      "reopened_count": 50,
+      "reopen_rate": 38.8,
+      "repeat_count": 82,
+      "repeat_rate": 49.7,
+      "shallow_closure_count": 65,
+      "shallow_closure_rate": 50.4,
+      "closure_quality_score": 47.1,
+      "avg_resolution_days": 6.6,
+      "top_shallow_remarks": [
+        {
+          "remark": "resolved",
+          "count": 13
+        },
+        {
+          "remark": "issue resolved",
+          "count": 13
+        },
+        {
+          "remark": "checked and ok",
+          "count": 11
+        },
+        {
+          "remark": "action taken",
+          "count": 10
+        }
+      ],
+      "quality_tier": "medium"
+    },
+    {
+      "department": "Enforcement & Parks",
+      "total_complaints": 115,
+      "open_count": 28,
+      "closed_count": 59,
+      "reopened_count": 28,
+      "reopen_rate": 32.2,
+      "repeat_count": 45,
+      "repeat_rate": 39.1,
+      "shallow_closure_count": 35,
+      "shallow_closure_rate": 40.2,
+      "closure_quality_score": 57.0,
+      "avg_resolution_days": 8.2,
+      "top_shallow_remarks": [
+        {
+          "remark": "checked and ok",
+          "count": 8
+        },
+        {
+          "remark": "resolved",
+          "count": 7
+        },
+        {
+          "remark": "done",
+          "count": 6
+        },
+        {
+          "remark": "issue resolved",
+          "count": 5
+        }
+      ],
+      "quality_tier": "medium"
+    },
+    {
+      "department": "Power Distribution",
+      "total_complaints": 155,
+      "open_count": 22,
+      "closed_count": 107,
+      "reopened_count": 26,
+      "reopen_rate": 19.5,
+      "repeat_count": 70,
+      "repeat_rate": 45.2,
+      "shallow_closure_count": 45,
+      "shallow_closure_rate": 33.8,
+      "closure_quality_score": 68.7,
+      "avg_resolution_days": 7.6,
+      "top_shallow_remarks": [
+        {
+          "remark": "resolved",
+          "count": 11
+        },
+        {
+          "remark": "matter closed",
+          "count": 9
+        },
+        {
+          "remark": "issue resolved",
+          "count": 8
+        },
+        {
+          "remark": "done",
+          "count": 6
+        }
+      ],
+      "quality_tier": "high"
+    }
+  ],
+  "clusters_list": [
+    {
+      "id": 0,
+      "label": "Post-Rain Streetlights",
+      "issue_title": "Post-Rain Streetlight Feeder Short-Circuits",
+      "category": "Streetlights",
+      "count": 306,
+      "repeat_count": 179,
+      "repeat_rate": 58.5,
+      "reopen_rate": 38.1,
+      "shallow_closure_rate": 51.6,
+      "affected_wards": [
+        "Ward 10",
+        "Ward 06",
+        "Ward 11",
+        "Ward 08"
+      ],
+      "top_departments": [
+        "Electrical Maintenance",
+        "Public Works"
+      ],
+      "confidence": "high",
+      "severity": "high",
+      "trend_direction": "persistent",
+      "root_cause_preview": "Unsealed underground junction boxes and degraded cable insulation along road corridors in Ward 10, Ward 06 allow rainwater seepage, tripping MCBs after eve..."
+    },
+    {
+      "id": 1,
+      "label": "Sewer & Drain Overflow",
+      "issue_title": "Main Sewer Trunk Siltation & Construction Debris Blockage",
+      "category": "Drainage & Sewerage",
+      "count": 280,
+      "repeat_count": 173,
+      "repeat_rate": 61.8,
+      "reopen_rate": 44.2,
+      "shallow_closure_rate": 47.5,
+      "affected_wards": [
+        "Ward 03",
+        "Ward 12",
+        "Ward 11",
+        "Ward 08"
+      ],
+      "top_departments": [
+        "Sanitation",
+        "Power Distribution"
+      ],
+      "confidence": "high",
+      "severity": "high",
+      "trend_direction": "rising",
+      "root_cause_preview": "Accumulated construction debris and silt inside the main drainage trunk serving Ward 03, Ward 12 is causing rapid sewage backflow. Superficial manual roddi..."
+    },
+    {
+      "id": 2,
+      "label": "Missed Garbage Pickup",
+      "issue_title": "Scheduled Monday/Thursday Solid Waste Collection Breakdown",
+      "category": "Solid Waste",
+      "count": 217,
+      "repeat_count": 123,
+      "repeat_rate": 56.7,
+      "reopen_rate": 39.2,
+      "shallow_closure_rate": 49.4,
+      "affected_wards": [
+        "Ward 09",
+        "Ward 02",
+        "Ward 05",
+        "Ward 01"
+      ],
+      "top_departments": [
+        "Sanitation",
+        "Enforcement & Parks"
+      ],
+      "confidence": "high",
+      "severity": "high",
+      "trend_direction": "rising",
+      "root_cause_preview": "Chronic route gaps on Mondays and Thursdays across Ward 09, Ward 02, Ward 05 due to overlapping compactor maintenance schedules and unstaffed beat shifts...."
+    },
+    {
+      "id": 3,
+      "label": "Pension Verification Delay",
+      "issue_title": "Welfare & Pension Document Verification Bottleneck",
+      "category": "Welfare & Pension",
+      "count": 175,
+      "repeat_count": 121,
+      "repeat_rate": 69.1,
+      "reopen_rate": 58.6,
+      "shallow_closure_rate": 56.2,
+      "affected_wards": [
+        "Ward 01",
+        "Ward 05",
+        "Ward 03",
+        "Ward 09"
+      ],
+      "top_departments": [
+        "Social Welfare"
+      ],
+      "confidence": "high",
+      "severity": "high",
+      "trend_direction": "persistent",
+      "root_cause_preview": "Centralized stage-2 document verification backlog and officer unavailability cause approved ward-level KYC files to stall indefinitely, prompting citizens..."
+    },
+    {
+      "id": 4,
+      "label": "Water Pressure & Pump",
+      "issue_title": "Recurring Low Water Pressure & Tri-Weekly Pump Failures",
+      "category": "Water Supply",
+      "count": 155,
+      "repeat_count": 124,
+      "repeat_rate": 80.0,
+      "reopen_rate": 54.1,
+      "shallow_closure_rate": 60.0,
+      "affected_wards": [
+        "Ward 04",
+        "Ward 07",
+        "Ward 08"
+      ],
+      "top_departments": [
+        "Water Works"
+      ],
+      "confidence": "high",
+      "severity": "high",
+      "trend_direction": "persistent",
+      "root_cause_preview": "Aging feeder pipeline leaks combined with repeated booster pump starter/relay failures in Ward 04, Ward 07. Field teams perform temporary pump restarts and..."
+    },
+    {
+      "id": 5,
+      "label": "Water Pressure & Pump",
+      "issue_title": "Recurring Low Water Pressure & Tri-Weekly Pump Failures",
+      "category": "Water Supply",
+      "count": 125,
+      "repeat_count": 88,
+      "repeat_rate": 70.4,
+      "reopen_rate": 40.2,
+      "shallow_closure_rate": 56.1,
+      "affected_wards": [
+        "Ward 07",
+        "Ward 04",
+        "Ward 05",
+        "Ward 08"
+      ],
+      "top_departments": [
+        "Water Works",
+        "Sanitation"
+      ],
+      "confidence": "high",
+      "severity": "high",
+      "trend_direction": "persistent",
+      "root_cause_preview": "Aging feeder pipeline leaks combined with repeated booster pump starter/relay failures in Ward 07, Ward 04. Field teams perform temporary pump restarts and..."
+    },
+    {
+      "id": 6,
+      "label": "Water Pressure & Pump",
+      "issue_title": "Recurring Low Water Pressure & Tri-Weekly Pump Failures",
+      "category": "Water Supply",
+      "count": 121,
+      "repeat_count": 70,
+      "repeat_rate": 57.9,
+      "reopen_rate": 34.3,
+      "shallow_closure_rate": 52.4,
+      "affected_wards": [
+        "Ward 08",
+        "Ward 07",
+        "Ward 04",
+        "Ward 01"
+      ],
+      "top_departments": [
+        "Water Works",
+        "Public Works"
+      ],
+      "confidence": "high",
+      "severity": "high",
+      "trend_direction": "persistent",
+      "root_cause_preview": "Aging feeder pipeline leaks combined with repeated booster pump starter/relay failures in Ward 08, Ward 07. Field teams perform temporary pump restarts and..."
+    },
+    {
+      "id": 7,
+      "label": "Sewer & Drain Overflow",
+      "issue_title": "Main Sewer Trunk Siltation & Construction Debris Blockage",
+      "category": "Roads & Footpaths",
+      "count": 70,
+      "repeat_count": 40,
+      "repeat_rate": 57.1,
+      "reopen_rate": 50.9,
+      "shallow_closure_rate": 50.9,
+      "affected_wards": [
+        "Ward 12",
+        "Ward 01",
+        "Ward 03",
+        "Ward 11"
+      ],
+      "top_departments": [
+        "Public Works",
+        "Sanitation"
+      ],
+      "confidence": "high",
+      "severity": "high",
+      "trend_direction": "rising",
+      "root_cause_preview": "Accumulated construction debris and silt inside the main drainage trunk serving Ward 12, Ward 01 is causing rapid sewage backflow. Superficial manual roddi..."
+    },
+    {
+      "id": 8,
+      "label": "Voltage & Transformer Trips",
+      "issue_title": "Evening Peak-Load Transformer Overheating & Phase Imbalance",
+      "category": "Electricity",
+      "count": 51,
+      "repeat_count": 26,
+      "repeat_rate": 51.0,
+      "reopen_rate": 35.0,
+      "shallow_closure_rate": 37.5,
+      "affected_wards": [
+        "Ward 11",
+        "Ward 06",
+        "Ward 10",
+        "Ward 08"
+      ],
+      "top_departments": [
+        "Power Distribution",
+        "Electrical Maintenance"
+      ],
+      "confidence": "medium",
+      "severity": "high",
+      "trend_direction": "rising",
+      "root_cause_preview": "Unbalanced 3-phase residential load during 7\u201310 PM peak hours in Ward 11, Ward 06 overheats distribution transformers and triggers repeated LT fuse/feeder..."
+    }
+  ],
+  "cluster_details": {
+    "0": {
+      "id": 0,
+      "label": "Post-Rain Streetlights",
+      "issue_title": "Post-Rain Streetlight Feeder Short-Circuits",
+      "category": "Streetlights",
+      "count": 306,
+      "repeat_count": 179,
+      "repeat_rate": 58.5,
+      "reopen_rate": 38.1,
+      "shallow_closure_rate": 51.6,
+      "root_cause": "Unsealed underground junction boxes and degraded cable insulation along road corridors in Ward 10, Ward 06 allow rainwater seepage, tripping MCBs after every rainfall episode.",
+      "evidence": [
+        "306 complaints tightly correlated with rain/drizzle events.",
+        "Concentrated heavily in Ward 10, Ward 06 (38.1% reopen rate).",
+        "Repeated closures using shallow remarks (resolved, rectified temporarily) without waterproofing junction boxes."
+      ],
+      "confidence": "high",
+      "severity": "high",
+      "affected_wards": [
+        "Ward 10",
+        "Ward 06",
+        "Ward 11",
+        "Ward 08"
+      ],
+      "top_departments": [
+        "Electrical Maintenance",
+        "Public Works"
+      ],
+      "recommended_actions": [
+        "Audit and waterproof-seal all underground feeder junction boxes in Ward 10, Ward 06 using IP68 resin joints.",
+        "Replace moisture-damaged earth-leakage breakers and elevate exposed pole terminal boxes."
+      ],
+      "preventive_measures": [
+        "Run pre-monsoon insulation resistance (Megger) testing on South Zone streetlight circuits.",
+        "Require electrician checklist sign-off verifying waterproof sealing before ticket closure."
+      ],
+      "timeline": [
+        {
+          "period": "Jul 20",
+          "total": 11,
+          "repeats": 8,
+          "reopened": 3
+        },
+        {
+          "period": "Jul 27",
+          "total": 17,
+          "repeats": 11,
+          "reopened": 4
+        },
+        {
+          "period": "Aug 03",
+          "total": 6,
+          "repeats": 5,
+          "reopened": 2
+        },
+        {
+          "period": "Aug 10",
+          "total": 7,
+          "repeats": 5,
+          "reopened": 3
+        },
+        {
+          "period": "Aug 17",
+          "total": 8,
+          "repeats": 6,
+          "reopened": 6
+        },
+        {
+          "period": "Aug 24",
+          "total": 15,
+          "repeats": 10,
+          "reopened": 3
+        },
+        {
+          "period": "Aug 31",
+          "total": 2,
+          "repeats": 2,
+          "reopened": 1
+        },
+        {
+          "period": "Sep 07",
+          "total": 11,
+          "repeats": 6,
+          "reopened": 3
+        },
+        {
+          "period": "Sep 14",
+          "total": 5,
+          "repeats": 3,
+          "reopened": 2
+        },
+        {
+          "period": "Sep 21",
+          "total": 9,
+          "repeats": 8,
+          "reopened": 5
+        },
+        {
+          "period": "Sep 28",
+          "total": 7,
+          "repeats": 6,
+          "reopened": 1
+        },
+        {
+          "period": "Oct 05",
+          "total": 6,
+          "repeats": 3,
+          "reopened": 2
+        },
+        {
+          "period": "Oct 12",
+          "total": 0,
+          "repeats": 0,
+          "reopened": 0
+        },
+        {
+          "period": "Oct 19",
+          "total": 6,
+          "repeats": 3,
+          "reopened": 2
+        },
+        {
+          "period": "Oct 26",
+          "total": 5,
+          "repeats": 3,
+          "reopened": 1
+        },
+        {
+          "period": "Nov 02",
+          "total": 3,
+          "repeats": 2,
+          "reopened": 0
+        },
+        {
+          "period": "Nov 09",
+          "total": 4,
+          "repeats": 3,
+          "reopened": 1
+        },
+        {
+          "period": "Nov 16",
+          "total": 7,
+          "repeats": 6,
+          "reopened": 2
+        },
+        {
+          "period": "Nov 23",
+          "total": 10,
+          "repeats": 10,
+          "reopened": 5
+        },
+        {
+          "period": "Nov 30",
+          "total": 2,
+          "repeats": 2,
+          "reopened": 0
+        }
+      ],
+      "ward_breakdown": [
+        {
+          "ward": "Ward 10",
+          "count": 77,
+          "repeat_rate": 64.9
+        },
+        {
+          "ward": "Ward 06",
+          "count": 72,
+          "repeat_rate": 63.9
+        },
+        {
+          "ward": "Ward 11",
+          "count": 39,
+          "repeat_rate": 43.6
+        },
+        {
+          "ward": "Ward 08",
+          "count": 33,
+          "repeat_rate": 48.5
+        },
+        {
+          "ward": "Ward 05",
+          "count": 23,
+          "repeat_rate": 47.8
+        },
+        {
+          "ward": "Ward 01",
+          "count": 20,
+          "repeat_rate": 65.0
+        },
+        {
+          "ward": "Ward 03",
+          "count": 14,
+          "repeat_rate": 71.4
+        },
+        {
+          "ward": "Ward 12",
+          "count": 14,
+          "repeat_rate": 85.7
+        },
+        {
+          "ward": "Ward 02",
+          "count": 13,
+          "repeat_rate": 30.8
+        },
+        {
+          "ward": "Ward 09",
+          "count": 1,
+          "repeat_rate": 0.0
+        }
+      ],
+      "closure_remarks_breakdown": [
+        {
+          "remark": "resolved",
+          "count": 27
+        },
+        {
+          "remark": "rectified temporarily",
+          "count": 26
+        },
+        {
+          "remark": "issue resolved",
+          "count": 23
+        },
+        {
+          "remark": "checked and ok",
+          "count": 21
+        },
+        {
+          "remark": "done",
+          "count": 21
+        },
+        {
+          "remark": "matter closed",
+          "count": 20
+        }
+      ],
+      "sample_complaints": [
+        {
+          "id": "GRV-01252",
+          "complaint_text": "Dark road near Station Road school after rain shower; lights were fixed last month and failed again.",
+          "category": "Streetlights",
+          "ward": "Ward 06",
+          "department": "Electrical Maintenance",
+          "date_filed": "2026-10-21",
+          "date_closed": "2026-10-27",
+          "status": "closed",
+          "resolution_remark": "checked and ok",
+          "citizen_id": "CIT-0316",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-00699",
+          "complaint_text": "Moisture entering underground streetlight cable in Ward 06, causing frequent post-rain blackouts.",
+          "category": "Streetlights",
+          "ward": "Ward 06",
+          "department": "Electrical Maintenance",
+          "date_filed": "2026-06-12",
+          "date_closed": "2026-06-15",
+          "status": "closed",
+          "resolution_remark": "resolved",
+          "citizen_id": "CIT-0306",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-00828",
+          "complaint_text": "Dark road near Station Road school after rain shower; lights were fixed last month and failed again.",
+          "category": "Streetlights",
+          "ward": "Ward 10",
+          "department": "Electrical Maintenance",
+          "date_filed": "2026-07-09",
+          "date_closed": "2026-07-21",
+          "status": "closed",
+          "resolution_remark": "rectified temporarily",
+          "citizen_id": "CIT-R061",
+          "repeat_count": 2,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Repeat count (2)"
+          ]
+        },
+        {
+          "id": "GRV-00598",
+          "complaint_text": "Damaged footpath slabs and uneven road edge near Model Town bus stop.",
+          "category": "Roads & Footpaths",
+          "ward": "Ward 11",
+          "department": "Public Works",
+          "date_filed": "2026-05-15",
+          "date_closed": null,
+          "status": "open",
+          "resolution_remark": "assigned to junior engineer",
+          "citizen_id": "CIT-0657",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-01206",
+          "complaint_text": "Dark road near Nehru Colony school after rain shower; lights were fixed last month and failed again.",
+          "category": "Streetlights",
+          "ward": "Ward 06",
+          "department": "Electrical Maintenance",
+          "date_filed": "2026-10-09",
+          "date_closed": "2026-10-12",
+          "status": "reopened",
+          "resolution_remark": "matter closed",
+          "citizen_id": "CIT-R053",
+          "repeat_count": 3,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (3)"
+          ]
+        },
+        {
+          "id": "GRV-00669",
+          "complaint_text": "Moisture entering underground streetlight cable in Ward 10, causing frequent post-rain blackouts.",
+          "category": "Streetlights",
+          "ward": "Ward 10",
+          "department": "Electrical Maintenance",
+          "date_filed": "2026-05-31",
+          "date_closed": "2026-06-08",
+          "status": "closed",
+          "resolution_remark": "Deployed backup compactor truck and updated Monday/Thursday beat roster",
+          "citizen_id": "CIT-0580",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Repeat count (1)",
+            "Same citizen refiled within 30d"
+          ]
+        },
+        {
+          "id": "GRV-00702",
+          "complaint_text": "Dark road near Station Road school after rain shower; lights were fixed last month and failed again.",
+          "category": "Streetlights",
+          "ward": "Ward 10",
+          "department": "Electrical Maintenance",
+          "date_filed": "2026-06-12",
+          "date_closed": "2026-06-15",
+          "status": "closed",
+          "resolution_remark": "Completed biometric verification and pushed batch to treasury clearance",
+          "citizen_id": "CIT-R071",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-00487",
+          "complaint_text": "Dark road near Model Town school after rain shower; lights were fixed last month and failed again.",
+          "category": "Streetlights",
+          "ward": "Ward 06",
+          "department": "Electrical Maintenance",
+          "date_filed": "2026-04-26",
+          "date_closed": "2026-05-07",
+          "status": "closed",
+          "resolution_remark": "Replaced faulty submersible starter relay and pressure-tested feeder line",
+          "citizen_id": "CIT-R058",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-01029",
+          "complaint_text": "Dark road near Old Bus Stand school after rain shower; lights were fixed last month and failed again.",
+          "category": "Streetlights",
+          "ward": "Ward 10",
+          "department": "Electrical Maintenance",
+          "date_filed": "2026-08-27",
+          "date_closed": "2026-09-05",
+          "status": "closed",
+          "resolution_remark": "Completed biometric verification and pushed batch to treasury clearance",
+          "citizen_id": "CIT-R052",
+          "repeat_count": 3,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Repeat count (3)",
+            "Same citizen refiled within 30d"
+          ]
+        },
+        {
+          "id": "GRV-00931",
+          "complaint_text": "Dark road near Ambedkar Park school after rain shower; lights were fixed last month and failed again.",
+          "category": "Streetlights",
+          "ward": "Ward 10",
+          "department": "Electrical Maintenance",
+          "date_filed": "2026-08-02",
+          "date_closed": "2026-08-08",
+          "status": "reopened",
+          "resolution_remark": "resolved",
+          "citizen_id": "CIT-0562",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-00988",
+          "complaint_text": "Dark road near Kisan Mandi school after rain shower; lights were fixed last month and failed again.",
+          "category": "Streetlights",
+          "ward": "Ward 10",
+          "department": "Electrical Maintenance",
+          "date_filed": "2026-08-17",
+          "date_closed": "2026-08-26",
+          "status": "reopened",
+          "resolution_remark": "checked and ok",
+          "citizen_id": "CIT-0565",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-00999",
+          "complaint_text": "Dark road near Nehru Colony school after rain shower; lights were fixed last month and failed again.",
+          "category": "Streetlights",
+          "ward": "Ward 06",
+          "department": "Electrical Maintenance",
+          "date_filed": "2026-08-19",
+          "date_closed": "2026-09-02",
+          "status": "reopened",
+          "resolution_remark": "resolved",
+          "citizen_id": "CIT-R068",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)",
+            "Same citizen refiled within 30d"
+          ]
+        },
+        {
+          "id": "GRV-00889",
+          "complaint_text": "Barish ke baad Ward 06 ki saari street lights band ho gayi hain, raat mein pura andhera hai.",
+          "category": "Streetlights",
+          "ward": "Ward 06",
+          "department": "Electrical Maintenance",
+          "date_filed": "2026-07-26",
+          "date_closed": null,
+          "status": "open",
+          "resolution_remark": "assigned to junior engineer",
+          "citizen_id": "CIT-0325",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-00878",
+          "complaint_text": "Moisture entering underground streetlight cable in Ward 10, causing frequent post-rain blackouts.",
+          "category": "Streetlights",
+          "ward": "Ward 10",
+          "department": "Electrical Maintenance",
+          "date_filed": "2026-07-24",
+          "date_closed": "2026-07-27",
+          "status": "reopened",
+          "resolution_remark": "matter closed",
+          "citizen_id": "CIT-0600",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-00847",
+          "complaint_text": "Dark road near Hospital Crossing school after rain shower; lights were fixed last month and failed again.",
+          "category": "Streetlights",
+          "ward": "Ward 10",
+          "department": "Electrical Maintenance",
+          "date_filed": "2026-07-17",
+          "date_closed": null,
+          "status": "open",
+          "resolution_remark": "assigned to junior engineer",
+          "citizen_id": "CIT-R063",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Repeat count (1)"
+          ]
+        }
+      ]
+    },
+    "1": {
+      "id": 1,
+      "label": "Sewer & Drain Overflow",
+      "issue_title": "Main Sewer Trunk Siltation & Construction Debris Blockage",
+      "category": "Drainage & Sewerage",
+      "count": 280,
+      "repeat_count": 173,
+      "repeat_rate": 61.8,
+      "reopen_rate": 44.2,
+      "shallow_closure_rate": 47.5,
+      "root_cause": "Accumulated construction debris and silt inside the main drainage trunk serving Ward 03, Ward 12 is causing rapid sewage backflow. Superficial manual rodding clears flow for only 48 hours.",
+      "evidence": [
+        "280 drainage overflow complaints with Sharp recent surge: 56 complaints in last 14 days vs 10.9 baseline.",
+        "44.2% reopen rate and 47.5% shallow closures.",
+        "Severe spatial clustering in Ward 03, Ward 12."
+      ],
+      "confidence": "high",
+      "severity": "high",
+      "affected_wards": [
+        "Ward 03",
+        "Ward 12",
+        "Ward 11",
+        "Ward 08"
+      ],
+      "top_departments": [
+        "Sanitation",
+        "Power Distribution"
+      ],
+      "recommended_actions": [
+        "Deploy high-pressure suction-cum-jetting units to desilt the full trunk line in Ward 03, Ward 12.",
+        "Inspect adjacent excavation/construction sites and install silt traps at major manhole junctions."
+      ],
+      "preventive_measures": [
+        "Mandate contractor debris containment barriers near open storm/sewer inlets.",
+        "Establish monthly silt-level inspections at known chokepoints before monsoon/peak load."
+      ],
+      "timeline": [
+        {
+          "period": "Jul 20",
+          "total": 4,
+          "repeats": 3,
+          "reopened": 1
+        },
+        {
+          "period": "Jul 27",
+          "total": 4,
+          "repeats": 3,
+          "reopened": 0
+        },
+        {
+          "period": "Aug 03",
+          "total": 6,
+          "repeats": 4,
+          "reopened": 4
+        },
+        {
+          "period": "Aug 10",
+          "total": 5,
+          "repeats": 4,
+          "reopened": 3
+        },
+        {
+          "period": "Aug 17",
+          "total": 5,
+          "repeats": 4,
+          "reopened": 1
+        },
+        {
+          "period": "Aug 24",
+          "total": 4,
+          "repeats": 4,
+          "reopened": 3
+        },
+        {
+          "period": "Aug 31",
+          "total": 6,
+          "repeats": 2,
+          "reopened": 1
+        },
+        {
+          "period": "Sep 07",
+          "total": 2,
+          "repeats": 1,
+          "reopened": 0
+        },
+        {
+          "period": "Sep 14",
+          "total": 6,
+          "repeats": 4,
+          "reopened": 1
+        },
+        {
+          "period": "Sep 21",
+          "total": 5,
+          "repeats": 4,
+          "reopened": 0
+        },
+        {
+          "period": "Sep 28",
+          "total": 4,
+          "repeats": 1,
+          "reopened": 1
+        },
+        {
+          "period": "Oct 05",
+          "total": 1,
+          "repeats": 1,
+          "reopened": 1
+        },
+        {
+          "period": "Oct 12",
+          "total": 1,
+          "repeats": 0,
+          "reopened": 0
+        },
+        {
+          "period": "Oct 19",
+          "total": 6,
+          "repeats": 3,
+          "reopened": 1
+        },
+        {
+          "period": "Oct 26",
+          "total": 4,
+          "repeats": 2,
+          "reopened": 1
+        },
+        {
+          "period": "Nov 02",
+          "total": 4,
+          "repeats": 4,
+          "reopened": 4
+        },
+        {
+          "period": "Nov 09",
+          "total": 17,
+          "repeats": 11,
+          "reopened": 5
+        },
+        {
+          "period": "Nov 16",
+          "total": 20,
+          "repeats": 17,
+          "reopened": 6
+        },
+        {
+          "period": "Nov 23",
+          "total": 33,
+          "repeats": 23,
+          "reopened": 6
+        },
+        {
+          "period": "Nov 30",
+          "total": 5,
+          "repeats": 2,
+          "reopened": 0
+        }
+      ],
+      "ward_breakdown": [
+        {
+          "ward": "Ward 03",
+          "count": 71,
+          "repeat_rate": 80.3
+        },
+        {
+          "ward": "Ward 12",
+          "count": 46,
+          "repeat_rate": 60.9
+        },
+        {
+          "ward": "Ward 11",
+          "count": 45,
+          "repeat_rate": 48.9
+        },
+        {
+          "ward": "Ward 08",
+          "count": 37,
+          "repeat_rate": 64.9
+        },
+        {
+          "ward": "Ward 05",
+          "count": 21,
+          "repeat_rate": 47.6
+        },
+        {
+          "ward": "Ward 02",
+          "count": 20,
+          "repeat_rate": 55.0
+        },
+        {
+          "ward": "Ward 09",
+          "count": 18,
+          "repeat_rate": 50.0
+        },
+        {
+          "ward": "Ward 01",
+          "count": 10,
+          "repeat_rate": 70.0
+        },
+        {
+          "ward": "Ward 10",
+          "count": 7,
+          "repeat_rate": 42.9
+        },
+        {
+          "ward": "Ward 06",
+          "count": 5,
+          "repeat_rate": 40.0
+        }
+      ],
+      "closure_remarks_breakdown": [
+        {
+          "remark": "attended by field staff",
+          "count": 25
+        },
+        {
+          "remark": "action taken",
+          "count": 20
+        },
+        {
+          "remark": "checked and ok",
+          "count": 18
+        },
+        {
+          "remark": "issue resolved",
+          "count": 17
+        },
+        {
+          "remark": "done",
+          "count": 17
+        },
+        {
+          "remark": "resolved",
+          "count": 16
+        }
+      ],
+      "sample_complaints": [
+        {
+          "id": "GRV-00171",
+          "complaint_text": "Stray dog menace increasing around Temple Lane residential blocks during night hours.",
+          "category": "Civic Amenities",
+          "ward": "Ward 10",
+          "department": "Enforcement & Parks",
+          "date_filed": "2026-01-23",
+          "date_closed": "2026-02-05",
+          "status": "closed",
+          "resolution_remark": "rectified temporarily",
+          "citizen_id": "CIT-0541",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-00244",
+          "complaint_text": "Stray dog menace increasing around Hospital Crossing residential blocks during night hours.",
+          "category": "Civic Amenities",
+          "ward": "Ward 05",
+          "department": "Enforcement & Parks",
+          "date_filed": "2026-02-10",
+          "date_closed": "2026-02-17",
+          "status": "reopened",
+          "resolution_remark": "checked and ok",
+          "citizen_id": "CIT-0272",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-00250",
+          "complaint_text": "Stray dog menace increasing around Hospital Crossing residential blocks during night hours.",
+          "category": "Civic Amenities",
+          "ward": "Ward 05",
+          "department": "Enforcement & Parks",
+          "date_filed": "2026-02-12",
+          "date_closed": "2026-02-14",
+          "status": "reopened",
+          "resolution_remark": "checked and ok",
+          "citizen_id": "CIT-0252",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)",
+            "Same citizen refiled within 30d"
+          ]
+        },
+        {
+          "id": "GRV-00572",
+          "complaint_text": "Stray dog menace increasing around Shastri Market residential blocks during night hours.",
+          "category": "Civic Amenities",
+          "ward": "Ward 05",
+          "department": "Enforcement & Parks",
+          "date_filed": "2026-05-07",
+          "date_closed": "2026-05-16",
+          "status": "closed",
+          "resolution_remark": "Milled damaged asphalt layer and laid hot-mix bitumen with side drain slope",
+          "citizen_id": "CIT-0249",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-00602",
+          "complaint_text": "Stray dog menace increasing around Shastri Market residential blocks during night hours.",
+          "category": "Civic Amenities",
+          "ward": "Ward 02",
+          "department": "Enforcement & Parks",
+          "date_filed": "2026-05-17",
+          "date_closed": "2026-05-27",
+          "status": "reopened",
+          "resolution_remark": "issue resolved",
+          "citizen_id": "CIT-R178",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-00676",
+          "complaint_text": "Stray dog menace increasing around Nehru Colony residential blocks during night hours.",
+          "category": "Civic Amenities",
+          "ward": "Ward 02",
+          "department": "Enforcement & Parks",
+          "date_filed": "2026-06-03",
+          "date_closed": "2026-06-08",
+          "status": "closed",
+          "resolution_remark": "forwarded to department",
+          "citizen_id": "CIT-0069",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-00583",
+          "complaint_text": "Stray dog menace increasing around Gandhi Chowk residential blocks during night hours.",
+          "category": "Civic Amenities",
+          "ward": "Ward 02",
+          "department": "Enforcement & Parks",
+          "date_filed": "2026-05-11",
+          "date_closed": "2026-05-15",
+          "status": "reopened",
+          "resolution_remark": "resolved",
+          "citizen_id": "CIT-0104",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-00955",
+          "complaint_text": "Stray dog menace increasing around Temple Lane residential blocks during night hours.",
+          "category": "Civic Amenities",
+          "ward": "Ward 09",
+          "department": "Enforcement & Parks",
+          "date_filed": "2026-08-09",
+          "date_closed": "2026-08-17",
+          "status": "reopened",
+          "resolution_remark": "done",
+          "citizen_id": "CIT-0512",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-01342",
+          "complaint_text": "Main sewer chamber choked in Ward 11, dirty water mixing near drinking line.",
+          "category": "Drainage & Sewerage",
+          "ward": "Ward 11",
+          "department": "Sanitation",
+          "date_filed": "2026-11-11",
+          "date_closed": "2026-11-20",
+          "status": "closed",
+          "resolution_remark": "Sealed underground junction box with waterproof resin and replaced MCB",
+          "citizen_id": "CIT-0634",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-01225",
+          "complaint_text": "Stray dog menace increasing around Shastri Market residential blocks during night hours.",
+          "category": "Civic Amenities",
+          "ward": "Ward 02",
+          "department": "Enforcement & Parks",
+          "date_filed": "2026-10-15",
+          "date_closed": "2026-10-19",
+          "status": "closed",
+          "resolution_remark": "Deployed backup compactor truck and updated Monday/Thursday beat roster",
+          "citizen_id": "CIT-R182",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-01012",
+          "complaint_text": "Stray dog menace increasing around Shastri Market residential blocks during night hours.",
+          "category": "Civic Amenities",
+          "ward": "Ward 05",
+          "department": "Enforcement & Parks",
+          "date_filed": "2026-08-23",
+          "date_closed": "2026-09-01",
+          "status": "closed",
+          "resolution_remark": "action taken",
+          "citizen_id": "CIT-0300",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-01249",
+          "complaint_text": "Distribution transformer overheating and tripping every night in Ward 08 residential sector.",
+          "category": "Electricity",
+          "ward": "Ward 08",
+          "department": "Power Distribution",
+          "date_filed": "2026-10-20",
+          "date_closed": "2026-10-26",
+          "status": "closed",
+          "resolution_remark": "attended by field staff",
+          "citizen_id": "CIT-0422",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-00424",
+          "complaint_text": "Frequent voltage fluctuation between 160V and 260V during evening hours near Hospital Crossing.",
+          "category": "Electricity",
+          "ward": "Ward 11",
+          "department": "Power Distribution",
+          "date_filed": "2026-04-05",
+          "date_closed": "2026-04-18",
+          "status": "closed",
+          "resolution_remark": "Deployed backup compactor truck and updated Monday/Thursday beat roster",
+          "citizen_id": "CIT-R160",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-00247",
+          "complaint_text": "Frequent voltage fluctuation between 160V and 260V during evening hours near Temple Lane.",
+          "category": "Electricity",
+          "ward": "Ward 08",
+          "department": "Power Distribution",
+          "date_filed": "2026-02-11",
+          "date_closed": "2026-02-22",
+          "status": "closed",
+          "resolution_remark": "forwarded to department",
+          "citizen_id": "CIT-R157",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-01433",
+          "complaint_text": "Bar-bar sewer jam ho raha hai Kisan Mandi chowk par, jetting machine ki zaroorat hai.",
+          "category": "Drainage & Sewerage",
+          "ward": "Ward 03",
+          "department": "Sanitation",
+          "date_filed": "2026-11-24",
+          "date_closed": "2026-11-26",
+          "status": "closed",
+          "resolution_remark": "Desilted 120m main sewer trunk with suction jetting unit and removed debris",
+          "citizen_id": "CIT-0165",
+          "repeat_count": 2,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Repeat count (2)",
+            "Same citizen refiled within 30d"
+          ]
+        }
+      ]
+    },
+    "2": {
+      "id": 2,
+      "label": "Missed Garbage Pickup",
+      "issue_title": "Scheduled Monday/Thursday Solid Waste Collection Breakdown",
+      "category": "Solid Waste",
+      "count": 217,
+      "repeat_count": 123,
+      "repeat_rate": 56.7,
+      "reopen_rate": 39.2,
+      "shallow_closure_rate": 49.4,
+      "root_cause": "Chronic route gaps on Mondays and Thursdays across Ward 09, Ward 02, Ward 05 due to overlapping compactor maintenance schedules and unstaffed beat shifts. Tickets are marked resolved after ad-hoc clearance without fixing the recurring weekday roster deficit.",
+      "evidence": [
+        "217 complaints citing missed door-to-door garbage vans and overflowing bins.",
+        "Temporal pattern: 76% of complaints occur on Thursday and Monday; Sharp recent surge: 24 complaints in last 14 days vs 8.4 baseline.",
+        "56.7% repeat complaint rate with 49.4% shallow closures."
+      ],
+      "confidence": "high",
+      "severity": "high",
+      "affected_wards": [
+        "Ward 09",
+        "Ward 02",
+        "Ward 05",
+        "Ward 01"
+      ],
+      "top_departments": [
+        "Sanitation",
+        "Enforcement & Parks"
+      ],
+      "recommended_actions": [
+        "Reassign standby tipper vehicles exclusively to Monday/Thursday morning beats in Ward 09, Ward 02, Ward 05.",
+        "Shift routine fleet servicing from Monday/Thursday to Sunday off-peak hours.",
+        "Require GPS route-completion logs before closing missed-pickup grievances."
+      ],
+      "preventive_measures": [
+        "Enable automated geofence alerts when a collection van misses a ward street for >24 hours.",
+        "Publish live collection schedules and backup vehicle dispatch rules per ward."
+      ],
+      "timeline": [
+        {
+          "period": "Jul 20",
+          "total": 7,
+          "repeats": 5,
+          "reopened": 3
+        },
+        {
+          "period": "Jul 27",
+          "total": 8,
+          "repeats": 5,
+          "reopened": 4
+        },
+        {
+          "period": "Aug 03",
+          "total": 8,
+          "repeats": 7,
+          "reopened": 1
+        },
+        {
+          "period": "Aug 10",
+          "total": 2,
+          "repeats": 1,
+          "reopened": 0
+        },
+        {
+          "period": "Aug 17",
+          "total": 2,
+          "repeats": 1,
+          "reopened": 1
+        },
+        {
+          "period": "Aug 24",
+          "total": 1,
+          "repeats": 0,
+          "reopened": 0
+        },
+        {
+          "period": "Aug 31",
+          "total": 4,
+          "repeats": 1,
+          "reopened": 0
+        },
+        {
+          "period": "Sep 07",
+          "total": 2,
+          "repeats": 0,
+          "reopened": 0
+        },
+        {
+          "period": "Sep 14",
+          "total": 4,
+          "repeats": 4,
+          "reopened": 1
+        },
+        {
+          "period": "Sep 21",
+          "total": 3,
+          "repeats": 2,
+          "reopened": 0
+        },
+        {
+          "period": "Sep 28",
+          "total": 6,
+          "repeats": 5,
+          "reopened": 2
+        },
+        {
+          "period": "Oct 05",
+          "total": 2,
+          "repeats": 2,
+          "reopened": 1
+        },
+        {
+          "period": "Oct 12",
+          "total": 4,
+          "repeats": 3,
+          "reopened": 1
+        },
+        {
+          "period": "Oct 19",
+          "total": 5,
+          "repeats": 2,
+          "reopened": 1
+        },
+        {
+          "period": "Oct 26",
+          "total": 3,
+          "repeats": 2,
+          "reopened": 1
+        },
+        {
+          "period": "Nov 02",
+          "total": 2,
+          "repeats": 2,
+          "reopened": 2
+        },
+        {
+          "period": "Nov 09",
+          "total": 5,
+          "repeats": 2,
+          "reopened": 1
+        },
+        {
+          "period": "Nov 16",
+          "total": 11,
+          "repeats": 8,
+          "reopened": 5
+        },
+        {
+          "period": "Nov 23",
+          "total": 12,
+          "repeats": 8,
+          "reopened": 3
+        },
+        {
+          "period": "Nov 30",
+          "total": 2,
+          "repeats": 1,
+          "reopened": 1
+        }
+      ],
+      "ward_breakdown": [
+        {
+          "ward": "Ward 09",
+          "count": 65,
+          "repeat_rate": 69.2
+        },
+        {
+          "ward": "Ward 02",
+          "count": 56,
+          "repeat_rate": 57.1
+        },
+        {
+          "ward": "Ward 05",
+          "count": 44,
+          "repeat_rate": 45.5
+        },
+        {
+          "ward": "Ward 01",
+          "count": 16,
+          "repeat_rate": 43.8
+        },
+        {
+          "ward": "Ward 03",
+          "count": 14,
+          "repeat_rate": 57.1
+        },
+        {
+          "ward": "Ward 12",
+          "count": 14,
+          "repeat_rate": 64.3
+        },
+        {
+          "ward": "Ward 06",
+          "count": 3,
+          "repeat_rate": 33.3
+        },
+        {
+          "ward": "Ward 10",
+          "count": 3,
+          "repeat_rate": 0.0
+        },
+        {
+          "ward": "Ward 11",
+          "count": 2,
+          "repeat_rate": 50.0
+        }
+      ],
+      "closure_remarks_breakdown": [
+        {
+          "remark": "forwarded to department",
+          "count": 27
+        },
+        {
+          "remark": "rectified temporarily",
+          "count": 24
+        },
+        {
+          "remark": "checked and ok",
+          "count": 24
+        },
+        {
+          "remark": "action taken",
+          "count": 18
+        },
+        {
+          "remark": "resolved",
+          "count": 16
+        },
+        {
+          "remark": "attended by field staff",
+          "count": 11
+        }
+      ],
+      "sample_complaints": [
+        {
+          "id": "GRV-00046",
+          "complaint_text": "Overflowing community dustbin at Ambedkar Park, scheduled Monday clearance not done.",
+          "category": "Solid Waste",
+          "ward": "Ward 09",
+          "department": "Sanitation",
+          "date_filed": "2025-12-22",
+          "date_closed": "2026-01-03",
+          "status": "reopened",
+          "resolution_remark": "matter closed",
+          "citizen_id": "CIT-0483",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-00192",
+          "complaint_text": "Kachra gadi Monday aur Thursday ko nahi aati Azad Nagar gali mein, badboo fail rahi hai.",
+          "category": "Solid Waste",
+          "ward": "Ward 02",
+          "department": "Sanitation",
+          "date_filed": "2026-02-02",
+          "date_closed": "2026-02-08",
+          "status": "reopened",
+          "resolution_remark": "resolved",
+          "citizen_id": "CIT-0099",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-00360",
+          "complaint_text": "Kachra gadi Monday aur Thursday ko nahi aati Old Bus Stand gali mein, badboo fail rahi hai.",
+          "category": "Solid Waste",
+          "ward": "Ward 09",
+          "department": "Sanitation",
+          "date_filed": "2026-03-16",
+          "date_closed": "2026-03-28",
+          "status": "closed",
+          "resolution_remark": "issue resolved",
+          "citizen_id": "CIT-0494",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-00778",
+          "complaint_text": "Kachra gadi Monday aur Thursday ko nahi aati Nehru Colony gali mein, badboo fail rahi hai.",
+          "category": "Solid Waste",
+          "ward": "Ward 02",
+          "department": "Sanitation",
+          "date_filed": "2026-06-29",
+          "date_closed": "2026-07-12",
+          "status": "closed",
+          "resolution_remark": "attended by field staff",
+          "citizen_id": "CIT-0067",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-00791",
+          "complaint_text": "Door-to-door waste pickup skipped again this Thursday; bins overflowing near Model Town.",
+          "category": "Solid Waste",
+          "ward": "Ward 09",
+          "department": "Sanitation",
+          "date_filed": "2026-07-02",
+          "date_closed": "2026-07-05",
+          "status": "closed",
+          "resolution_remark": "checked and ok",
+          "citizen_id": "CIT-0498",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Repeat count (1)",
+            "Same citizen refiled within 30d"
+          ]
+        },
+        {
+          "id": "GRV-00787",
+          "complaint_text": "Garbage collection van did not arrive today on Thursday in Ward 05, waste piling up on street.",
+          "category": "Solid Waste",
+          "ward": "Ward 05",
+          "department": "Sanitation",
+          "date_filed": "2026-07-02",
+          "date_closed": "2026-07-06",
+          "status": "closed",
+          "resolution_remark": "forwarded to department",
+          "citizen_id": "CIT-0284",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-00604",
+          "complaint_text": "Kachra gadi Monday aur Thursday ko nahi aati Shastri Market gali mein, badboo fail rahi hai.",
+          "category": "Solid Waste",
+          "ward": "Ward 02",
+          "department": "Sanitation",
+          "date_filed": "2026-05-18",
+          "date_closed": "2026-05-20",
+          "status": "reopened",
+          "resolution_remark": "done",
+          "citizen_id": "CIT-R033",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-00410",
+          "complaint_text": "Kachra gadi Monday aur Thursday ko nahi aati Nehru Colony gali mein, badboo fail rahi hai.",
+          "category": "Solid Waste",
+          "ward": "Ward 09",
+          "department": "Sanitation",
+          "date_filed": "2026-04-02",
+          "date_closed": "2026-04-03",
+          "status": "closed",
+          "resolution_remark": "forwarded to department",
+          "citizen_id": "CIT-0509",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-01373",
+          "complaint_text": "Kachra gadi Monday aur Thursday ko nahi aati Old Bus Stand gali mein, badboo fail rahi hai.",
+          "category": "Solid Waste",
+          "ward": "Ward 02",
+          "department": "Sanitation",
+          "date_filed": "2026-11-16",
+          "date_closed": "2026-11-24",
+          "status": "reopened",
+          "resolution_remark": "action taken",
+          "citizen_id": "CIT-R027",
+          "repeat_count": 5,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (5)"
+          ]
+        },
+        {
+          "id": "GRV-01208",
+          "complaint_text": "Kachra gadi Monday aur Thursday ko nahi aati Subhash Nagar gali mein, badboo fail rahi hai.",
+          "category": "Solid Waste",
+          "ward": "Ward 09",
+          "department": "Sanitation",
+          "date_filed": "2026-10-10",
+          "date_closed": "2026-10-20",
+          "status": "closed",
+          "resolution_remark": "forwarded to department",
+          "citizen_id": "CIT-R030",
+          "repeat_count": 2,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Repeat count (2)"
+          ]
+        },
+        {
+          "id": "GRV-01185",
+          "complaint_text": "Kachra gadi Monday aur Thursday ko nahi aati Shastri Market gali mein, badboo fail rahi hai.",
+          "category": "Solid Waste",
+          "ward": "Ward 05",
+          "department": "Sanitation",
+          "date_filed": "2026-10-01",
+          "date_closed": "2026-10-05",
+          "status": "reopened",
+          "resolution_remark": "resolved",
+          "citizen_id": "CIT-R044",
+          "repeat_count": 2,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (2)"
+          ]
+        },
+        {
+          "id": "GRV-01303",
+          "complaint_text": "Kachra gadi Monday aur Thursday ko nahi aati Temple Lane gali mein, badboo fail rahi hai.",
+          "category": "Solid Waste",
+          "ward": "Ward 02",
+          "department": "Sanitation",
+          "date_filed": "2026-11-05",
+          "date_closed": "2026-11-08",
+          "status": "reopened",
+          "resolution_remark": "forwarded to department",
+          "citizen_id": "CIT-R043",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-01187",
+          "complaint_text": "Kachra gadi Monday aur Thursday ko nahi aati Kisan Mandi gali mein, badboo fail rahi hai.",
+          "category": "Solid Waste",
+          "ward": "Ward 05",
+          "department": "Sanitation",
+          "date_filed": "2026-10-01",
+          "date_closed": "2026-10-11",
+          "status": "reopened",
+          "resolution_remark": "checked and ok",
+          "citizen_id": "CIT-R050",
+          "repeat_count": 3,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (3)",
+            "Same citizen refiled within 30d"
+          ]
+        },
+        {
+          "id": "GRV-01101",
+          "complaint_text": "Kachra gadi Monday aur Thursday ko nahi aati Kisan Mandi gali mein, badboo fail rahi hai.",
+          "category": "Solid Waste",
+          "ward": "Ward 02",
+          "department": "Sanitation",
+          "date_filed": "2026-09-14",
+          "date_closed": "2026-09-18",
+          "status": "reopened",
+          "resolution_remark": "resolved",
+          "citizen_id": "CIT-0098",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-00906",
+          "complaint_text": "Sanitation truck missed Ward 09 beat on Thursday morning, stray cattle scattering garbage.",
+          "category": "Solid Waste",
+          "ward": "Ward 09",
+          "department": "Sanitation",
+          "date_filed": "2026-07-30",
+          "date_closed": "2026-08-01",
+          "status": "closed",
+          "resolution_remark": "rectified temporarily",
+          "citizen_id": "CIT-0532",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        }
+      ]
+    },
+    "3": {
+      "id": 3,
+      "label": "Pension Verification Delay",
+      "issue_title": "Welfare & Pension Document Verification Bottleneck",
+      "category": "Welfare & Pension",
+      "count": 175,
+      "repeat_count": 121,
+      "repeat_rate": 69.1,
+      "reopen_rate": 58.6,
+      "shallow_closure_rate": 56.2,
+      "root_cause": "Centralized stage-2 document verification backlog and officer unavailability cause approved ward-level KYC files to stall indefinitely, prompting citizens to refile multiple times.",
+      "evidence": [
+        "Highest repeat-filing rate (69.1%) and 58.6% reopen rate across Ward 01, Ward 05, Ward 03.",
+        "56.2% of closed tickets carry shallow remarks like 'forwarded' or 'matter closed' without disbursement confirmation."
+      ],
+      "confidence": "high",
+      "severity": "high",
+      "affected_wards": [
+        "Ward 01",
+        "Ward 05",
+        "Ward 03",
+        "Ward 09"
+      ],
+      "top_departments": [
+        "Social Welfare"
+      ],
+      "recommended_actions": [
+        "Clear the stage-2 verification backlog via a 7-day ward-level verification camp and delegate approval limits.",
+        "Integrate automated Aadhaar/bank DBT status sync so tickets cannot close until payment batch ID is attached."
+      ],
+      "preventive_measures": [
+        "Set a 10-day SLA escalation trigger for any pension file stuck at verification.",
+        "Send automated SMS status updates to citizens to eliminate blind repeat filings."
+      ],
+      "timeline": [
+        {
+          "period": "Jul 20",
+          "total": 3,
+          "repeats": 2,
+          "reopened": 2
+        },
+        {
+          "period": "Jul 27",
+          "total": 2,
+          "repeats": 2,
+          "reopened": 2
+        },
+        {
+          "period": "Aug 03",
+          "total": 1,
+          "repeats": 1,
+          "reopened": 0
+        },
+        {
+          "period": "Aug 10",
+          "total": 5,
+          "repeats": 4,
+          "reopened": 3
+        },
+        {
+          "period": "Aug 17",
+          "total": 3,
+          "repeats": 2,
+          "reopened": 2
+        },
+        {
+          "period": "Aug 24",
+          "total": 5,
+          "repeats": 4,
+          "reopened": 2
+        },
+        {
+          "period": "Aug 31",
+          "total": 2,
+          "repeats": 2,
+          "reopened": 2
+        },
+        {
+          "period": "Sep 07",
+          "total": 5,
+          "repeats": 5,
+          "reopened": 3
+        },
+        {
+          "period": "Sep 14",
+          "total": 4,
+          "repeats": 3,
+          "reopened": 2
+        },
+        {
+          "period": "Sep 21",
+          "total": 5,
+          "repeats": 4,
+          "reopened": 3
+        },
+        {
+          "period": "Sep 28",
+          "total": 2,
+          "repeats": 2,
+          "reopened": 1
+        },
+        {
+          "period": "Oct 05",
+          "total": 5,
+          "repeats": 4,
+          "reopened": 2
+        },
+        {
+          "period": "Oct 12",
+          "total": 3,
+          "repeats": 3,
+          "reopened": 0
+        },
+        {
+          "period": "Oct 19",
+          "total": 5,
+          "repeats": 4,
+          "reopened": 2
+        },
+        {
+          "period": "Oct 26",
+          "total": 6,
+          "repeats": 6,
+          "reopened": 3
+        },
+        {
+          "period": "Nov 02",
+          "total": 2,
+          "repeats": 1,
+          "reopened": 0
+        },
+        {
+          "period": "Nov 09",
+          "total": 5,
+          "repeats": 4,
+          "reopened": 2
+        },
+        {
+          "period": "Nov 16",
+          "total": 2,
+          "repeats": 2,
+          "reopened": 0
+        },
+        {
+          "period": "Nov 23",
+          "total": 2,
+          "repeats": 1,
+          "reopened": 0
+        },
+        {
+          "period": "Nov 30",
+          "total": 4,
+          "repeats": 2,
+          "reopened": 0
+        }
+      ],
+      "ward_breakdown": [
+        {
+          "ward": "Ward 01",
+          "count": 38,
+          "repeat_rate": 63.2
+        },
+        {
+          "ward": "Ward 05",
+          "count": 32,
+          "repeat_rate": 68.8
+        },
+        {
+          "ward": "Ward 03",
+          "count": 31,
+          "repeat_rate": 77.4
+        },
+        {
+          "ward": "Ward 09",
+          "count": 28,
+          "repeat_rate": 78.6
+        },
+        {
+          "ward": "Ward 11",
+          "count": 27,
+          "repeat_rate": 51.9
+        },
+        {
+          "ward": "Ward 07",
+          "count": 10,
+          "repeat_rate": 90.0
+        },
+        {
+          "ward": "Ward 04",
+          "count": 9,
+          "repeat_rate": 66.7
+        }
+      ],
+      "closure_remarks_breakdown": [
+        {
+          "remark": "resolved",
+          "count": 17
+        },
+        {
+          "remark": "rectified temporarily",
+          "count": 17
+        },
+        {
+          "remark": "action taken",
+          "count": 14
+        },
+        {
+          "remark": "attended by field staff",
+          "count": 13
+        },
+        {
+          "remark": "matter closed",
+          "count": 13
+        },
+        {
+          "remark": "issue resolved",
+          "count": 10
+        }
+      ],
+      "sample_complaints": [
+        {
+          "id": "GRV-00205",
+          "complaint_text": "Old age pension delayed for 113 days; portal shows pending at document verification desk.",
+          "category": "Welfare & Pension",
+          "ward": "Ward 01",
+          "department": "Social Welfare",
+          "date_filed": "2026-02-04",
+          "date_closed": "2026-02-13",
+          "status": "closed",
+          "resolution_remark": "Installed new LED luminaire driver and tightened overhead neutral clamp",
+          "citizen_id": "CIT-0043",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-00112",
+          "complaint_text": "Old age pension delayed for 111 days; portal shows pending at document verification desk.",
+          "category": "Welfare & Pension",
+          "ward": "Ward 05",
+          "department": "Social Welfare",
+          "date_filed": "2026-01-10",
+          "date_closed": "2026-01-21",
+          "status": "reopened",
+          "resolution_remark": "issue resolved",
+          "citizen_id": "CIT-0280",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-00432",
+          "complaint_text": "Old age pension delayed for 67 days; portal shows pending at document verification desk.",
+          "category": "Welfare & Pension",
+          "ward": "Ward 11",
+          "department": "Social Welfare",
+          "date_filed": "2026-04-08",
+          "date_closed": null,
+          "status": "open",
+          "resolution_remark": "inspection scheduled",
+          "citizen_id": "CIT-0631",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-00412",
+          "complaint_text": "Old age pension delayed for 60 days; portal shows pending at document verification desk.",
+          "category": "Welfare & Pension",
+          "ward": "Ward 03",
+          "department": "Social Welfare",
+          "date_filed": "2026-04-02",
+          "date_closed": null,
+          "status": "open",
+          "resolution_remark": "assigned to junior engineer",
+          "citizen_id": "CIT-0135",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-00689",
+          "complaint_text": "Old age pension delayed for 82 days; portal shows pending at document verification desk.",
+          "category": "Welfare & Pension",
+          "ward": "Ward 09",
+          "department": "Social Welfare",
+          "date_filed": "2026-06-09",
+          "date_closed": null,
+          "status": "open",
+          "resolution_remark": "(none)",
+          "citizen_id": "CIT-R096",
+          "repeat_count": 4,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Repeat count (4)"
+          ]
+        },
+        {
+          "id": "GRV-00576",
+          "complaint_text": "Old age pension delayed for 108 days; portal shows pending at document verification desk.",
+          "category": "Welfare & Pension",
+          "ward": "Ward 01",
+          "department": "Social Welfare",
+          "date_filed": "2026-05-09",
+          "date_closed": "2026-05-13",
+          "status": "closed",
+          "resolution_remark": "Balanced 3-phase transformer load and replaced burnt LT feeder fuse",
+          "citizen_id": "CIT-R086",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-00511",
+          "complaint_text": "Old age pension delayed for 52 days; portal shows pending at document verification desk.",
+          "category": "Welfare & Pension",
+          "ward": "Ward 09",
+          "department": "Social Welfare",
+          "date_filed": "2026-04-29",
+          "date_closed": null,
+          "status": "open",
+          "resolution_remark": "(none)",
+          "citizen_id": "CIT-0486",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-00473",
+          "complaint_text": "Old age pension delayed for 84 days; portal shows pending at document verification desk.",
+          "category": "Welfare & Pension",
+          "ward": "Ward 04",
+          "department": "Social Welfare",
+          "date_filed": "2026-04-21",
+          "date_closed": "2026-04-28",
+          "status": "closed",
+          "resolution_remark": "Milled damaged asphalt layer and laid hot-mix bitumen with side drain slope",
+          "citizen_id": "CIT-R083",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-01038",
+          "complaint_text": "Old age pension delayed for 106 days; portal shows pending at document verification desk.",
+          "category": "Welfare & Pension",
+          "ward": "Ward 11",
+          "department": "Social Welfare",
+          "date_filed": "2026-08-30",
+          "date_closed": "2026-09-05",
+          "status": "reopened",
+          "resolution_remark": "checked and ok",
+          "citizen_id": "CIT-R088",
+          "repeat_count": 3,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (3)"
+          ]
+        },
+        {
+          "id": "GRV-00860",
+          "complaint_text": "Submitted Aadhaar and bank passbook twice for pension KYC, still stuck in verification queue.",
+          "category": "Welfare & Pension",
+          "ward": "Ward 05",
+          "department": "Social Welfare",
+          "date_filed": "2026-07-20",
+          "date_closed": "2026-07-31",
+          "status": "reopened",
+          "resolution_remark": "checked and ok",
+          "citizen_id": "CIT-0284",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-01091",
+          "complaint_text": "Senior citizen pension stuck at stage-2 document verification in Ward 07 welfare counter.",
+          "category": "Welfare & Pension",
+          "ward": "Ward 07",
+          "department": "Social Welfare",
+          "date_filed": "2026-09-10",
+          "date_closed": "2026-09-22",
+          "status": "reopened",
+          "resolution_remark": "resolved",
+          "citizen_id": "CIT-0392",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-01292",
+          "complaint_text": "Old age pension delayed for 127 days; portal shows pending at document verification desk.",
+          "category": "Welfare & Pension",
+          "ward": "Ward 11",
+          "department": "Social Welfare",
+          "date_filed": "2026-10-30",
+          "date_closed": "2026-11-01",
+          "status": "reopened",
+          "resolution_remark": "forwarded to department",
+          "citizen_id": "CIT-R093",
+          "repeat_count": 2,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (2)"
+          ]
+        },
+        {
+          "id": "GRV-00203",
+          "complaint_text": "Buddha pension ka paisa nahi aaya, har baar bolte hain document verification pending hai.",
+          "category": "Welfare & Pension",
+          "ward": "Ward 05",
+          "department": "Social Welfare",
+          "date_filed": "2026-02-04",
+          "date_closed": "2026-02-08",
+          "status": "reopened",
+          "resolution_remark": "matter closed",
+          "citizen_id": "CIT-R094",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-00263",
+          "complaint_text": "Buddha pension ka paisa nahi aaya, har baar bolte hain document verification pending hai.",
+          "category": "Welfare & Pension",
+          "ward": "Ward 09",
+          "department": "Social Welfare",
+          "date_filed": "2026-02-18",
+          "date_closed": "2026-03-01",
+          "status": "reopened",
+          "resolution_remark": "matter closed",
+          "citizen_id": "CIT-0489",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-00103",
+          "complaint_text": "Buddha pension ka paisa nahi aaya, har baar bolte hain document verification pending hai.",
+          "category": "Welfare & Pension",
+          "ward": "Ward 11",
+          "department": "Social Welfare",
+          "date_filed": "2026-01-08",
+          "date_closed": "2026-01-22",
+          "status": "reopened",
+          "resolution_remark": "attended by field staff",
+          "citizen_id": "CIT-0640",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)"
+          ]
+        }
+      ]
+    },
+    "4": {
+      "id": 4,
+      "label": "Water Pressure & Pump",
+      "issue_title": "Recurring Low Water Pressure & Tri-Weekly Pump Failures",
+      "category": "Water Supply",
+      "count": 155,
+      "repeat_count": 124,
+      "repeat_rate": 80.0,
+      "reopen_rate": 54.1,
+      "shallow_closure_rate": 60.0,
+      "root_cause": "Aging feeder pipeline leaks combined with repeated booster pump starter/relay failures in Ward 04, Ward 07. Field teams perform temporary pump restarts and close tickets superficially without replacing corroded valves or worn pump starters, causing failures to recur roughly every 3 weeks.",
+      "evidence": [
+        "155 complaints clustered around water pressure drops and pump trips.",
+        "Temporal pattern: Spike episodes recur roughly every ~20 days.",
+        "60.0% of closures use generic remarks (resolved, forwarded to department), driving a 54.1% reopen rate.",
+        "Hotspot concentration in Ward 04, Ward 07, Ward 08."
+      ],
+      "confidence": "high",
+      "severity": "high",
+      "affected_wards": [
+        "Ward 04",
+        "Ward 07",
+        "Ward 08"
+      ],
+      "top_departments": [
+        "Water Works"
+      ],
+      "recommended_actions": [
+        "Conduct ultrasonic leak detection & pressure logging along the primary feeder line in Ward 04, Ward 07.",
+        "Replace aging booster pump starters/relays and install automated low-voltage cutoff protection.",
+        "Require pressure-gauge photo verification (PSI reading) before closing any Water Works ticket."
+      ],
+      "preventive_measures": [
+        "Schedule 15-day preventive pump maintenance instead of reactive repairs.",
+        "Deploy IoT inline pressure sensors at ward tail-ends to trigger alerts before citizen complaints spike.",
+        "Block generic 'issue resolved' closure remarks in the portal for Water Works."
+      ],
+      "timeline": [
+        {
+          "period": "Jul 20",
+          "total": 1,
+          "repeats": 1,
+          "reopened": 1
+        },
+        {
+          "period": "Jul 27",
+          "total": 4,
+          "repeats": 3,
+          "reopened": 1
+        },
+        {
+          "period": "Aug 03",
+          "total": 0,
+          "repeats": 0,
+          "reopened": 0
+        },
+        {
+          "period": "Aug 10",
+          "total": 4,
+          "repeats": 4,
+          "reopened": 3
+        },
+        {
+          "period": "Aug 17",
+          "total": 1,
+          "repeats": 0,
+          "reopened": 0
+        },
+        {
+          "period": "Aug 24",
+          "total": 0,
+          "repeats": 0,
+          "reopened": 0
+        },
+        {
+          "period": "Aug 31",
+          "total": 4,
+          "repeats": 3,
+          "reopened": 0
+        },
+        {
+          "period": "Sep 07",
+          "total": 5,
+          "repeats": 5,
+          "reopened": 2
+        },
+        {
+          "period": "Sep 14",
+          "total": 0,
+          "repeats": 0,
+          "reopened": 0
+        },
+        {
+          "period": "Sep 21",
+          "total": 4,
+          "repeats": 4,
+          "reopened": 1
+        },
+        {
+          "period": "Sep 28",
+          "total": 3,
+          "repeats": 2,
+          "reopened": 2
+        },
+        {
+          "period": "Oct 05",
+          "total": 0,
+          "repeats": 0,
+          "reopened": 0
+        },
+        {
+          "period": "Oct 12",
+          "total": 3,
+          "repeats": 3,
+          "reopened": 2
+        },
+        {
+          "period": "Oct 19",
+          "total": 4,
+          "repeats": 4,
+          "reopened": 2
+        },
+        {
+          "period": "Oct 26",
+          "total": 0,
+          "repeats": 0,
+          "reopened": 0
+        },
+        {
+          "period": "Nov 02",
+          "total": 2,
+          "repeats": 2,
+          "reopened": 2
+        },
+        {
+          "period": "Nov 09",
+          "total": 4,
+          "repeats": 4,
+          "reopened": 3
+        },
+        {
+          "period": "Nov 16",
+          "total": 0,
+          "repeats": 0,
+          "reopened": 0
+        },
+        {
+          "period": "Nov 23",
+          "total": 0,
+          "repeats": 0,
+          "reopened": 0
+        },
+        {
+          "period": "Nov 30",
+          "total": 0,
+          "repeats": 0,
+          "reopened": 0
+        }
+      ],
+      "ward_breakdown": [
+        {
+          "ward": "Ward 04",
+          "count": 73,
+          "repeat_rate": 82.2
+        },
+        {
+          "ward": "Ward 07",
+          "count": 66,
+          "repeat_rate": 75.8
+        },
+        {
+          "ward": "Ward 08",
+          "count": 16,
+          "repeat_rate": 87.5
+        }
+      ],
+      "closure_remarks_breakdown": [
+        {
+          "remark": "resolved",
+          "count": 21
+        },
+        {
+          "remark": "forwarded to department",
+          "count": 18
+        },
+        {
+          "remark": "action taken",
+          "count": 17
+        },
+        {
+          "remark": "matter closed",
+          "count": 12
+        },
+        {
+          "remark": "checked and ok",
+          "count": 12
+        },
+        {
+          "remark": "attended by field staff",
+          "count": 11
+        }
+      ],
+      "sample_complaints": [
+        {
+          "id": "GRV-00007",
+          "complaint_text": "Paani bilkul nahi aa raha subah se, sirf boond boond tapak raha hai Hospital Crossing ke paas.",
+          "category": "Water Supply",
+          "ward": "Ward 07",
+          "department": "Water Works",
+          "date_filed": "2025-12-05",
+          "date_closed": null,
+          "status": "open",
+          "resolution_remark": "assigned to junior engineer",
+          "citizen_id": "CIT-R009",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-00165",
+          "complaint_text": "Recurring low water flow in Ward 07 block B \u2014 third time this quarter after temporary repair.",
+          "category": "Water Supply",
+          "ward": "Ward 07",
+          "department": "Water Works",
+          "date_filed": "2026-01-20",
+          "date_closed": "2026-01-27",
+          "status": "closed",
+          "resolution_remark": "checked and ok",
+          "citizen_id": "CIT-0370",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-00157",
+          "complaint_text": "Paani bilkul nahi aa raha subah se, sirf boond boond tapak raha hai Hospital Crossing ke paas.",
+          "category": "Water Supply",
+          "ward": "Ward 04",
+          "department": "Water Works",
+          "date_filed": "2026-01-19",
+          "date_closed": "2026-01-29",
+          "status": "closed",
+          "resolution_remark": "resolved",
+          "citizen_id": "CIT-R004",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-00448",
+          "complaint_text": "Paani bilkul nahi aa raha subah se, sirf boond boond tapak raha hai Azad Nagar ke paas.",
+          "category": "Water Supply",
+          "ward": "Ward 04",
+          "department": "Water Works",
+          "date_filed": "2026-04-12",
+          "date_closed": "2026-04-18",
+          "status": "reopened",
+          "resolution_remark": "attended by field staff",
+          "citizen_id": "CIT-0183",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-00458",
+          "complaint_text": "Paani bilkul nahi aa raha subah se, sirf boond boond tapak raha hai Kisan Mandi ke paas.",
+          "category": "Water Supply",
+          "ward": "Ward 07",
+          "department": "Water Works",
+          "date_filed": "2026-04-14",
+          "date_closed": "2026-04-19",
+          "status": "closed",
+          "resolution_remark": "forwarded to department",
+          "citizen_id": "CIT-0400",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-00635",
+          "complaint_text": "Paani bilkul nahi aa raha subah se, sirf boond boond tapak raha hai Model Town ke paas.",
+          "category": "Water Supply",
+          "ward": "Ward 07",
+          "department": "Water Works",
+          "date_filed": "2026-05-25",
+          "date_closed": "2026-05-30",
+          "status": "closed",
+          "resolution_remark": "checked and ok",
+          "citizen_id": "CIT-R007",
+          "repeat_count": 2,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Repeat count (2)"
+          ]
+        },
+        {
+          "id": "GRV-00893",
+          "complaint_text": "Paani bilkul nahi aa raha subah se, sirf boond boond tapak raha hai Hospital Crossing ke paas.",
+          "category": "Water Supply",
+          "ward": "Ward 08",
+          "department": "Water Works",
+          "date_filed": "2026-07-27",
+          "date_closed": "2026-08-07",
+          "status": "reopened",
+          "resolution_remark": "forwarded to department",
+          "citizen_id": "CIT-0457",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-00813",
+          "complaint_text": "Paani bilkul nahi aa raha subah se, sirf boond boond tapak raha hai Hospital Crossing ke paas.",
+          "category": "Water Supply",
+          "ward": "Ward 04",
+          "department": "Water Works",
+          "date_filed": "2026-07-05",
+          "date_closed": "2026-07-06",
+          "status": "closed",
+          "resolution_remark": "action taken",
+          "citizen_id": "CIT-R023",
+          "repeat_count": 2,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Repeat count (2)"
+          ]
+        },
+        {
+          "id": "GRV-00725",
+          "complaint_text": "Paani bilkul nahi aa raha subah se, sirf boond boond tapak raha hai Shastri Market ke paas.",
+          "category": "Water Supply",
+          "ward": "Ward 04",
+          "department": "Water Works",
+          "date_filed": "2026-06-15",
+          "date_closed": "2026-06-19",
+          "status": "closed",
+          "resolution_remark": "forwarded to department",
+          "citizen_id": "CIT-R010",
+          "repeat_count": 3,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Repeat count (3)"
+          ]
+        },
+        {
+          "id": "GRV-00735",
+          "complaint_text": "Recurring low water flow in Ward 04 block B \u2014 third time this quarter after temporary repair.",
+          "category": "Water Supply",
+          "ward": "Ward 04",
+          "department": "Water Works",
+          "date_filed": "2026-06-16",
+          "date_closed": "2026-06-24",
+          "status": "reopened",
+          "resolution_remark": "matter closed",
+          "citizen_id": "CIT-0240",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-00812",
+          "complaint_text": "Paani bilkul nahi aa raha subah se, sirf boond boond tapak raha hai Nehru Colony ke paas.",
+          "category": "Water Supply",
+          "ward": "Ward 07",
+          "department": "Water Works",
+          "date_filed": "2026-07-05",
+          "date_closed": null,
+          "status": "open",
+          "resolution_remark": "assigned to junior engineer",
+          "citizen_id": "CIT-0371",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-00633",
+          "complaint_text": "Paani bilkul nahi aa raha subah se, sirf boond boond tapak raha hai Azad Nagar ke paas.",
+          "category": "Water Supply",
+          "ward": "Ward 04",
+          "department": "Water Works",
+          "date_filed": "2026-05-25",
+          "date_closed": "2026-05-31",
+          "status": "closed",
+          "resolution_remark": "matter closed",
+          "citizen_id": "CIT-0183",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-00636",
+          "complaint_text": "Paani bilkul nahi aa raha subah se, sirf boond boond tapak raha hai Old Bus Stand ke paas.",
+          "category": "Water Supply",
+          "ward": "Ward 04",
+          "department": "Water Works",
+          "date_filed": "2026-05-25",
+          "date_closed": "2026-06-07",
+          "status": "closed",
+          "resolution_remark": "Sealed underground junction box with waterproof resin and replaced MCB",
+          "citizen_id": "CIT-R025",
+          "repeat_count": 9,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Repeat count (9)",
+            "Same citizen refiled within 30d"
+          ]
+        },
+        {
+          "id": "GRV-00521",
+          "complaint_text": "Paani bilkul nahi aa raha subah se, sirf boond boond tapak raha hai Old Bus Stand ke paas.",
+          "category": "Water Supply",
+          "ward": "Ward 04",
+          "department": "Water Works",
+          "date_filed": "2026-05-01",
+          "date_closed": "2026-05-09",
+          "status": "closed",
+          "resolution_remark": "matter closed",
+          "citizen_id": "CIT-R006",
+          "repeat_count": 4,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Repeat count (4)"
+          ]
+        },
+        {
+          "id": "GRV-00523",
+          "complaint_text": "Paani bilkul nahi aa raha subah se, sirf boond boond tapak raha hai Old Bus Stand ke paas.",
+          "category": "Water Supply",
+          "ward": "Ward 04",
+          "department": "Water Works",
+          "date_filed": "2026-05-01",
+          "date_closed": "2026-05-09",
+          "status": "closed",
+          "resolution_remark": "checked and ok",
+          "citizen_id": "CIT-R004",
+          "repeat_count": 2,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Repeat count (2)",
+            "Same citizen refiled within 30d"
+          ]
+        }
+      ]
+    },
+    "5": {
+      "id": 5,
+      "label": "Water Pressure & Pump",
+      "issue_title": "Recurring Low Water Pressure & Tri-Weekly Pump Failures",
+      "category": "Water Supply",
+      "count": 125,
+      "repeat_count": 88,
+      "repeat_rate": 70.4,
+      "reopen_rate": 40.2,
+      "shallow_closure_rate": 56.1,
+      "root_cause": "Aging feeder pipeline leaks combined with repeated booster pump starter/relay failures in Ward 07, Ward 04. Field teams perform temporary pump restarts and close tickets superficially without replacing corroded valves or worn pump starters, causing failures to recur roughly every 3 weeks.",
+      "evidence": [
+        "125 complaints clustered around water pressure drops and pump trips.",
+        "Temporal pattern: Spike episodes recur roughly every ~17 days.",
+        "56.1% of closures use generic remarks (resolved, matter closed), driving a 40.2% reopen rate.",
+        "Hotspot concentration in Ward 07, Ward 04, Ward 05."
+      ],
+      "confidence": "high",
+      "severity": "high",
+      "affected_wards": [
+        "Ward 07",
+        "Ward 04",
+        "Ward 05",
+        "Ward 08"
+      ],
+      "top_departments": [
+        "Water Works",
+        "Sanitation"
+      ],
+      "recommended_actions": [
+        "Conduct ultrasonic leak detection & pressure logging along the primary feeder line in Ward 07, Ward 04.",
+        "Replace aging booster pump starters/relays and install automated low-voltage cutoff protection.",
+        "Require pressure-gauge photo verification (PSI reading) before closing any Water Works ticket."
+      ],
+      "preventive_measures": [
+        "Schedule 15-day preventive pump maintenance instead of reactive repairs.",
+        "Deploy IoT inline pressure sensors at ward tail-ends to trigger alerts before citizen complaints spike.",
+        "Block generic 'issue resolved' closure remarks in the portal for Water Works."
+      ],
+      "timeline": [
+        {
+          "period": "Jul 20",
+          "total": 4,
+          "repeats": 2,
+          "reopened": 0
+        },
+        {
+          "period": "Jul 27",
+          "total": 2,
+          "repeats": 2,
+          "reopened": 1
+        },
+        {
+          "period": "Aug 03",
+          "total": 1,
+          "repeats": 1,
+          "reopened": 0
+        },
+        {
+          "period": "Aug 10",
+          "total": 3,
+          "repeats": 3,
+          "reopened": 0
+        },
+        {
+          "period": "Aug 17",
+          "total": 2,
+          "repeats": 2,
+          "reopened": 0
+        },
+        {
+          "period": "Aug 24",
+          "total": 0,
+          "repeats": 0,
+          "reopened": 0
+        },
+        {
+          "period": "Aug 31",
+          "total": 4,
+          "repeats": 3,
+          "reopened": 3
+        },
+        {
+          "period": "Sep 07",
+          "total": 3,
+          "repeats": 3,
+          "reopened": 2
+        },
+        {
+          "period": "Sep 14",
+          "total": 0,
+          "repeats": 0,
+          "reopened": 0
+        },
+        {
+          "period": "Sep 21",
+          "total": 6,
+          "repeats": 3,
+          "reopened": 2
+        },
+        {
+          "period": "Sep 28",
+          "total": 8,
+          "repeats": 7,
+          "reopened": 4
+        },
+        {
+          "period": "Oct 05",
+          "total": 0,
+          "repeats": 0,
+          "reopened": 0
+        },
+        {
+          "period": "Oct 12",
+          "total": 6,
+          "repeats": 5,
+          "reopened": 2
+        },
+        {
+          "period": "Oct 19",
+          "total": 4,
+          "repeats": 3,
+          "reopened": 1
+        },
+        {
+          "period": "Oct 26",
+          "total": 5,
+          "repeats": 5,
+          "reopened": 0
+        },
+        {
+          "period": "Nov 02",
+          "total": 1,
+          "repeats": 1,
+          "reopened": 0
+        },
+        {
+          "period": "Nov 09",
+          "total": 5,
+          "repeats": 4,
+          "reopened": 2
+        },
+        {
+          "period": "Nov 16",
+          "total": 1,
+          "repeats": 0,
+          "reopened": 0
+        },
+        {
+          "period": "Nov 23",
+          "total": 3,
+          "repeats": 3,
+          "reopened": 0
+        },
+        {
+          "period": "Nov 30",
+          "total": 0,
+          "repeats": 0,
+          "reopened": 0
+        }
+      ],
+      "ward_breakdown": [
+        {
+          "ward": "Ward 07",
+          "count": 21,
+          "repeat_rate": 90.5
+        },
+        {
+          "ward": "Ward 04",
+          "count": 20,
+          "repeat_rate": 90.0
+        },
+        {
+          "ward": "Ward 05",
+          "count": 17,
+          "repeat_rate": 58.8
+        },
+        {
+          "ward": "Ward 08",
+          "count": 16,
+          "repeat_rate": 68.8
+        },
+        {
+          "ward": "Ward 09",
+          "count": 13,
+          "repeat_rate": 69.2
+        },
+        {
+          "ward": "Ward 02",
+          "count": 12,
+          "repeat_rate": 50.0
+        },
+        {
+          "ward": "Ward 11",
+          "count": 10,
+          "repeat_rate": 80.0
+        },
+        {
+          "ward": "Ward 10",
+          "count": 6,
+          "repeat_rate": 66.7
+        },
+        {
+          "ward": "Ward 01",
+          "count": 4,
+          "repeat_rate": 75.0
+        },
+        {
+          "ward": "Ward 06",
+          "count": 4,
+          "repeat_rate": 0.0
+        },
+        {
+          "ward": "Ward 03",
+          "count": 2,
+          "repeat_rate": 0.0
+        }
+      ],
+      "closure_remarks_breakdown": [
+        {
+          "remark": "resolved",
+          "count": 14
+        },
+        {
+          "remark": "matter closed",
+          "count": 13
+        },
+        {
+          "remark": "action taken",
+          "count": 12
+        },
+        {
+          "remark": "rectified temporarily",
+          "count": 11
+        },
+        {
+          "remark": "forwarded to department",
+          "count": 11
+        },
+        {
+          "remark": "done",
+          "count": 10
+        }
+      ],
+      "sample_complaints": [
+        {
+          "id": "GRV-00162",
+          "complaint_text": "Subah 6 baje wala paani ka pressure bahut kam hai, motor chalane par bhi tanki nahi bharti.",
+          "category": "Water Supply",
+          "ward": "Ward 08",
+          "department": "Water Works",
+          "date_filed": "2026-01-20",
+          "date_closed": "2026-01-23",
+          "status": "reopened",
+          "resolution_remark": "issue resolved",
+          "citizen_id": "CIT-R008",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-00226",
+          "complaint_text": "Subah 6 baje wala paani ka pressure bahut kam hai, motor chalane par bhi tanki nahi bharti.",
+          "category": "Water Supply",
+          "ward": "Ward 08",
+          "department": "Water Works",
+          "date_filed": "2026-02-08",
+          "date_closed": "2026-02-21",
+          "status": "closed",
+          "resolution_remark": "checked and ok",
+          "citizen_id": "CIT-R025",
+          "repeat_count": 3,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Repeat count (3)",
+            "Same citizen refiled within 30d"
+          ]
+        },
+        {
+          "id": "GRV-00164",
+          "complaint_text": "Subah 6 baje wala paani ka pressure bahut kam hai, motor chalane par bhi tanki nahi bharti.",
+          "category": "Water Supply",
+          "ward": "Ward 08",
+          "department": "Water Works",
+          "date_filed": "2026-01-20",
+          "date_closed": "2026-01-24",
+          "status": "closed",
+          "resolution_remark": "rectified temporarily",
+          "citizen_id": "CIT-R021",
+          "repeat_count": 2,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Repeat count (2)"
+          ]
+        },
+        {
+          "id": "GRV-00376",
+          "complaint_text": "Subah 6 baje wala paani ka pressure bahut kam hai, motor chalane par bhi tanki nahi bharti.",
+          "category": "Water Supply",
+          "ward": "Ward 07",
+          "department": "Water Works",
+          "date_filed": "2026-03-21",
+          "date_closed": "2026-03-28",
+          "status": "reopened",
+          "resolution_remark": "matter closed",
+          "citizen_id": "CIT-0374",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-00621",
+          "complaint_text": "Subah 6 baje wala paani ka pressure bahut kam hai, motor chalane par bhi tanki nahi bharti.",
+          "category": "Water Supply",
+          "ward": "Ward 07",
+          "department": "Water Works",
+          "date_filed": "2026-05-22",
+          "date_closed": "2026-06-05",
+          "status": "reopened",
+          "resolution_remark": "action taken",
+          "citizen_id": "CIT-0419",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-00623",
+          "complaint_text": "Subah 6 baje wala paani ka pressure bahut kam hai, motor chalane par bhi tanki nahi bharti.",
+          "category": "Water Supply",
+          "ward": "Ward 04",
+          "department": "Water Works",
+          "date_filed": "2026-05-22",
+          "date_closed": "2026-05-24",
+          "status": "closed",
+          "resolution_remark": "matter closed",
+          "citizen_id": "CIT-R006",
+          "repeat_count": 5,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Repeat count (5)",
+            "Same citizen refiled within 30d"
+          ]
+        },
+        {
+          "id": "GRV-00449",
+          "complaint_text": "Subah 6 baje wala paani ka pressure bahut kam hai, motor chalane par bhi tanki nahi bharti.",
+          "category": "Water Supply",
+          "ward": "Ward 04",
+          "department": "Water Works",
+          "date_filed": "2026-04-12",
+          "date_closed": "2026-04-15",
+          "status": "closed",
+          "resolution_remark": "action taken",
+          "citizen_id": "CIT-R018",
+          "repeat_count": 2,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Repeat count (2)"
+          ]
+        },
+        {
+          "id": "GRV-00391",
+          "complaint_text": "Subah 6 baje wala paani ka pressure bahut kam hai, motor chalane par bhi tanki nahi bharti.",
+          "category": "Water Supply",
+          "ward": "Ward 04",
+          "department": "Water Works",
+          "date_filed": "2026-03-24",
+          "date_closed": "2026-04-01",
+          "status": "reopened",
+          "resolution_remark": "issue resolved",
+          "citizen_id": "CIT-0186",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-00713",
+          "complaint_text": "Bijli ka voltage bahut kam aa raha hai Temple Lane area mein, AC aur fridge nahi chal rahe.",
+          "category": "Electricity",
+          "ward": "Ward 08",
+          "department": "Power Distribution",
+          "date_filed": "2026-06-13",
+          "date_closed": "2026-06-16",
+          "status": "closed",
+          "resolution_remark": "action taken",
+          "citizen_id": "CIT-0431",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-01226",
+          "complaint_text": "Subah 6 baje wala paani ka pressure bahut kam hai, motor chalane par bhi tanki nahi bharti.",
+          "category": "Water Supply",
+          "ward": "Ward 07",
+          "department": "Water Works",
+          "date_filed": "2026-10-16",
+          "date_closed": "2026-10-25",
+          "status": "closed",
+          "resolution_remark": "matter closed",
+          "citizen_id": "CIT-0375",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-01242",
+          "complaint_text": "Safai karamchari aur tipper vehicle Monday ko route skip kar rahe hain Ward 02 mein.",
+          "category": "Solid Waste",
+          "ward": "Ward 02",
+          "department": "Sanitation",
+          "date_filed": "2026-10-19",
+          "date_closed": "2026-10-31",
+          "status": "closed",
+          "resolution_remark": "rectified temporarily",
+          "citizen_id": "CIT-0066",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-01317",
+          "complaint_text": "Subah 6 baje wala paani ka pressure bahut kam hai, motor chalane par bhi tanki nahi bharti.",
+          "category": "Water Supply",
+          "ward": "Ward 08",
+          "department": "Water Works",
+          "date_filed": "2026-11-09",
+          "date_closed": "2026-11-16",
+          "status": "reopened",
+          "resolution_remark": "matter closed",
+          "citizen_id": "CIT-R009",
+          "repeat_count": 4,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (4)"
+          ]
+        },
+        {
+          "id": "GRV-01061",
+          "complaint_text": "Subah 6 baje wala paani ka pressure bahut kam hai, motor chalane par bhi tanki nahi bharti.",
+          "category": "Water Supply",
+          "ward": "Ward 07",
+          "department": "Water Works",
+          "date_filed": "2026-09-05",
+          "date_closed": "2026-09-06",
+          "status": "reopened",
+          "resolution_remark": "done",
+          "citizen_id": "CIT-0362",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-01059",
+          "complaint_text": "Subah 6 baje wala paani ka pressure bahut kam hai, motor chalane par bhi tanki nahi bharti.",
+          "category": "Water Supply",
+          "ward": "Ward 04",
+          "department": "Water Works",
+          "date_filed": "2026-09-05",
+          "date_closed": "2026-09-17",
+          "status": "reopened",
+          "resolution_remark": "action taken",
+          "citizen_id": "CIT-0217",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-01181",
+          "complaint_text": "Subah 6 baje wala paani ka pressure bahut kam hai, motor chalane par bhi tanki nahi bharti.",
+          "category": "Water Supply",
+          "ward": "Ward 07",
+          "department": "Water Works",
+          "date_filed": "2026-09-29",
+          "date_closed": "2026-10-10",
+          "status": "reopened",
+          "resolution_remark": "done",
+          "citizen_id": "CIT-0388",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)"
+          ]
+        }
+      ]
+    },
+    "6": {
+      "id": 6,
+      "label": "Water Pressure & Pump",
+      "issue_title": "Recurring Low Water Pressure & Tri-Weekly Pump Failures",
+      "category": "Water Supply",
+      "count": 121,
+      "repeat_count": 70,
+      "repeat_rate": 57.9,
+      "reopen_rate": 34.3,
+      "shallow_closure_rate": 52.4,
+      "root_cause": "Aging feeder pipeline leaks combined with repeated booster pump starter/relay failures in Ward 08, Ward 07. Field teams perform temporary pump restarts and close tickets superficially without replacing corroded valves or worn pump starters, causing failures to recur roughly every 3 weeks.",
+      "evidence": [
+        "121 complaints clustered around water pressure drops and pump trips.",
+        "Temporal pattern: Steady recurring baseline throughout the 12-month window.",
+        "52.4% of closures use generic remarks (resolved, attended by field staff), driving a 34.3% reopen rate.",
+        "Hotspot concentration in Ward 08, Ward 07, Ward 04."
+      ],
+      "confidence": "high",
+      "severity": "high",
+      "affected_wards": [
+        "Ward 08",
+        "Ward 07",
+        "Ward 04",
+        "Ward 01"
+      ],
+      "top_departments": [
+        "Water Works",
+        "Public Works"
+      ],
+      "recommended_actions": [
+        "Conduct ultrasonic leak detection & pressure logging along the primary feeder line in Ward 08, Ward 07.",
+        "Replace aging booster pump starters/relays and install automated low-voltage cutoff protection.",
+        "Require pressure-gauge photo verification (PSI reading) before closing any Water Works ticket."
+      ],
+      "preventive_measures": [
+        "Schedule 15-day preventive pump maintenance instead of reactive repairs.",
+        "Deploy IoT inline pressure sensors at ward tail-ends to trigger alerts before citizen complaints spike.",
+        "Block generic 'issue resolved' closure remarks in the portal for Water Works."
+      ],
+      "timeline": [
+        {
+          "period": "Jul 20",
+          "total": 1,
+          "repeats": 1,
+          "reopened": 0
+        },
+        {
+          "period": "Jul 27",
+          "total": 0,
+          "repeats": 0,
+          "reopened": 0
+        },
+        {
+          "period": "Aug 03",
+          "total": 2,
+          "repeats": 1,
+          "reopened": 1
+        },
+        {
+          "period": "Aug 10",
+          "total": 3,
+          "repeats": 3,
+          "reopened": 2
+        },
+        {
+          "period": "Aug 17",
+          "total": 0,
+          "repeats": 0,
+          "reopened": 0
+        },
+        {
+          "period": "Aug 24",
+          "total": 1,
+          "repeats": 1,
+          "reopened": 1
+        },
+        {
+          "period": "Aug 31",
+          "total": 5,
+          "repeats": 5,
+          "reopened": 1
+        },
+        {
+          "period": "Sep 07",
+          "total": 2,
+          "repeats": 2,
+          "reopened": 2
+        },
+        {
+          "period": "Sep 14",
+          "total": 1,
+          "repeats": 1,
+          "reopened": 1
+        },
+        {
+          "period": "Sep 21",
+          "total": 4,
+          "repeats": 3,
+          "reopened": 1
+        },
+        {
+          "period": "Sep 28",
+          "total": 3,
+          "repeats": 3,
+          "reopened": 0
+        },
+        {
+          "period": "Oct 05",
+          "total": 0,
+          "repeats": 0,
+          "reopened": 0
+        },
+        {
+          "period": "Oct 12",
+          "total": 5,
+          "repeats": 3,
+          "reopened": 1
+        },
+        {
+          "period": "Oct 19",
+          "total": 3,
+          "repeats": 2,
+          "reopened": 1
+        },
+        {
+          "period": "Oct 26",
+          "total": 1,
+          "repeats": 1,
+          "reopened": 1
+        },
+        {
+          "period": "Nov 02",
+          "total": 3,
+          "repeats": 3,
+          "reopened": 2
+        },
+        {
+          "period": "Nov 09",
+          "total": 5,
+          "repeats": 4,
+          "reopened": 2
+        },
+        {
+          "period": "Nov 16",
+          "total": 0,
+          "repeats": 0,
+          "reopened": 0
+        },
+        {
+          "period": "Nov 23",
+          "total": 3,
+          "repeats": 3,
+          "reopened": 1
+        },
+        {
+          "period": "Nov 30",
+          "total": 0,
+          "repeats": 0,
+          "reopened": 0
+        }
+      ],
+      "ward_breakdown": [
+        {
+          "ward": "Ward 08",
+          "count": 38,
+          "repeat_rate": 50.0
+        },
+        {
+          "ward": "Ward 07",
+          "count": 32,
+          "repeat_rate": 78.1
+        },
+        {
+          "ward": "Ward 04",
+          "count": 21,
+          "repeat_rate": 81.0
+        },
+        {
+          "ward": "Ward 01",
+          "count": 12,
+          "repeat_rate": 50.0
+        },
+        {
+          "ward": "Ward 11",
+          "count": 12,
+          "repeat_rate": 8.3
+        },
+        {
+          "ward": "Ward 02",
+          "count": 5,
+          "repeat_rate": 40.0
+        },
+        {
+          "ward": "Ward 12",
+          "count": 1,
+          "repeat_rate": 0.0
+        }
+      ],
+      "closure_remarks_breakdown": [
+        {
+          "remark": "resolved",
+          "count": 13
+        },
+        {
+          "remark": "attended by field staff",
+          "count": 13
+        },
+        {
+          "remark": "checked and ok",
+          "count": 12
+        },
+        {
+          "remark": "action taken",
+          "count": 9
+        },
+        {
+          "remark": "issue resolved",
+          "count": 9
+        },
+        {
+          "remark": "forwarded to department",
+          "count": 9
+        }
+      ],
+      "sample_complaints": [
+        {
+          "id": "GRV-00009",
+          "complaint_text": "Water supply pressure drops sharply every 3 weeks whenever the Ward 07 booster station trips.",
+          "category": "Water Supply",
+          "ward": "Ward 07",
+          "department": "Water Works",
+          "date_filed": "2025-12-05",
+          "date_closed": "2025-12-07",
+          "status": "reopened",
+          "resolution_remark": "resolved",
+          "citizen_id": "CIT-0397",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-00137",
+          "complaint_text": "Booster pump failed again in Ward 08; supply stops after 10 minutes every three weeks.",
+          "category": "Water Supply",
+          "ward": "Ward 08",
+          "department": "Water Works",
+          "date_filed": "2026-01-16",
+          "date_closed": null,
+          "status": "open",
+          "resolution_remark": "inspection scheduled",
+          "citizen_id": "CIT-R011",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-01228",
+          "complaint_text": "Water supply pressure drops sharply every 3 weeks whenever the Ward 07 booster station trips.",
+          "category": "Water Supply",
+          "ward": "Ward 07",
+          "department": "Water Works",
+          "date_filed": "2026-10-17",
+          "date_closed": null,
+          "status": "open",
+          "resolution_remark": "inspection scheduled",
+          "citizen_id": "CIT-R024",
+          "repeat_count": 11,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Repeat count (11)"
+          ]
+        },
+        {
+          "id": "GRV-00622",
+          "complaint_text": "Water supply pressure drops sharply every 3 weeks whenever the Ward 04 booster station trips.",
+          "category": "Water Supply",
+          "ward": "Ward 04",
+          "department": "Water Works",
+          "date_filed": "2026-05-22",
+          "date_closed": "2026-05-25",
+          "status": "closed",
+          "resolution_remark": "resolved",
+          "citizen_id": "CIT-0227",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Repeat count (1)",
+            "Same citizen refiled within 30d"
+          ]
+        },
+        {
+          "id": "GRV-01308",
+          "complaint_text": "Water supply pressure drops sharply every 3 weeks whenever the Ward 04 booster station trips.",
+          "category": "Water Supply",
+          "ward": "Ward 04",
+          "department": "Water Works",
+          "date_filed": "2026-11-06",
+          "date_closed": "2026-11-17",
+          "status": "reopened",
+          "resolution_remark": "checked and ok",
+          "citizen_id": "CIT-0183",
+          "repeat_count": 3,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (3)"
+          ]
+        },
+        {
+          "id": "GRV-01306",
+          "complaint_text": "Water supply pressure drops sharply every 3 weeks whenever the Ward 04 booster station trips.",
+          "category": "Water Supply",
+          "ward": "Ward 04",
+          "department": "Water Works",
+          "date_filed": "2026-11-06",
+          "date_closed": "2026-11-19",
+          "status": "closed",
+          "resolution_remark": "matter closed",
+          "citizen_id": "CIT-0189",
+          "repeat_count": 4,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Repeat count (4)"
+          ]
+        },
+        {
+          "id": "GRV-00380",
+          "complaint_text": "Water supply pressure drops sharply every 3 weeks whenever the Ward 04 booster station trips.",
+          "category": "Water Supply",
+          "ward": "Ward 04",
+          "department": "Water Works",
+          "date_filed": "2026-03-22",
+          "date_closed": "2026-04-01",
+          "status": "reopened",
+          "resolution_remark": "rectified temporarily",
+          "citizen_id": "CIT-R012",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-00012",
+          "complaint_text": "Booster pump failed again in Ward 07; supply stops after 10 minutes every three weeks.",
+          "category": "Water Supply",
+          "ward": "Ward 07",
+          "department": "Water Works",
+          "date_filed": "2025-12-07",
+          "date_closed": "2025-12-15",
+          "status": "closed",
+          "resolution_remark": "Replaced faulty submersible starter relay and pressure-tested feeder line",
+          "citizen_id": "CIT-R010",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-01064",
+          "complaint_text": "Shaam 7 se 10 baje tak bijli baar-baar trip hoti hai Ward 08 transformer se.",
+          "category": "Electricity",
+          "ward": "Ward 08",
+          "department": "Power Distribution",
+          "date_filed": "2026-09-05",
+          "date_closed": "2026-09-18",
+          "status": "reopened",
+          "resolution_remark": "resolved",
+          "citizen_id": "CIT-0440",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-00543",
+          "complaint_text": "Booster pump failed again in Ward 08; supply stops after 10 minutes every three weeks.",
+          "category": "Water Supply",
+          "ward": "Ward 08",
+          "department": "Water Works",
+          "date_filed": "2026-05-03",
+          "date_closed": "2026-05-09",
+          "status": "closed",
+          "resolution_remark": "Deployed backup compactor truck and updated Monday/Thursday beat roster",
+          "citizen_id": "CIT-0450",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-00292",
+          "complaint_text": "Water supply pressure drops sharply every 3 weeks whenever the Ward 07 booster station trips.",
+          "category": "Water Supply",
+          "ward": "Ward 07",
+          "department": "Water Works",
+          "date_filed": "2026-02-28",
+          "date_closed": "2026-03-09",
+          "status": "closed",
+          "resolution_remark": "action taken",
+          "citizen_id": "CIT-0366",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-00545",
+          "complaint_text": "Booster pump failed again in Ward 07; supply stops after 10 minutes every three weeks.",
+          "category": "Water Supply",
+          "ward": "Ward 07",
+          "department": "Water Works",
+          "date_filed": "2026-05-03",
+          "date_closed": "2026-05-13",
+          "status": "reopened",
+          "resolution_remark": "attended by field staff",
+          "citizen_id": "CIT-R016",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-00392",
+          "complaint_text": "Booster pump failed again in Ward 08; supply stops after 10 minutes every three weeks.",
+          "category": "Water Supply",
+          "ward": "Ward 08",
+          "department": "Water Works",
+          "date_filed": "2026-03-24",
+          "date_closed": "2026-03-30",
+          "status": "closed",
+          "resolution_remark": "issue resolved",
+          "citizen_id": "CIT-0476",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-00008",
+          "complaint_text": "Booster pump failed again in Ward 08; supply stops after 10 minutes every three weeks.",
+          "category": "Water Supply",
+          "ward": "Ward 08",
+          "department": "Water Works",
+          "date_filed": "2025-12-05",
+          "date_closed": "2025-12-17",
+          "status": "reopened",
+          "resolution_remark": "checked and ok",
+          "citizen_id": "CIT-0429",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-00562",
+          "complaint_text": "Booster pump failed again in Ward 08; supply stops after 10 minutes every three weeks.",
+          "category": "Water Supply",
+          "ward": "Ward 08",
+          "department": "Water Works",
+          "date_filed": "2026-05-05",
+          "date_closed": "2026-05-15",
+          "status": "closed",
+          "resolution_remark": "resolved",
+          "citizen_id": "CIT-0453",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        }
+      ]
+    },
+    "7": {
+      "id": 7,
+      "label": "Sewer & Drain Overflow",
+      "issue_title": "Main Sewer Trunk Siltation & Construction Debris Blockage",
+      "category": "Roads & Footpaths",
+      "count": 70,
+      "repeat_count": 40,
+      "repeat_rate": 57.1,
+      "reopen_rate": 50.9,
+      "shallow_closure_rate": 50.9,
+      "root_cause": "Accumulated construction debris and silt inside the main drainage trunk serving Ward 12, Ward 01 is causing rapid sewage backflow. Superficial manual rodding clears flow for only 48 hours.",
+      "evidence": [
+        "70 drainage overflow complaints with Sharp recent surge: 6 complaints in last 14 days vs 2.8 baseline.",
+        "50.9% reopen rate and 50.9% shallow closures.",
+        "Severe spatial clustering in Ward 12, Ward 01."
+      ],
+      "confidence": "high",
+      "severity": "high",
+      "affected_wards": [
+        "Ward 12",
+        "Ward 01",
+        "Ward 03",
+        "Ward 11"
+      ],
+      "top_departments": [
+        "Public Works",
+        "Sanitation"
+      ],
+      "recommended_actions": [
+        "Deploy high-pressure suction-cum-jetting units to desilt the full trunk line in Ward 12, Ward 01.",
+        "Inspect adjacent excavation/construction sites and install silt traps at major manhole junctions."
+      ],
+      "preventive_measures": [
+        "Mandate contractor debris containment barriers near open storm/sewer inlets.",
+        "Establish monthly silt-level inspections at known chokepoints before monsoon/peak load."
+      ],
+      "timeline": [
+        {
+          "period": "Jul 20",
+          "total": 2,
+          "repeats": 1,
+          "reopened": 1
+        },
+        {
+          "period": "Jul 27",
+          "total": 2,
+          "repeats": 1,
+          "reopened": 0
+        },
+        {
+          "period": "Aug 03",
+          "total": 0,
+          "repeats": 0,
+          "reopened": 0
+        },
+        {
+          "period": "Aug 10",
+          "total": 1,
+          "repeats": 1,
+          "reopened": 1
+        },
+        {
+          "period": "Aug 17",
+          "total": 3,
+          "repeats": 3,
+          "reopened": 2
+        },
+        {
+          "period": "Aug 24",
+          "total": 0,
+          "repeats": 0,
+          "reopened": 0
+        },
+        {
+          "period": "Aug 31",
+          "total": 1,
+          "repeats": 1,
+          "reopened": 1
+        },
+        {
+          "period": "Sep 07",
+          "total": 1,
+          "repeats": 0,
+          "reopened": 0
+        },
+        {
+          "period": "Sep 14",
+          "total": 2,
+          "repeats": 0,
+          "reopened": 0
+        },
+        {
+          "period": "Sep 21",
+          "total": 2,
+          "repeats": 2,
+          "reopened": 1
+        },
+        {
+          "period": "Sep 28",
+          "total": 0,
+          "repeats": 0,
+          "reopened": 0
+        },
+        {
+          "period": "Oct 05",
+          "total": 2,
+          "repeats": 0,
+          "reopened": 0
+        },
+        {
+          "period": "Oct 12",
+          "total": 2,
+          "repeats": 1,
+          "reopened": 0
+        },
+        {
+          "period": "Oct 19",
+          "total": 2,
+          "repeats": 1,
+          "reopened": 0
+        },
+        {
+          "period": "Oct 26",
+          "total": 2,
+          "repeats": 2,
+          "reopened": 1
+        },
+        {
+          "period": "Nov 02",
+          "total": 1,
+          "repeats": 1,
+          "reopened": 0
+        },
+        {
+          "period": "Nov 09",
+          "total": 7,
+          "repeats": 6,
+          "reopened": 3
+        },
+        {
+          "period": "Nov 16",
+          "total": 3,
+          "repeats": 3,
+          "reopened": 3
+        },
+        {
+          "period": "Nov 23",
+          "total": 2,
+          "repeats": 2,
+          "reopened": 1
+        },
+        {
+          "period": "Nov 30",
+          "total": 1,
+          "repeats": 1,
+          "reopened": 1
+        }
+      ],
+      "ward_breakdown": [
+        {
+          "ward": "Ward 12",
+          "count": 13,
+          "repeat_rate": 69.2
+        },
+        {
+          "ward": "Ward 01",
+          "count": 12,
+          "repeat_rate": 33.3
+        },
+        {
+          "ward": "Ward 03",
+          "count": 11,
+          "repeat_rate": 81.8
+        },
+        {
+          "ward": "Ward 11",
+          "count": 10,
+          "repeat_rate": 50.0
+        },
+        {
+          "ward": "Ward 02",
+          "count": 7,
+          "repeat_rate": 85.7
+        },
+        {
+          "ward": "Ward 05",
+          "count": 5,
+          "repeat_rate": 60.0
+        },
+        {
+          "ward": "Ward 08",
+          "count": 4,
+          "repeat_rate": 75.0
+        },
+        {
+          "ward": "Ward 09",
+          "count": 4,
+          "repeat_rate": 25.0
+        },
+        {
+          "ward": "Ward 10",
+          "count": 3,
+          "repeat_rate": 0.0
+        },
+        {
+          "ward": "Ward 06",
+          "count": 1,
+          "repeat_rate": 0.0
+        }
+      ],
+      "closure_remarks_breakdown": [
+        {
+          "remark": "attended by field staff",
+          "count": 7
+        },
+        {
+          "remark": "issue resolved",
+          "count": 6
+        },
+        {
+          "remark": "action taken",
+          "count": 6
+        },
+        {
+          "remark": "forwarded to department",
+          "count": 5
+        },
+        {
+          "remark": "rectified temporarily",
+          "count": 5
+        },
+        {
+          "remark": "matter closed",
+          "count": 5
+        }
+      ],
+      "sample_complaints": [
+        {
+          "id": "GRV-00040",
+          "complaint_text": "Broken road surface and sunken manhole cover near Subhash Nagar creating traffic bottleneck.",
+          "category": "Roads & Footpaths",
+          "ward": "Ward 02",
+          "department": "Public Works",
+          "date_filed": "2025-12-18",
+          "date_closed": null,
+          "status": "open",
+          "resolution_remark": "(none)",
+          "citizen_id": "CIT-0064",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-00104",
+          "complaint_text": "Broken road surface and sunken manhole cover near Subhash Nagar creating traffic bottleneck.",
+          "category": "Roads & Footpaths",
+          "ward": "Ward 08",
+          "department": "Public Works",
+          "date_filed": "2026-01-08",
+          "date_closed": "2026-01-18",
+          "status": "reopened",
+          "resolution_remark": "rectified temporarily",
+          "citizen_id": "CIT-R130",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-00170",
+          "complaint_text": "Broken road surface and sunken manhole cover near Old Bus Stand creating traffic bottleneck.",
+          "category": "Roads & Footpaths",
+          "ward": "Ward 01",
+          "department": "Public Works",
+          "date_filed": "2026-01-22",
+          "date_closed": null,
+          "status": "open",
+          "resolution_remark": "inspection scheduled",
+          "citizen_id": "CIT-0015",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-00252",
+          "complaint_text": "Broken road surface and sunken manhole cover near Nehru Colony creating traffic bottleneck.",
+          "category": "Roads & Footpaths",
+          "ward": "Ward 11",
+          "department": "Public Works",
+          "date_filed": "2026-02-13",
+          "date_closed": "2026-02-20",
+          "status": "closed",
+          "resolution_remark": "Balanced 3-phase transformer load and replaced burnt LT feeder fuse",
+          "citizen_id": "CIT-0623",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-00461",
+          "complaint_text": "Broken road surface and sunken manhole cover near Kisan Mandi creating traffic bottleneck.",
+          "category": "Roads & Footpaths",
+          "ward": "Ward 01",
+          "department": "Public Works",
+          "date_filed": "2026-04-14",
+          "date_closed": "2026-04-23",
+          "status": "closed",
+          "resolution_remark": "Balanced 3-phase transformer load and replaced burnt LT feeder fuse",
+          "citizen_id": "CIT-0053",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-00593",
+          "complaint_text": "Broken road surface and sunken manhole cover near Kisan Mandi creating traffic bottleneck.",
+          "category": "Roads & Footpaths",
+          "ward": "Ward 08",
+          "department": "Public Works",
+          "date_filed": "2026-05-14",
+          "date_closed": "2026-05-18",
+          "status": "closed",
+          "resolution_remark": "issue resolved",
+          "citizen_id": "CIT-R134",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-00423",
+          "complaint_text": "Broken road surface and sunken manhole cover near Kisan Mandi creating traffic bottleneck.",
+          "category": "Roads & Footpaths",
+          "ward": "Ward 01",
+          "department": "Public Works",
+          "date_filed": "2026-04-05",
+          "date_closed": null,
+          "status": "open",
+          "resolution_remark": "assigned to junior engineer",
+          "citizen_id": "CIT-0057",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-00349",
+          "complaint_text": "Broken road surface and sunken manhole cover near Azad Nagar creating traffic bottleneck.",
+          "category": "Roads & Footpaths",
+          "ward": "Ward 01",
+          "department": "Public Works",
+          "date_filed": "2026-03-12",
+          "date_closed": "2026-03-25",
+          "status": "reopened",
+          "resolution_remark": "forwarded to department",
+          "citizen_id": "CIT-R140",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-00691",
+          "complaint_text": "Broken road surface and sunken manhole cover near Kisan Mandi creating traffic bottleneck.",
+          "category": "Roads & Footpaths",
+          "ward": "Ward 01",
+          "department": "Public Works",
+          "date_filed": "2026-06-09",
+          "date_closed": "2026-06-11",
+          "status": "closed",
+          "resolution_remark": "forwarded to department",
+          "citizen_id": "CIT-0042",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-01105",
+          "complaint_text": "Broken road surface and sunken manhole cover near Kisan Mandi creating traffic bottleneck.",
+          "category": "Roads & Footpaths",
+          "ward": "Ward 01",
+          "department": "Public Works",
+          "date_filed": "2026-09-14",
+          "date_closed": null,
+          "status": "open",
+          "resolution_remark": "(none)",
+          "citizen_id": "CIT-0018",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-00902",
+          "complaint_text": "Broken road surface and sunken manhole cover near Azad Nagar creating traffic bottleneck.",
+          "category": "Roads & Footpaths",
+          "ward": "Ward 11",
+          "department": "Public Works",
+          "date_filed": "2026-07-28",
+          "date_closed": "2026-08-01",
+          "status": "closed",
+          "resolution_remark": "issue resolved",
+          "citizen_id": "CIT-R137",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-01305",
+          "complaint_text": "Broken road surface and sunken manhole cover near Azad Nagar creating traffic bottleneck.",
+          "category": "Roads & Footpaths",
+          "ward": "Ward 02",
+          "department": "Public Works",
+          "date_filed": "2026-11-05",
+          "date_closed": "2026-11-06",
+          "status": "closed",
+          "resolution_remark": "checked and ok",
+          "citizen_id": "CIT-0109",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-01340",
+          "complaint_text": "Sewer manhole overflowing onto Ambedkar Park lane, foul sewage water entering ground floors.",
+          "category": "Drainage & Sewerage",
+          "ward": "Ward 03",
+          "department": "Sanitation",
+          "date_filed": "2026-11-11",
+          "date_closed": null,
+          "status": "open",
+          "resolution_remark": "assigned to junior engineer",
+          "citizen_id": "CIT-0166",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-00980",
+          "complaint_text": "Broken road surface and sunken manhole cover near Model Town creating traffic bottleneck.",
+          "category": "Roads & Footpaths",
+          "ward": "Ward 02",
+          "department": "Public Works",
+          "date_filed": "2026-08-14",
+          "date_closed": "2026-08-17",
+          "status": "reopened",
+          "resolution_remark": "rectified temporarily",
+          "citizen_id": "CIT-R148",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-00896",
+          "complaint_text": "Broken road surface and sunken manhole cover near Ambedkar Park creating traffic bottleneck.",
+          "category": "Roads & Footpaths",
+          "ward": "Ward 11",
+          "department": "Public Works",
+          "date_filed": "2026-07-27",
+          "date_closed": "2026-08-01",
+          "status": "closed",
+          "resolution_remark": "checked and ok",
+          "citizen_id": "CIT-0602",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        }
+      ]
+    },
+    "8": {
+      "id": 8,
+      "label": "Voltage & Transformer Trips",
+      "issue_title": "Evening Peak-Load Transformer Overheating & Phase Imbalance",
+      "category": "Electricity",
+      "count": 51,
+      "repeat_count": 26,
+      "repeat_rate": 51.0,
+      "reopen_rate": 35.0,
+      "shallow_closure_rate": 37.5,
+      "root_cause": "Unbalanced 3-phase residential load during 7\u201310 PM peak hours in Ward 11, Ward 06 overheats distribution transformers and triggers repeated LT fuse/feeder trips.",
+      "evidence": [
+        "51 complaints reporting evening voltage swings and transformer trips.",
+        "Temporal pattern: Steady recurring baseline throughout the 12-month window."
+      ],
+      "confidence": "medium",
+      "severity": "high",
+      "affected_wards": [
+        "Ward 11",
+        "Ward 06",
+        "Ward 10",
+        "Ward 08"
+      ],
+      "top_departments": [
+        "Power Distribution",
+        "Electrical Maintenance"
+      ],
+      "recommended_actions": [
+        "Perform phase-load balancing across LT feeders and upgrade undersized transformer jumpers in Ward 11, Ward 06.",
+        "Inspect transformer oil levels and cooling fins ahead of peak load weeks."
+      ],
+      "preventive_measures": [
+        "Install smart feeder load loggers to flag phase imbalance >20% proactively.",
+        "Plan targeted capacity augmentation for high-growth residential feeders."
+      ],
+      "timeline": [
+        {
+          "period": "Jul 20",
+          "total": 3,
+          "repeats": 3,
+          "reopened": 1
+        },
+        {
+          "period": "Jul 27",
+          "total": 0,
+          "repeats": 0,
+          "reopened": 0
+        },
+        {
+          "period": "Aug 03",
+          "total": 1,
+          "repeats": 0,
+          "reopened": 0
+        },
+        {
+          "period": "Aug 10",
+          "total": 1,
+          "repeats": 0,
+          "reopened": 0
+        },
+        {
+          "period": "Aug 17",
+          "total": 1,
+          "repeats": 1,
+          "reopened": 0
+        },
+        {
+          "period": "Aug 24",
+          "total": 1,
+          "repeats": 1,
+          "reopened": 0
+        },
+        {
+          "period": "Aug 31",
+          "total": 0,
+          "repeats": 0,
+          "reopened": 0
+        },
+        {
+          "period": "Sep 07",
+          "total": 2,
+          "repeats": 2,
+          "reopened": 2
+        },
+        {
+          "period": "Sep 14",
+          "total": 0,
+          "repeats": 0,
+          "reopened": 0
+        },
+        {
+          "period": "Sep 21",
+          "total": 1,
+          "repeats": 1,
+          "reopened": 0
+        },
+        {
+          "period": "Sep 28",
+          "total": 1,
+          "repeats": 1,
+          "reopened": 0
+        },
+        {
+          "period": "Oct 05",
+          "total": 0,
+          "repeats": 0,
+          "reopened": 0
+        },
+        {
+          "period": "Oct 12",
+          "total": 0,
+          "repeats": 0,
+          "reopened": 0
+        },
+        {
+          "period": "Oct 19",
+          "total": 2,
+          "repeats": 2,
+          "reopened": 2
+        },
+        {
+          "period": "Oct 26",
+          "total": 0,
+          "repeats": 0,
+          "reopened": 0
+        },
+        {
+          "period": "Nov 02",
+          "total": 0,
+          "repeats": 0,
+          "reopened": 0
+        },
+        {
+          "period": "Nov 09",
+          "total": 4,
+          "repeats": 1,
+          "reopened": 1
+        },
+        {
+          "period": "Nov 16",
+          "total": 2,
+          "repeats": 0,
+          "reopened": 0
+        },
+        {
+          "period": "Nov 23",
+          "total": 2,
+          "repeats": 1,
+          "reopened": 0
+        },
+        {
+          "period": "Nov 30",
+          "total": 1,
+          "repeats": 0,
+          "reopened": 0
+        }
+      ],
+      "ward_breakdown": [
+        {
+          "ward": "Ward 06",
+          "count": 12,
+          "repeat_rate": 66.7
+        },
+        {
+          "ward": "Ward 11",
+          "count": 12,
+          "repeat_rate": 25.0
+        },
+        {
+          "ward": "Ward 10",
+          "count": 10,
+          "repeat_rate": 90.0
+        },
+        {
+          "ward": "Ward 08",
+          "count": 8,
+          "repeat_rate": 37.5
+        },
+        {
+          "ward": "Ward 03",
+          "count": 6,
+          "repeat_rate": 0.0
+        },
+        {
+          "ward": "Ward 05",
+          "count": 3,
+          "repeat_rate": 100.0
+        }
+      ],
+      "closure_remarks_breakdown": [
+        {
+          "remark": "rectified temporarily",
+          "count": 4
+        },
+        {
+          "remark": "issue resolved",
+          "count": 4
+        },
+        {
+          "remark": "matter closed",
+          "count": 4
+        },
+        {
+          "remark": "forwarded to department",
+          "count": 4
+        },
+        {
+          "remark": "Desilted 120m main sewer trunk with suction jetting unit and removed debris",
+          "count": 3
+        },
+        {
+          "remark": "done",
+          "count": 3
+        }
+      ],
+      "sample_complaints": [
+        {
+          "id": "GRV-00049",
+          "complaint_text": "Loose LT overhead cable sparking near Nehru Colony transformer pole.",
+          "category": "Electricity",
+          "ward": "Ward 08",
+          "department": "Power Distribution",
+          "date_filed": "2025-12-23",
+          "date_closed": "2025-12-25",
+          "status": "closed",
+          "resolution_remark": "Milled damaged asphalt layer and laid hot-mix bitumen with side drain slope",
+          "citizen_id": "CIT-R163",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-00402",
+          "complaint_text": "Loose LT overhead cable sparking near Model Town transformer pole.",
+          "category": "Electricity",
+          "ward": "Ward 03",
+          "department": "Power Distribution",
+          "date_filed": "2026-03-27",
+          "date_closed": null,
+          "status": "open",
+          "resolution_remark": "(none)",
+          "citizen_id": "CIT-0147",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-00476",
+          "complaint_text": "Loose LT overhead cable sparking near Azad Nagar transformer pole.",
+          "category": "Electricity",
+          "ward": "Ward 11",
+          "department": "Power Distribution",
+          "date_filed": "2026-04-21",
+          "date_closed": "2026-05-03",
+          "status": "closed",
+          "resolution_remark": "issue resolved",
+          "citizen_id": "CIT-0623",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-00425",
+          "complaint_text": "Loose LT overhead cable sparking near Nehru Colony transformer pole.",
+          "category": "Electricity",
+          "ward": "Ward 08",
+          "department": "Power Distribution",
+          "date_filed": "2026-04-05",
+          "date_closed": "2026-04-10",
+          "status": "closed",
+          "resolution_remark": "Desilted 120m main sewer trunk with suction jetting unit and removed debris",
+          "citizen_id": "CIT-0476",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-00773",
+          "complaint_text": "Loose LT overhead cable sparking near Model Town transformer pole.",
+          "category": "Electricity",
+          "ward": "Ward 08",
+          "department": "Power Distribution",
+          "date_filed": "2026-06-25",
+          "date_closed": "2026-07-09",
+          "status": "closed",
+          "resolution_remark": "issue resolved",
+          "citizen_id": "CIT-0450",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-00885",
+          "complaint_text": "Loose LT overhead cable sparking near Subhash Nagar transformer pole.",
+          "category": "Electricity",
+          "ward": "Ward 11",
+          "department": "Power Distribution",
+          "date_filed": "2026-07-25",
+          "date_closed": "2026-08-01",
+          "status": "closed",
+          "resolution_remark": "rectified temporarily",
+          "citizen_id": "CIT-0655",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-00674",
+          "complaint_text": "Loose LT overhead cable sparking near Kisan Mandi transformer pole.",
+          "category": "Electricity",
+          "ward": "Ward 03",
+          "department": "Power Distribution",
+          "date_filed": "2026-06-02",
+          "date_closed": "2026-06-13",
+          "status": "closed",
+          "resolution_remark": "Balanced 3-phase transformer load and replaced burnt LT feeder fuse",
+          "citizen_id": "CIT-0145",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-00673",
+          "complaint_text": "Loose LT overhead cable sparking near Hospital Crossing transformer pole.",
+          "category": "Electricity",
+          "ward": "Ward 03",
+          "department": "Power Distribution",
+          "date_filed": "2026-06-01",
+          "date_closed": "2026-06-14",
+          "status": "closed",
+          "resolution_remark": "Completed biometric verification and pushed batch to treasury clearance",
+          "citizen_id": "CIT-0180",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-01485",
+          "complaint_text": "Loose LT overhead cable sparking near Model Town transformer pole.",
+          "category": "Electricity",
+          "ward": "Ward 03",
+          "department": "Power Distribution",
+          "date_filed": "2026-11-29",
+          "date_closed": "2026-11-30",
+          "status": "closed",
+          "resolution_remark": "Completed biometric verification and pushed batch to treasury clearance",
+          "citizen_id": "CIT-0136",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-00314",
+          "complaint_text": "Pole junction box sparking whenever it rains near Hospital Crossing; feeder trips repeatedly.",
+          "category": "Streetlights",
+          "ward": "Ward 06",
+          "department": "Electrical Maintenance",
+          "date_filed": "2026-03-04",
+          "date_closed": "2026-03-05",
+          "status": "reopened",
+          "resolution_remark": "rectified temporarily",
+          "citizen_id": "CIT-0307",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-00845",
+          "complaint_text": "Pole junction box sparking whenever it rains near Temple Lane; feeder trips repeatedly.",
+          "category": "Streetlights",
+          "ward": "Ward 10",
+          "department": "Electrical Maintenance",
+          "date_filed": "2026-07-17",
+          "date_closed": "2026-07-19",
+          "status": "reopened",
+          "resolution_remark": "resolved",
+          "citizen_id": "CIT-0577",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-00767",
+          "complaint_text": "Pole junction box sparking whenever it rains near Model Town; feeder trips repeatedly.",
+          "category": "Streetlights",
+          "ward": "Ward 06",
+          "department": "Electrical Maintenance",
+          "date_filed": "2026-06-25",
+          "date_closed": null,
+          "status": "open",
+          "resolution_remark": "assigned to junior engineer",
+          "citizen_id": "CIT-0305",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-00498",
+          "complaint_text": "Pole junction box sparking whenever it rains near Kisan Mandi; feeder trips repeatedly.",
+          "category": "Streetlights",
+          "ward": "Ward 10",
+          "department": "Electrical Maintenance",
+          "date_filed": "2026-04-27",
+          "date_closed": "2026-04-28",
+          "status": "reopened",
+          "resolution_remark": "done",
+          "citizen_id": "CIT-R074",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-01023",
+          "complaint_text": "Pole junction box sparking whenever it rains near Subhash Nagar; feeder trips repeatedly.",
+          "category": "Streetlights",
+          "ward": "Ward 10",
+          "department": "Electrical Maintenance",
+          "date_filed": "2026-08-26",
+          "date_closed": "2026-09-02",
+          "status": "closed",
+          "resolution_remark": "Replaced faulty submersible starter relay and pressure-tested feeder line",
+          "citizen_id": "CIT-0541",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-00945",
+          "complaint_text": "Pole junction box sparking whenever it rains near Hospital Crossing; feeder trips repeatedly.",
+          "category": "Streetlights",
+          "ward": "Ward 06",
+          "department": "Electrical Maintenance",
+          "date_filed": "2026-08-07",
+          "date_closed": null,
+          "status": "open",
+          "resolution_remark": "(none)",
+          "citizen_id": "CIT-R068",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        }
+      ]
+    }
+  },
+  "summary": {
+    "total_complaints": 1500,
+    "repeat_complaints": 944,
+    "repeat_rate": 62.9,
+    "recurring_issues_count": 9,
+    "open_alerts_count": 4,
+    "reopened_count": 526,
+    "reopen_rate": 43.7,
+    "avg_closure_quality": 45.5,
+    "llm_mode": "rule_based",
+    "embedding_mode": "tfidf-svd-fallback",
+    "dataset_name": "complaints_seed.csv",
+    "top_clusters": [
+      {
+        "id": 0,
+        "label": "Post-Rain Streetlights",
+        "issue_title": "Post-Rain Streetlight Feeder Short-Circuits",
+        "count": 306,
+        "repeat_rate": 58.5,
+        "reopen_rate": 38.1,
+        "severity": "high"
+      },
+      {
+        "id": 1,
+        "label": "Sewer & Drain Overflow",
+        "issue_title": "Main Sewer Trunk Siltation & Construction Debris Blockage",
+        "count": 280,
+        "repeat_rate": 61.8,
+        "reopen_rate": 44.2,
+        "severity": "high"
+      },
+      {
+        "id": 2,
+        "label": "Missed Garbage Pickup",
+        "issue_title": "Scheduled Monday/Thursday Solid Waste Collection Breakdown",
+        "count": 217,
+        "repeat_rate": 56.7,
+        "reopen_rate": 39.2,
+        "severity": "high"
+      },
+      {
+        "id": 3,
+        "label": "Pension Verification Delay",
+        "issue_title": "Welfare & Pension Document Verification Bottleneck",
+        "count": 175,
+        "repeat_rate": 69.1,
+        "reopen_rate": 58.6,
+        "severity": "high"
+      },
+      {
+        "id": 4,
+        "label": "Water Pressure & Pump",
+        "issue_title": "Recurring Low Water Pressure & Tri-Weekly Pump Failures",
+        "count": 155,
+        "repeat_rate": 80.0,
+        "reopen_rate": 54.1,
+        "severity": "high"
+      }
+    ],
+    "trend": [
+      {
+        "period": "Dec 2025",
+        "total": 82,
+        "repeats": 34,
+        "reopened": 30
+      },
+      {
+        "period": "Jan 2026",
+        "total": 107,
+        "repeats": 53,
+        "reopened": 34
+      },
+      {
+        "period": "Feb 2026",
+        "total": 109,
+        "repeats": 65,
+        "reopened": 47
+      },
+      {
+        "period": "Mar 2026",
+        "total": 108,
+        "repeats": 46,
+        "reopened": 32
+      },
+      {
+        "period": "Apr 2026",
+        "total": 113,
+        "repeats": 64,
+        "reopened": 38
+      },
+      {
+        "period": "May 2026",
+        "total": 152,
+        "repeats": 96,
+        "reopened": 56
+      },
+      {
+        "period": "Jun 2026",
+        "total": 111,
+        "repeats": 60,
+        "reopened": 41
+      },
+      {
+        "period": "Jul 2026",
+        "total": 139,
+        "repeats": 97,
+        "reopened": 52
+      },
+      {
+        "period": "Aug 2026",
+        "total": 119,
+        "repeats": 90,
+        "reopened": 46
+      },
+      {
+        "period": "Sep 2026",
+        "total": 144,
+        "repeats": 108,
+        "reopened": 50
+      },
+      {
+        "period": "Oct 2026",
+        "total": 112,
+        "repeats": 80,
+        "reopened": 35
+      },
+      {
+        "period": "Nov 2026",
+        "total": 198,
+        "repeats": 147,
+        "reopened": 65
+      },
+      {
+        "period": "Dec 2026",
+        "total": 6,
+        "repeats": 4,
+        "reopened": 0
+      }
+    ]
+  },
+  "hotspots": {
+    "wards": [
+      {
+        "ward": "Ward 01",
+        "zone": "North Zone",
+        "lat": 28.648,
+        "lng": 77.185,
+        "grid_row": 0,
+        "grid_col": 0,
+        "total_complaints": 112,
+        "repeat_complaints": 64,
+        "repeat_rate": 57.1,
+        "reopen_rate": 39.8,
+        "top_category": "Roads & Footpaths",
+        "top_cluster_id": 3,
+        "top_cluster_label": "Pension Verification Delay",
+        "severity": "high"
+      },
+      {
+        "ward": "Ward 02",
+        "zone": "North Zone",
+        "lat": 28.649,
+        "lng": 77.21,
+        "grid_row": 0,
+        "grid_col": 1,
+        "total_complaints": 113,
+        "repeat_complaints": 61,
+        "repeat_rate": 54.0,
+        "reopen_rate": 42.4,
+        "top_category": "Solid Waste",
+        "top_cluster_id": 2,
+        "top_cluster_label": "Missed Garbage Pickup",
+        "severity": "high"
+      },
+      {
+        "ward": "Ward 03",
+        "zone": "East Zone",
+        "lat": 28.626,
+        "lng": 77.242,
+        "grid_row": 1,
+        "grid_col": 2,
+        "total_complaints": 149,
+        "repeat_complaints": 108,
+        "repeat_rate": 72.5,
+        "reopen_rate": 51.5,
+        "top_category": "Drainage & Sewerage",
+        "top_cluster_id": 1,
+        "top_cluster_label": "Sewer & Drain Overflow",
+        "severity": "high"
+      },
+      {
+        "ward": "Ward 04",
+        "zone": "West Zone",
+        "lat": 28.625,
+        "lng": 77.175,
+        "grid_row": 1,
+        "grid_col": 0,
+        "total_complaints": 123,
+        "repeat_complaints": 101,
+        "repeat_rate": 82.1,
+        "reopen_rate": 50.5,
+        "top_category": "Water Supply",
+        "top_cluster_id": 4,
+        "top_cluster_label": "Water Pressure & Pump",
+        "severity": "high"
+      },
+      {
+        "ward": "Ward 05",
+        "zone": "Central Zone",
+        "lat": 28.624,
+        "lng": 77.208,
+        "grid_row": 1,
+        "grid_col": 1,
+        "total_complaints": 145,
+        "repeat_complaints": 79,
+        "repeat_rate": 54.5,
+        "reopen_rate": 40.7,
+        "top_category": "Solid Waste",
+        "top_cluster_id": 2,
+        "top_cluster_label": "Missed Garbage Pickup",
+        "severity": "high"
+      },
+      {
+        "ward": "Ward 06",
+        "zone": "South Zone",
+        "lat": 28.578,
+        "lng": 77.19,
+        "grid_row": 3,
+        "grid_col": 0,
+        "total_complaints": 97,
+        "repeat_complaints": 57,
+        "repeat_rate": 58.8,
+        "reopen_rate": 37.5,
+        "top_category": "Streetlights",
+        "top_cluster_id": 0,
+        "top_cluster_label": "Post-Rain Streetlights",
+        "severity": "high"
+      },
+      {
+        "ward": "Ward 07",
+        "zone": "West Zone",
+        "lat": 28.602,
+        "lng": 77.178,
+        "grid_row": 2,
+        "grid_col": 0,
+        "total_complaints": 129,
+        "repeat_complaints": 103,
+        "repeat_rate": 79.8,
+        "reopen_rate": 52.6,
+        "top_category": "Water Supply",
+        "top_cluster_id": 4,
+        "top_cluster_label": "Water Pressure & Pump",
+        "severity": "high"
+      },
+      {
+        "ward": "Ward 08",
+        "zone": "Central Zone",
+        "lat": 28.603,
+        "lng": 77.211,
+        "grid_row": 2,
+        "grid_col": 1,
+        "total_complaints": 152,
+        "repeat_complaints": 90,
+        "repeat_rate": 59.2,
+        "reopen_rate": 38.8,
+        "top_category": "Electricity",
+        "top_cluster_id": 6,
+        "top_cluster_label": "Water Pressure & Pump",
+        "severity": "high"
+      },
+      {
+        "ward": "Ward 09",
+        "zone": "North Zone",
+        "lat": 28.647,
+        "lng": 77.235,
+        "grid_row": 0,
+        "grid_col": 2,
+        "total_complaints": 129,
+        "repeat_complaints": 86,
+        "repeat_rate": 66.7,
+        "reopen_rate": 49.5,
+        "top_category": "Solid Waste",
+        "top_cluster_id": 2,
+        "top_cluster_label": "Missed Garbage Pickup",
+        "severity": "high"
+      },
+      {
+        "ward": "Ward 10",
+        "zone": "South Zone",
+        "lat": 28.577,
+        "lng": 77.218,
+        "grid_row": 3,
+        "grid_col": 1,
+        "total_complaints": 106,
+        "repeat_complaints": 66,
+        "repeat_rate": 62.3,
+        "reopen_rate": 49.4,
+        "top_category": "Streetlights",
+        "top_cluster_id": 0,
+        "top_cluster_label": "Post-Rain Streetlights",
+        "severity": "high"
+      },
+      {
+        "ward": "Ward 11",
+        "zone": "East Zone",
+        "lat": 28.601,
+        "lng": 77.244,
+        "grid_row": 2,
+        "grid_col": 2,
+        "total_complaints": 157,
+        "repeat_complaints": 71,
+        "repeat_rate": 45.2,
+        "reopen_rate": 28.0,
+        "top_category": "Electricity",
+        "top_cluster_id": 1,
+        "top_cluster_label": "Sewer & Drain Overflow",
+        "severity": "medium"
+      },
+      {
+        "ward": "Ward 12",
+        "zone": "East Zone",
+        "lat": 28.579,
+        "lng": 77.246,
+        "grid_row": 3,
+        "grid_col": 2,
+        "total_complaints": 88,
+        "repeat_complaints": 58,
+        "repeat_rate": 65.9,
+        "reopen_rate": 47.8,
+        "top_category": "Drainage & Sewerage",
+        "top_cluster_id": 1,
+        "top_cluster_label": "Sewer & Drain Overflow",
+        "severity": "high"
+      }
+    ],
+    "categories": [
+      "Civic Amenities",
+      "Drainage & Sewerage",
+      "Electricity",
+      "Roads & Footpaths",
+      "Solid Waste",
+      "Streetlights",
+      "Water Supply",
+      "Welfare & Pension"
+    ],
+    "matrix": [
+      {
+        "ward": "Ward 01",
+        "category": "Civic Amenities",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 01",
+        "category": "Drainage & Sewerage",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 01",
+        "category": "Electricity",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 01",
+        "category": "Roads & Footpaths",
+        "count": 51,
+        "repeat_count": 27,
+        "repeat_rate": 52.9
+      },
+      {
+        "ward": "Ward 01",
+        "category": "Solid Waste",
+        "count": 23,
+        "repeat_count": 13,
+        "repeat_rate": 56.5
+      },
+      {
+        "ward": "Ward 01",
+        "category": "Streetlights",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 01",
+        "category": "Water Supply",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 01",
+        "category": "Welfare & Pension",
+        "count": 38,
+        "repeat_count": 24,
+        "repeat_rate": 63.2
+      },
+      {
+        "ward": "Ward 02",
+        "category": "Civic Amenities",
+        "count": 24,
+        "repeat_count": 9,
+        "repeat_rate": 37.5
+      },
+      {
+        "ward": "Ward 02",
+        "category": "Drainage & Sewerage",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 02",
+        "category": "Electricity",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 02",
+        "category": "Roads & Footpaths",
+        "count": 23,
+        "repeat_count": 11,
+        "repeat_rate": 47.8
+      },
+      {
+        "ward": "Ward 02",
+        "category": "Solid Waste",
+        "count": 66,
+        "repeat_count": 41,
+        "repeat_rate": 62.1
+      },
+      {
+        "ward": "Ward 02",
+        "category": "Streetlights",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 02",
+        "category": "Water Supply",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 02",
+        "category": "Welfare & Pension",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 03",
+        "category": "Civic Amenities",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 03",
+        "category": "Drainage & Sewerage",
+        "count": 108,
+        "repeat_count": 83,
+        "repeat_rate": 76.9
+      },
+      {
+        "ward": "Ward 03",
+        "category": "Electricity",
+        "count": 10,
+        "repeat_count": 1,
+        "repeat_rate": 10.0
+      },
+      {
+        "ward": "Ward 03",
+        "category": "Roads & Footpaths",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 03",
+        "category": "Solid Waste",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 03",
+        "category": "Streetlights",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 03",
+        "category": "Water Supply",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 03",
+        "category": "Welfare & Pension",
+        "count": 31,
+        "repeat_count": 24,
+        "repeat_rate": 77.4
+      },
+      {
+        "ward": "Ward 04",
+        "category": "Civic Amenities",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 04",
+        "category": "Drainage & Sewerage",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 04",
+        "category": "Electricity",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 04",
+        "category": "Roads & Footpaths",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 04",
+        "category": "Solid Waste",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 04",
+        "category": "Streetlights",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 04",
+        "category": "Water Supply",
+        "count": 114,
+        "repeat_count": 95,
+        "repeat_rate": 83.3
+      },
+      {
+        "ward": "Ward 04",
+        "category": "Welfare & Pension",
+        "count": 9,
+        "repeat_count": 6,
+        "repeat_rate": 66.7
+      },
+      {
+        "ward": "Ward 05",
+        "category": "Civic Amenities",
+        "count": 31,
+        "repeat_count": 14,
+        "repeat_rate": 45.2
+      },
+      {
+        "ward": "Ward 05",
+        "category": "Drainage & Sewerage",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 05",
+        "category": "Electricity",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 05",
+        "category": "Roads & Footpaths",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 05",
+        "category": "Solid Waste",
+        "count": 59,
+        "repeat_count": 31,
+        "repeat_rate": 52.5
+      },
+      {
+        "ward": "Ward 05",
+        "category": "Streetlights",
+        "count": 23,
+        "repeat_count": 12,
+        "repeat_rate": 52.2
+      },
+      {
+        "ward": "Ward 05",
+        "category": "Water Supply",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 05",
+        "category": "Welfare & Pension",
+        "count": 32,
+        "repeat_count": 22,
+        "repeat_rate": 68.8
+      },
+      {
+        "ward": "Ward 06",
+        "category": "Civic Amenities",
+        "count": 14,
+        "repeat_count": 3,
+        "repeat_rate": 21.4
+      },
+      {
+        "ward": "Ward 06",
+        "category": "Drainage & Sewerage",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 06",
+        "category": "Electricity",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 06",
+        "category": "Roads & Footpaths",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 06",
+        "category": "Solid Waste",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 06",
+        "category": "Streetlights",
+        "count": 83,
+        "repeat_count": 54,
+        "repeat_rate": 65.1
+      },
+      {
+        "ward": "Ward 06",
+        "category": "Water Supply",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 06",
+        "category": "Welfare & Pension",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 07",
+        "category": "Civic Amenities",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 07",
+        "category": "Drainage & Sewerage",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 07",
+        "category": "Electricity",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 07",
+        "category": "Roads & Footpaths",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 07",
+        "category": "Solid Waste",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 07",
+        "category": "Streetlights",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 07",
+        "category": "Water Supply",
+        "count": 119,
+        "repeat_count": 94,
+        "repeat_rate": 79.0
+      },
+      {
+        "ward": "Ward 07",
+        "category": "Welfare & Pension",
+        "count": 10,
+        "repeat_count": 9,
+        "repeat_rate": 90.0
+      },
+      {
+        "ward": "Ward 08",
+        "category": "Civic Amenities",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 08",
+        "category": "Drainage & Sewerage",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 08",
+        "category": "Electricity",
+        "count": 72,
+        "repeat_count": 41,
+        "repeat_rate": 56.9
+      },
+      {
+        "ward": "Ward 08",
+        "category": "Roads & Footpaths",
+        "count": 48,
+        "repeat_count": 26,
+        "repeat_rate": 54.2
+      },
+      {
+        "ward": "Ward 08",
+        "category": "Solid Waste",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 08",
+        "category": "Streetlights",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 08",
+        "category": "Water Supply",
+        "count": 32,
+        "repeat_count": 23,
+        "repeat_rate": 71.9
+      },
+      {
+        "ward": "Ward 08",
+        "category": "Welfare & Pension",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 09",
+        "category": "Civic Amenities",
+        "count": 24,
+        "repeat_count": 10,
+        "repeat_rate": 41.7
+      },
+      {
+        "ward": "Ward 09",
+        "category": "Drainage & Sewerage",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 09",
+        "category": "Electricity",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 09",
+        "category": "Roads & Footpaths",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 09",
+        "category": "Solid Waste",
+        "count": 77,
+        "repeat_count": 54,
+        "repeat_rate": 70.1
+      },
+      {
+        "ward": "Ward 09",
+        "category": "Streetlights",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 09",
+        "category": "Water Supply",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 09",
+        "category": "Welfare & Pension",
+        "count": 28,
+        "repeat_count": 22,
+        "repeat_rate": 78.6
+      },
+      {
+        "ward": "Ward 10",
+        "category": "Civic Amenities",
+        "count": 22,
+        "repeat_count": 9,
+        "repeat_rate": 40.9
+      },
+      {
+        "ward": "Ward 10",
+        "category": "Drainage & Sewerage",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 10",
+        "category": "Electricity",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 10",
+        "category": "Roads & Footpaths",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 10",
+        "category": "Solid Waste",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 10",
+        "category": "Streetlights",
+        "count": 84,
+        "repeat_count": 57,
+        "repeat_rate": 67.9
+      },
+      {
+        "ward": "Ward 10",
+        "category": "Water Supply",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 10",
+        "category": "Welfare & Pension",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 11",
+        "category": "Civic Amenities",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 11",
+        "category": "Drainage & Sewerage",
+        "count": 18,
+        "repeat_count": 13,
+        "repeat_rate": 72.2
+      },
+      {
+        "ward": "Ward 11",
+        "category": "Electricity",
+        "count": 69,
+        "repeat_count": 26,
+        "repeat_rate": 37.7
+      },
+      {
+        "ward": "Ward 11",
+        "category": "Roads & Footpaths",
+        "count": 43,
+        "repeat_count": 18,
+        "repeat_rate": 41.9
+      },
+      {
+        "ward": "Ward 11",
+        "category": "Solid Waste",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 11",
+        "category": "Streetlights",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 11",
+        "category": "Water Supply",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 11",
+        "category": "Welfare & Pension",
+        "count": 27,
+        "repeat_count": 14,
+        "repeat_rate": 51.9
+      },
+      {
+        "ward": "Ward 12",
+        "category": "Civic Amenities",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 12",
+        "category": "Drainage & Sewerage",
+        "count": 84,
+        "repeat_count": 56,
+        "repeat_rate": 66.7
+      },
+      {
+        "ward": "Ward 12",
+        "category": "Electricity",
+        "count": 4,
+        "repeat_count": 2,
+        "repeat_rate": 50.0
+      },
+      {
+        "ward": "Ward 12",
+        "category": "Roads & Footpaths",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 12",
+        "category": "Solid Waste",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 12",
+        "category": "Streetlights",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 12",
+        "category": "Water Supply",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      },
+      {
+        "ward": "Ward 12",
+        "category": "Welfare & Pension",
+        "count": 0,
+        "repeat_count": 0,
+        "repeat_rate": 0.0
+      }
+    ]
+  }
+}

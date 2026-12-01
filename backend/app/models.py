@@ -1,0 +1,215 @@
+from typing import List, Optional, Dict, Any
+from pydantic import BaseModel, Field
+
+
+class TrendPoint(BaseModel):
+    period: str
+    total: int
+    repeats: int
+    reopened: int
+
+
+class TopClusterSummary(BaseModel):
+    id: int
+    label: str
+    issue_title: str
+    count: int
+    repeat_rate: float
+    reopen_rate: float
+    severity: str
+
+
+class SummaryResponse(BaseModel):
+    total_complaints: int
+    repeat_complaints: int
+    repeat_rate: float
+    recurring_issues_count: int
+    open_alerts_count: int
+    reopened_count: int
+    reopen_rate: float
+    avg_closure_quality: float
+    llm_mode: str
+    embedding_mode: str
+    dataset_name: str
+    top_clusters: List[TopClusterSummary]
+    trend: List[TrendPoint]
+
+
+class ClusterListItem(BaseModel):
+    id: int
+    label: str
+    issue_title: str
+    category: str
+    count: int
+    repeat_count: int
+    repeat_rate: float
+    reopen_rate: float
+    shallow_closure_rate: float
+    affected_wards: List[str]
+    top_departments: List[str]
+    confidence: str
+    severity: str
+    trend_direction: str
+    root_cause_preview: str
+
+
+class ComplaintSample(BaseModel):
+    id: str
+    complaint_text: str
+    category: str
+    ward: str
+    department: str
+    date_filed: str
+    date_closed: Optional[str] = None
+    status: str
+    resolution_remark: str
+    citizen_id: str
+    repeat_count: int
+    is_repeat: bool = False
+    repeat_reasons: List[str] = Field(default_factory=list)
+
+
+class ClusterDetailResponse(BaseModel):
+    id: int
+    label: str
+    issue_title: str
+    category: str
+    count: int
+    repeat_count: int
+    repeat_rate: float
+    reopen_rate: float
+    shallow_closure_rate: float
+    root_cause: str
+    evidence: List[str]
+    confidence: str
+    severity: str
+    affected_wards: List[str]
+    top_departments: List[str]
+    recommended_actions: List[str]
+    preventive_measures: List[str]
+    timeline: List[TrendPoint]
+    ward_breakdown: List[Dict[str, Any]]
+    closure_remarks_breakdown: List[Dict[str, Any]]
+    sample_complaints: List[ComplaintSample]
+
+
+class WardHotspot(BaseModel):
+    ward: str
+    zone: str
+    lat: float
+    lng: float
+    grid_row: int
+    grid_col: int
+    total_complaints: int
+    repeat_complaints: int
+    repeat_rate: float
+    reopen_rate: float
+    top_category: str
+    top_cluster_id: int
+    top_cluster_label: str
+    severity: str
+
+
+class MatrixCell(BaseModel):
+    ward: str
+    category: str
+    count: int
+    repeat_count: int
+    repeat_rate: float
+
+
+class HotspotsResponse(BaseModel):
+    wards: List[WardHotspot]
+    categories: List[str]
+    matrix: List[MatrixCell]
+
+
+class AlertItem(BaseModel):
+    id: str
+    cluster_id: int
+    cluster_label: str
+    issue_title: str
+    severity: str
+    z_score: float
+    current_weekly_volume: int
+    baseline_weekly_avg: float
+    pct_increase: float
+    affected_wards: List[str]
+    department: str
+    summary: str
+    recommended_action: str
+    weekly_series: List[Dict[str, Any]]
+
+
+class AlertsResponse(BaseModel):
+    alerts: List[AlertItem]
+    total_alerts: int
+
+
+class DepartmentMetric(BaseModel):
+    department: str
+    total_complaints: int
+    open_count: int
+    closed_count: int
+    reopened_count: int
+    reopen_rate: float
+    repeat_count: int
+    repeat_rate: float
+    shallow_closure_count: int
+    shallow_closure_rate: float
+    closure_quality_score: float
+    avg_resolution_days: float
+    top_shallow_remarks: List[Dict[str, Any]]
+    quality_tier: str
+
+
+class DepartmentsResponse(BaseModel):
+    departments: List[DepartmentMetric]
+
+
+class TriageRequest(BaseModel):
+    complaint_text: str = Field(..., min_length=5)
+    category: Optional[str] = None
+    ward: Optional[str] = None
+    department: Optional[str] = None
+    citizen_id: Optional[str] = None
+
+
+class SimilarComplaint(BaseModel):
+    id: str
+    complaint_text: str
+    ward: str
+    status: str
+    date_filed: str
+    resolution_remark: str
+    similarity: float
+
+
+class TriageResponse(BaseModel):
+    matched_cluster_id: int
+    matched_cluster_label: str
+    issue_title: str
+    category: str
+    department: str
+    similarity_score: float
+    is_likely_repeat: bool
+    repeat_reasons: List[str]
+    cluster_repeat_rate: float
+    root_cause: str
+    suggested_fix: str
+    recommended_actions: List[str]
+    preventive_measures: List[str]
+    similar_past_complaints: List[SimilarComplaint]
+
+
+class ReanalyzeRequest(BaseModel):
+    use_seed: bool = False
+
+
+class StatusActionResponse(BaseModel):
+    status: str
+    message: str
+    total_complaints: int
+    clusters_found: int
+    alerts_triggered: int
+
