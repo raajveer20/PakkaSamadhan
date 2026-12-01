@@ -69,6 +69,11 @@ export default function App() {
   const [bannerMsg, setBannerMsg] = useState(null);
 
   const fileInputRef = useRef(null);
+  const meta = PAGE_TITLES[page] || PAGE_TITLES.overview;
+
+  useEffect(() => {
+    document.title = `${meta.title} — PakkaSamadhan`;
+  }, [meta.title]);
 
   const fetchAll = useCallback(async () => {
     setLoading(true);
@@ -115,6 +120,14 @@ export default function App() {
     const file = e.target.files && e.target.files[0];
     e.target.value = "";
     if (!file) return;
+    if (!file.name.toLowerCase().endsWith(".csv")) {
+      setBannerMsg("Upload failed: please select a .csv file.");
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setBannerMsg("Upload failed: CSV file must be 5 MB or smaller.");
+      return;
+    }
     setBusyAction(true);
     setBannerMsg(null);
     try {
@@ -142,21 +155,26 @@ export default function App() {
     }
   };
 
-  const meta = PAGE_TITLES[page] || PAGE_TITLES.overview;
   const openAlertsCount = summary ? summary.open_alerts_count : 0;
 
   return (
     <div className="app-shell">
-      <aside className="sidebar">
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
+
+      <aside className="sidebar" aria-label="Workspace navigation and dataset status">
         <div className="brand">
-          <div className="brand-mark">PS</div>
+          <div className="brand-mark" aria-hidden="true">
+            PS
+          </div>
           <div>
             <div className="brand-title">PakkaSamadhan</div>
             <span className="brand-subtitle">Root-Cause Civic Intelligence</span>
           </div>
         </div>
 
-        <nav className="nav-list">
+        <nav className="nav-list" aria-label="Primary pages">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const isActive = page === item.id;
@@ -165,21 +183,24 @@ export default function App() {
                 type="button"
                 key={item.id}
                 className={`nav-btn ${isActive ? "active" : ""}`}
+                aria-current={isActive ? "page" : undefined}
                 onClick={() => setPage(item.id)}
               >
                 <span className="nav-btn-left">
-                  <Icon size={16} />
+                  <Icon size={16} aria-hidden="true" />
                   <span>{item.label}</span>
                 </span>
                 {item.id === "alerts" && openAlertsCount > 0 && (
-                  <span className="nav-count">{openAlertsCount}</span>
+                  <span className="nav-count" aria-label={`${openAlertsCount} open alerts`}>
+                    {openAlertsCount}
+                  </span>
                 )}
               </button>
             );
           })}
         </nav>
 
-        <div className="sidebar-footer">
+        <footer className="sidebar-footer">
           {summary && (
             <>
               <div className="meta-pill">
@@ -191,7 +212,7 @@ export default function App() {
               </div>
             </>
           )}
-        </div>
+        </footer>
       </aside>
 
       <div className="main-area">
@@ -204,7 +225,8 @@ export default function App() {
             <input
               ref={fileInputRef}
               type="file"
-              accept=".csv"
+              accept=".csv,text/csv"
+              aria-label="Upload complaints CSV file"
               style={{ display: "none" }}
               onChange={handleFileChange}
             />
@@ -214,7 +236,7 @@ export default function App() {
               onClick={handleUploadClick}
               disabled={busyAction}
             >
-              <Upload size={15} />
+              <Upload size={15} aria-hidden="true" />
               <span>{busyAction ? "Processing..." : "Upload CSV"}</span>
             </button>
             <button
@@ -222,22 +244,26 @@ export default function App() {
               className="btn"
               onClick={handleResetSeed}
               disabled={busyAction}
-              title="Reset to 1,500 seeded grievances and re-run clustering"
+              aria-label="Reset to 1,500 seeded grievances and re-run clustering"
             >
-              <RefreshCw size={15} />
+              <RefreshCw size={15} aria-hidden="true" />
               <span>Use Seed Dataset</span>
             </button>
           </div>
         </header>
 
-        <main className="content">
+        <main
+          id="main-content"
+          className="content"
+          tabIndex={-1}
+          aria-busy={loading || busyAction}
+        >
           {bannerMsg && (
-            <div className="banner">
+            <div className="banner" role="status" aria-live="polite">
               <span>{bannerMsg}</span>
               <button
                 type="button"
-                className="btn"
-                style={{ padding: "4px 10px", fontSize: 12 }}
+                className="btn btn-sm"
                 onClick={() => setBannerMsg(null)}
               >
                 Dismiss
@@ -304,4 +330,3 @@ export default function App() {
     </div>
   );
 }
-

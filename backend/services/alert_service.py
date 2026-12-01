@@ -75,7 +75,7 @@ def detect_early_warning_alerts(
                 "count": int(v),
                 "baseline": round(baseline_avg, 1),
             }
-            for w, v in zip(tail_weeks, tail_vals)
+            for w, v in zip(tail_weeks, tail_vals, strict=True)
         ]
 
         issue_title = meta.get("issue_title") or meta.get("label") or f"Cluster {cid}"

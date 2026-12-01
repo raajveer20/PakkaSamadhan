@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import PropTypes from "prop-types";
 import WardLeafletMap from "../components/WardLeafletMap";
 import { SeverityBadge } from "../components/Badges";
 import { EmptyState, ErrorState, LoadingState } from "../components/StateBox";
@@ -35,18 +36,21 @@ export default function HotspotsPage({ hotspots, loading, error, onRetry, onOpen
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-      <div className="card">
+      <section className="card" aria-labelledby="hotspot-heading">
         <div className="card-header">
           <div>
-            <h2 className="card-title">Ward Repeat-Complaint Hotspots</h2>
+            <h2 id="hotspot-heading" className="card-title">
+              Ward Repeat-Complaint Hotspots
+            </h2>
             <p className="card-subtitle">
               Switch between Ward Grid heatmap and interactive Leaflet spatial map
             </p>
           </div>
-          <div style={{ display: "flex", gap: 8 }}>
+          <div role="group" aria-label="Hotspot visualization mode" style={{ display: "flex", gap: 8 }}>
             <button
               type="button"
               className={`btn ${viewMode === "grid" ? "btn-primary" : ""}`}
+              aria-pressed={viewMode === "grid"}
               onClick={() => setViewMode("grid")}
             >
               Ward Grid
@@ -54,6 +58,7 @@ export default function HotspotsPage({ hotspots, loading, error, onRetry, onOpen
             <button
               type="button"
               className={`btn ${viewMode === "map" ? "btn-primary" : ""}`}
+              aria-pressed={viewMode === "map"}
               onClick={() => setViewMode("map")}
             >
               Leaflet Map
@@ -64,47 +69,48 @@ export default function HotspotsPage({ hotspots, loading, error, onRetry, onOpen
         <div className="grid-2" style={{ alignItems: "start" }}>
           <div>
             {viewMode === "grid" ? (
-              <div className="ward-grid">
+              <div className="ward-grid" role="group" aria-label="Select a ward to inspect details">
                 {wards.map((w) => {
                   const heatCls = getHeatClass(w.total_complaints, maxWardTotal);
-                  const isSel = activeWard && activeWard.ward === w.ward;
+                  const isSel = Boolean(activeWard && activeWard.ward === w.ward);
                   return (
                     <button
                       type="button"
                       key={w.ward}
                       onClick={() => setSelectedWard(w)}
-                      className={`ward-tile ${heatCls}`}
-                      style={{
-                        textAlign: "left",
-                        cursor: "pointer",
-                        outline: isSel ? "2px solid var(--accent-primary)" : "none",
-                        outlineOffset: 2,
-                      }}
+                      aria-pressed={isSel}
+                      className={`ward-tile ${heatCls}${isSel ? " selected" : ""}`}
                     >
-                      <div style={{ display: "flex", justifyContent: "space-between", width: "100%" }}>
+                      <span style={{ display: "flex", justifyContent: "space-between", width: "100%" }}>
                         <strong>{w.ward}</strong>
-                        <span style={{ fontSize: 11, opacity: 0.85 }}>{w.zone}</span>
-                      </div>
-                      <div style={{ fontSize: 18, fontWeight: 700 }}>{w.total_complaints}</div>
-                      <div style={{ fontSize: 11.5 }}>
+                        <span style={{ fontSize: 11 }}>{w.zone}</span>
+                      </span>
+                      <span style={{ fontSize: 18, fontWeight: 700 }}>{w.total_complaints}</span>
+                      <span style={{ fontSize: 11.5 }}>
                         Repeat: {w.repeat_rate}% | Reopen: {w.reopen_rate}%
-                      </div>
+                      </span>
                     </button>
                   );
                 })}
               </div>
             ) : (
-              <WardLeafletMap
-                wards={wards}
-                selectedWard={activeWard ? activeWard.ward : null}
-                onSelectWard={(w) => setSelectedWard(w)}
-              />
+              <div>
+                <p className="sr-only">
+                  Spatial map of {wards.length} municipal wards. The Ward Grid view and Ward by Category matrix below provide full tabular data.
+                </p>
+                <WardLeafletMap
+                  wards={wards}
+                  selectedWard={activeWard ? activeWard.ward : null}
+                  onSelectWard={(w) => setSelectedWard(w)}
+                />
+              </div>
             )}
           </div>
 
           {activeWard && (
-            <div
+            <article
               className="card"
+              aria-live="polite"
               style={{ backgroundColor: "var(--bg-surface-muted)", boxShadow: "none" }}
             >
               <div className="card-header" style={{ marginBottom: 10 }}>
@@ -138,9 +144,9 @@ export default function HotspotsPage({ hotspots, loading, error, onRetry, onOpen
                 </div>
               </div>
 
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
                 <div style={{ fontSize: 13 }}>
-                  <span style={{ color: "var(--text-muted)" }}>Dominant Cluster: </span>
+                  <span style={{ color: "var(--text-secondary)" }}>Dominant Cluster: </span>
                   <strong>{activeWard.top_cluster_label}</strong>
                 </div>
                 <button
@@ -151,35 +157,44 @@ export default function HotspotsPage({ hotspots, loading, error, onRetry, onOpen
                   Inspect Root Cause
                 </button>
               </div>
-            </div>
+            </article>
           )}
         </div>
-      </div>
+      </section>
 
-      <div className="card">
+      <section className="card" aria-labelledby="matrix-heading">
         <div className="card-header">
           <div>
-            <h2 className="card-title">Ward × Category Matrix</h2>
+            <h2 id="matrix-heading" className="card-title">
+              Ward × Category Matrix
+            </h2>
             <p className="card-subtitle">
-              Complaint volume & repeat concentration across every ward and service category
+              Complaint volume &amp; repeat concentration across every ward and service category
             </p>
           </div>
         </div>
 
-        <div className="table-wrap">
+        <div className="table-wrap" role="region" tabIndex={0} aria-label="Ward by Category complaint matrix">
           <table className="data-table">
+            <caption className="sr-only">
+              Ward by service category complaint count and repeat percentage matrix
+            </caption>
             <thead>
               <tr>
-                <th>Ward</th>
+                <th scope="col">Ward</th>
                 {categories.map((cat) => (
-                  <th key={cat}>{cat}</th>
+                  <th key={cat} scope="col">
+                    {cat}
+                  </th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {wards.map((w) => (
                 <tr key={w.ward}>
-                  <td style={{ fontWeight: 600, whiteSpace: "nowrap" }}>{w.ward}</td>
+                  <th scope="row" style={{ fontWeight: 600, whiteSpace: "nowrap" }}>
+                    {w.ward}
+                  </th>
                   {categories.map((cat) => {
                     const cell = cellLookup[`${w.ward}__${cat}`] || { count: 0, repeat_rate: 0 };
                     const cls = getHeatClass(cell.count, maxMatrixCount);
@@ -187,15 +202,15 @@ export default function HotspotsPage({ hotspots, loading, error, onRetry, onOpen
                       <td
                         key={cat}
                         className={`matrix-cell ${cls}`}
-                        title={`${w.ward} / ${cat}: ${cell.count} complaints (${cell.repeat_rate}% repeat)`}
+                        aria-label={`${w.ward}, ${cat}: ${cell.count} complaints, ${cell.repeat_rate}% repeat`}
                       >
                         {cell.count > 0 ? (
                           <div>
                             <div>{cell.count}</div>
-                            <div style={{ fontSize: 10, opacity: 0.85 }}>{cell.repeat_rate}% rep</div>
+                            <div style={{ fontSize: 10 }}>{cell.repeat_rate}% rep</div>
                           </div>
                         ) : (
-                          <span style={{ opacity: 0.4 }}>—</span>
+                          <span aria-hidden="true">—</span>
                         )}
                       </td>
                     );
@@ -205,8 +220,15 @@ export default function HotspotsPage({ hotspots, loading, error, onRetry, onOpen
             </tbody>
           </table>
         </div>
-      </div>
+      </section>
     </div>
   );
 }
 
+HotspotsPage.propTypes = {
+  hotspots: PropTypes.object,
+  loading: PropTypes.bool,
+  error: PropTypes.string,
+  onRetry: PropTypes.func.isRequired,
+  onOpenCluster: PropTypes.func.isRequired,
+};

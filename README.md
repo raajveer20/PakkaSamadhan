@@ -140,6 +140,40 @@ A [render.yaml](render.yaml) Blueprint and lightweight [backend/requirements-ren
 
 ---
 
+## Security Notes
+
+- **CORS & Security Headers**: CORS is restricted to `ALLOWED_ORIGINS` (plus `RENDER_EXTERNAL_URL`), with `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, and `Permissions-Policy` applied to all responses.
+- **Input & Upload Hardening**: Strict Pydantic `TriageRequest` validation, `.csv` extension/MIME checks, 5 MB / 10,000-row upload limits, CSV formula-injection neutralization, and sanitized server error responses.
+- **Rate Limiting**: In-memory sliding-window rate limiter on `/api/upload`, `/api/reanalyze` (10/min), `/api/triage` (30/min), and read routes (120/min).
+- **Citizen Privacy & XSS Protection**: Citizen IDs are deterministically anonymized (`ANON-<hash>`) via `mask_citizen_id()`, Leaflet markers are built using safe DOM `textContent` APIs (no raw HTML interpolation), and the Gemini API key is passed via `x-goog-api-key` headers rather than URL query strings.
+
+---
+
+## Accessibility Statement (WCAG 2.1 AA)
+
+- Semantic landmarks (`<header>`, `<nav>`, `<main>`, `<aside>`, `<section>`, `<article>`, `<footer>`), single `<h1>` per view, skip-to-main-content link, and dynamic per-page `<title>` + `aria-current="page"`.
+- Keyboard navigation and visible `:focus-visible` outlines across all buttons, navigation items, ward tiles, cluster list items, and Leaflet markers, plus `prefers-reduced-motion` support and 320px / 200% zoom responsiveness with ≥ 44×44px touch targets.
+- Programmatic `<label>` / `aria-describedby` / `role="alert"` validation on forms, `aria-live="polite"` status regions, `role="progressbar"` metrics, `<caption>` + `<th scope>` on tables, and toggleable accessible data tables alongside every chart.
+
+---
+
+## Testing & Linting
+
+```bash
+# Backend unit/security tests & linter
+cd backend
+.venv\Scripts\pytest.exe tests
+.venv\Scripts\ruff.exe check app services tests
+
+# Frontend lint, axe-core accessibility tests & build
+cd frontend
+npm run lint
+npm test
+npm run build
+```
+
+---
+
 ## Customizing the Color Palette
 
 All colors live exclusively in `frontend/src/theme.css` as CSS variables (`--bg-app`, `--accent-primary`, `--severity-high-*`, `--confidence-*`, `--heat-0..4`, `--chart-1..3`, etc.). Neutral grayscale placeholders are pre-filled so the UI is legible immediately; replace those values in `frontend/src/theme.css` to apply any custom brand palette across every card, chart, badge, and map marker.

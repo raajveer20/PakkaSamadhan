@@ -1,4 +1,15 @@
 import React from "react";
+import PropTypes from "prop-types";
+import {
+  AlertTriangle,
+  AlertCircle,
+  CheckCircle2,
+  ShieldCheck,
+  ShieldAlert,
+  Shield,
+  RotateCcw,
+  Clock,
+} from "lucide-react";
 
 export function SeverityBadge({ level = "low" }) {
   const norm = String(level).toLowerCase();
@@ -8,7 +19,13 @@ export function SeverityBadge({ level = "low" }) {
       : norm === "medium"
         ? "badge-severity-medium"
         : "badge-severity-low";
-  return <span className={`badge ${cls}`}>{norm} severity</span>;
+  const Icon = norm === "high" ? AlertTriangle : norm === "medium" ? AlertCircle : CheckCircle2;
+  return (
+    <span className={`badge ${cls}`}>
+      <Icon size={12} aria-hidden="true" />
+      <span>{norm} severity</span>
+    </span>
+  );
 }
 
 export function ConfidenceBadge({ level = "medium" }) {
@@ -19,7 +36,13 @@ export function ConfidenceBadge({ level = "medium" }) {
       : norm === "medium"
         ? "badge-confidence-medium"
         : "badge-confidence-low";
-  return <span className={`badge ${cls}`}>{norm} confidence</span>;
+  const Icon = norm === "high" ? ShieldCheck : norm === "medium" ? Shield : ShieldAlert;
+  return (
+    <span className={`badge ${cls}`}>
+      <Icon size={12} aria-hidden="true" />
+      <span>{norm} confidence</span>
+    </span>
+  );
 }
 
 export function StatusBadge({ status = "open" }) {
@@ -30,6 +53,15 @@ export function StatusBadge({ status = "open" }) {
       : norm === "closed"
         ? "badge-status-closed"
         : "badge-status-open";
-  return <span className={`badge ${cls}`}>{norm}</span>;
+  const Icon = norm === "reopened" ? RotateCcw : norm === "closed" ? CheckCircle2 : Clock;
+  return (
+    <span className={`badge ${cls}`}>
+      <Icon size={12} aria-hidden="true" />
+      <span>{norm}</span>
+    </span>
+  );
 }
 
+SeverityBadge.propTypes = { level: PropTypes.string };
+ConfidenceBadge.propTypes = { level: PropTypes.string };
+StatusBadge.propTypes = { status: PropTypes.string };

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import PropTypes from "prop-types";
 import {
   ResponsiveContainer,
   AreaChart,
@@ -10,7 +11,9 @@ import {
 } from "recharts";
 import { api } from "../api/client";
 import { ConfidenceBadge, SeverityBadge, StatusBadge } from "../components/Badges";
+import ChartWithTable from "../components/ChartWithTable";
 import { EmptyState, ErrorState, LoadingState } from "../components/StateBox";
+import { CHART_AXIS_TICK_SM, CHART_TOOLTIP_STYLE } from "../constants/chartTheme";
 
 export default function IssueExplorerPage({
   clusters,
@@ -68,21 +71,25 @@ export default function IssueExplorerPage({
 
   return (
     <div className="grid-explorer">
-      <div className="card" style={{ padding: 14 }}>
+      <section className="card" aria-labelledby="clusters-list-heading" style={{ padding: 14 }}>
         <div style={{ marginBottom: 12 }}>
-          <h2 className="card-title" style={{ marginBottom: 8 }}>
+          <h2 id="clusters-list-heading" className="card-title" style={{ marginBottom: 8 }}>
             Detected Clusters ({clusters.length})
           </h2>
+          <label htmlFor="cluster-filter-input" className="sr-only">
+            Filter clusters or categories
+          </label>
           <input
+            id="cluster-filter-input"
             className="input"
-            type="text"
+            type="search"
             placeholder="Filter clusters or categories..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
 
-        <div className="cluster-list">
+        <div className="cluster-list" role="group" aria-label="Recurring issue clusters">
           {filtered.length === 0 ? (
             <EmptyState message="No clusters match your search." />
           ) : (
@@ -92,37 +99,44 @@ export default function IssueExplorerPage({
                 <button
                   type="button"
                   key={c.id}
+                  aria-pressed={isSel}
                   className={`cluster-item ${isSel ? "selected" : ""}`}
                   onClick={() => onSelectCluster(c.id)}
                 >
-                  <div
+                  <span
                     style={{
                       display: "flex",
                       justifyContent: "space-between",
                       alignItems: "center",
                       gap: 8,
                       marginBottom: 4,
+                      flexWrap: "wrap",
                     }}
                   >
                     <strong style={{ fontSize: 13.5 }}>{c.label}</strong>
                     <SeverityBadge level={c.severity} />
-                  </div>
-                  <div style={{ fontSize: 12, color: "var(--text-muted)", marginBottom: 6 }}>
+                  </span>
+                  <span style={{ display: "block", fontSize: 12, color: "var(--text-secondary)", marginBottom: 6 }}>
                     {c.category} · {c.count} complaints
-                  </div>
-                  <div style={{ display: "flex", gap: 12, fontSize: 11.5, color: "var(--text-secondary)" }}>
+                  </span>
+                  <span style={{ display: "flex", gap: 12, fontSize: 11.5, color: "var(--text-secondary)", flexWrap: "wrap" }}>
                     <span>Repeat: {c.repeat_rate}%</span>
                     <span>Reopen: {c.reopen_rate}%</span>
                     <span>Shallow: {c.shallow_closure_rate}%</span>
-                  </div>
+                  </span>
                 </button>
               );
             })
           )}
         </div>
-      </div>
+      </section>
 
-      <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+      <section
+        aria-label="Selected cluster root-cause details"
+        aria-live="polite"
+        aria-busy={detailLoading}
+        style={{ display: "flex", flexDirection: "column", gap: 18 }}
+      >
         {detailLoading ? (
           <LoadingState message="Loading root-cause analysis..." />
         ) : detailError ? (
@@ -131,7 +145,7 @@ export default function IssueExplorerPage({
           <EmptyState message="Select a cluster on the left to inspect its root cause." />
         ) : (
           <>
-            <div className="card">
+            <article className="card">
               <div className="card-header">
                 <div>
                   <div className="pill-row" style={{ marginBottom: 8 }}>
@@ -159,10 +173,10 @@ export default function IssueExplorerPage({
                   marginBottom: 16,
                 }}
               >
-                <div style={{ fontSize: 11.5, fontWeight: 700, textTransform: "uppercase", color: "var(--text-muted)", marginBottom: 4 }}>
+                <h3 style={{ margin: "0 0 4px", fontSize: 11.5, fontWeight: 700, textTransform: "uppercase", color: "var(--text-secondary)" }}>
                   Root Cause Diagnosis
-                </div>
-                <div style={{ fontSize: 14, lineHeight: 1.55 }}>{detail.root_cause}</div>
+                </h3>
+                <p style={{ margin: 0, fontSize: 14, lineHeight: 1.55 }}>{detail.root_cause}</p>
               </div>
 
               <div className="grid-4" style={{ gap: 10, marginBottom: 16 }}>
@@ -195,7 +209,7 @@ export default function IssueExplorerPage({
                     ))}
                   </ul>
                   <div style={{ marginTop: 12 }}>
-                    <span style={{ fontSize: 12, color: "var(--text-muted)" }}>Affected Wards: </span>
+                    <span style={{ fontSize: 12, color: "var(--text-secondary)" }}>Affected Wards: </span>
                     <span className="pill-row" style={{ marginTop: 6 }}>
                       {detail.affected_wards.map((w) => (
                         <span key={w} className="tag">
@@ -210,20 +224,24 @@ export default function IssueExplorerPage({
                   <h3 className="card-title" style={{ marginBottom: 8 }}>
                     Weekly Volume Timeline (Last 20 Weeks)
                   </h3>
-                  <div style={{ width: "100%", height: 190 }}>
+                  <ChartWithTable
+                    title={`${detail.label} Weekly Volume Timeline`}
+                    summary={`Area chart over the last ${detail.timeline.length} weeks for ${detail.issue_title}.`}
+                    columns={[
+                      { key: "period", label: "Week" },
+                      { key: "total", label: "Total" },
+                      { key: "repeats", label: "Repeats" },
+                      { key: "reopened", label: "Reopened" },
+                    ]}
+                    rows={detail.timeline}
+                    height={190}
+                  >
                     <ResponsiveContainer>
                       <AreaChart data={detail.timeline} margin={{ top: 6, right: 8, left: -16, bottom: 0 }}>
                         <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
-                        <XAxis dataKey="period" tick={{ fill: "var(--chart-axis)", fontSize: 10 }} />
-                        <YAxis tick={{ fill: "var(--chart-axis)", fontSize: 10 }} />
-                        <Tooltip
-                          contentStyle={{
-                            backgroundColor: "var(--chart-tooltip-bg)",
-                            borderColor: "var(--chart-tooltip-border)",
-                            borderRadius: 8,
-                            fontSize: 12,
-                          }}
-                        />
+                        <XAxis dataKey="period" tick={CHART_AXIS_TICK_SM} />
+                        <YAxis tick={CHART_AXIS_TICK_SM} />
+                        <Tooltip contentStyle={CHART_TOOLTIP_STYLE} />
                         <Area
                           type="monotone"
                           dataKey="total"
@@ -244,10 +262,10 @@ export default function IssueExplorerPage({
                         />
                       </AreaChart>
                     </ResponsiveContainer>
-                  </div>
+                  </ChartWithTable>
                 </div>
               </div>
-            </div>
+            </article>
 
             <div className="grid-2">
               <div className="card">
@@ -277,31 +295,36 @@ export default function IssueExplorerPage({
                 <div>
                   <h3 className="card-title">Representative Complaints</h3>
                   <p className="card-subtitle">
-                    Actual bilingual/varied grievances closest to the cluster centroid
+                    Actual bilingual/varied grievances closest to the cluster centroid (citizen IDs anonymized)
                   </p>
                 </div>
               </div>
 
-              <div className="table-wrap">
+              <div className="table-wrap" role="region" tabIndex={0} aria-label="Representative complaints table">
                 <table className="data-table">
+                  <caption className="sr-only">
+                    Representative citizen complaints in the {detail.label} cluster
+                  </caption>
                   <thead>
                     <tr>
-                      <th>ID</th>
-                      <th>Complaint Text</th>
-                      <th>Ward</th>
-                      <th>Filed</th>
-                      <th>Status</th>
-                      <th>Resolution Remark</th>
+                      <th scope="col">ID</th>
+                      <th scope="col">Complaint Text</th>
+                      <th scope="col">Ward</th>
+                      <th scope="col">Filed</th>
+                      <th scope="col">Status</th>
+                      <th scope="col">Resolution Remark</th>
                     </tr>
                   </thead>
                   <tbody>
                     {detail.sample_complaints.map((s) => (
                       <tr key={s.id}>
-                        <td style={{ whiteSpace: "nowrap", fontWeight: 600 }}>{s.id}</td>
+                        <th scope="row" style={{ whiteSpace: "nowrap", fontWeight: 600 }}>
+                          {s.id}
+                        </th>
                         <td>
                           <div>{s.complaint_text}</div>
                           {s.is_repeat && s.repeat_reasons.length > 0 && (
-                            <div style={{ fontSize: 11, color: "var(--text-muted)", marginTop: 3 }}>
+                            <div style={{ fontSize: 11, color: "var(--text-secondary)", marginTop: 3 }}>
                               Repeat flag: {s.repeat_reasons.join(" · ")}
                             </div>
                           )}
@@ -320,8 +343,16 @@ export default function IssueExplorerPage({
             </div>
           </>
         )}
-      </div>
+      </section>
     </div>
   );
 }
 
+IssueExplorerPage.propTypes = {
+  clusters: PropTypes.arrayOf(PropTypes.object),
+  selectedClusterId: PropTypes.number,
+  onSelectCluster: PropTypes.func.isRequired,
+  loading: PropTypes.bool,
+  error: PropTypes.string,
+  onRetry: PropTypes.func.isRequired,
+};

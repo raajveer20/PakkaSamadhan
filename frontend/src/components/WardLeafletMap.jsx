@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from "react";
+import PropTypes from "prop-types";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 
@@ -40,34 +41,60 @@ export default function WardLeafletMap({ wards = [], selectedWard, onSelectWard 
     layerRef.current.clearLayers();
 
     wards.forEach((w) => {
-      const size = Math.max(30, Math.min(52, 24 + Math.round(w.total_complaints / 8)));
+      const size = Math.max(44, Math.min(54, 34 + Math.round(w.total_complaints / 10)));
       const heatClass =
         w.severity === "high"
           ? "heat-4"
           : w.severity === "medium"
             ? "heat-2"
             : "heat-1";
-      const selectedOutline = selectedWard === w.ward ? "outline: 2px solid var(--accent-primary); outline-offset: 2px;" : "";
+      const isSelected = selectedWard === w.ward;
 
-      const icon = L.divIcon({
-        className: "",
-        iconSize: [size, size],
-        iconAnchor: [size / 2, size / 2],
-        html: `<div class="leaflet-ward-marker ${heatClass}" style="width:${size}px;height:${size}px;${selectedOutline}">${w.ward.replace("Ward ", "W")}</div>`,
-      });
-
-      const marker = L.marker([w.lat, w.lng], { icon });
-      marker.bindTooltip(
-        `${w.ward} (${w.zone}) — ${w.total_complaints} complaints | ${w.repeat_rate}% repeat`,
-        { direction: "top" }
+      // Build button safely with DOM APIs (prevents HTML injection & enables keyboard focus)
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `leaflet-ward-marker ${heatClass}${isSelected ? " selected" : ""}`;
+      btn.style.width = `${size}px`;
+      btn.style.height = `${size}px`;
+      btn.textContent = String(w.ward).replace("Ward ", "W");
+      btn.setAttribute(
+        "aria-label",
+        `${w.ward}, ${w.zone}: ${w.total_complaints} complaints, ${w.repeat_rate}% repeat rate, ${w.severity} severity`
       );
-      marker.on("click", () => {
+      btn.setAttribute("aria-pressed", String(isSelected));
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
         if (onSelectWard) onSelectWard(w);
       });
+
+      const icon = L.divIcon({
+        className: "leaflet-ward-icon-wrapper",
+        iconSize: [size, size],
+        iconAnchor: [size / 2, size / 2],
+        html: btn,
+      });
+
+      const tooltipEl = document.createElement("span");
+      tooltipEl.textContent = `${w.ward} (${w.zone}) — ${w.total_complaints} complaints | ${w.repeat_rate}% repeat`;
+
+      const marker = L.marker([w.lat, w.lng], { icon, keyboard: false });
+      marker.bindTooltip(tooltipEl, { direction: "top" });
       marker.addTo(layerRef.current);
     });
   }, [wards, selectedWard, onSelectWard]);
 
-  return <div ref={containerRef} className="leaflet-container-box" />;
+  return (
+    <div
+      ref={containerRef}
+      className="leaflet-container-box"
+      role="region"
+      aria-label="Interactive spatial map of municipal ward repeat-complaint hotspots"
+    />
+  );
 }
 
+WardLeafletMap.propTypes = {
+  wards: PropTypes.arrayOf(PropTypes.object),
+  selectedWard: PropTypes.string,
+  onSelectWard: PropTypes.func,
+};

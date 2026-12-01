@@ -1,4 +1,5 @@
 import React from "react";
+import PropTypes from "prop-types";
 import {
   ResponsiveContainer,
   BarChart,
@@ -9,7 +10,10 @@ import {
   Tooltip,
   Legend,
 } from "recharts";
+import { AlertTriangle, AlertCircle, CheckCircle2 } from "lucide-react";
+import ChartWithTable from "../components/ChartWithTable";
 import { EmptyState, ErrorState, LoadingState } from "../components/StateBox";
+import { CHART_AXIS_TICK, CHART_TOOLTIP_STYLE } from "../constants/chartTheme";
 
 export default function DepartmentsPage({ departmentsData, loading, error, onRetry }) {
   if (loading) return <LoadingState message="Auditing department closure quality..." />;
@@ -22,58 +26,71 @@ export default function DepartmentsPage({ departmentsData, loading, error, onRet
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-      <div className="card">
+      <section className="card" aria-labelledby="dept-chart-heading">
         <div className="card-header">
           <div>
-            <h2 className="card-title">Department Reopen Rate vs. Shallow Closure Rate</h2>
+            <h2 id="dept-chart-heading" className="card-title">
+              Department Reopen Rate vs. Shallow Closure Rate
+            </h2>
             <p className="card-subtitle">
               Departments closing tickets with generic remarks (&ldquo;issue resolved&rdquo;, &ldquo;done&rdquo;) suffer the highest repeat &amp; reopen rates
             </p>
           </div>
         </div>
-        <div style={{ width: "100%", height: 300 }}>
+        <ChartWithTable
+          title="Department Reopen Rate vs Shallow Closure Rate"
+          summary={`Grouped bar chart comparing ${depts.length} departments on shallow closure rate, reopen rate, and repeat rate.`}
+          columns={[
+            { key: "department", label: "Department" },
+            { key: "shallow_closure_rate", label: "Shallow %" },
+            { key: "reopen_rate", label: "Reopen %" },
+            { key: "repeat_rate", label: "Repeat %" },
+          ]}
+          rows={depts}
+          height={300}
+        >
           <ResponsiveContainer>
             <BarChart data={depts} margin={{ top: 10, right: 16, left: -10, bottom: 10 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
-              <XAxis dataKey="department" tick={{ fill: "var(--chart-axis)", fontSize: 11 }} />
-              <YAxis unit="%" tick={{ fill: "var(--chart-axis)", fontSize: 11 }} />
-              <Tooltip
-                contentStyle={{
-                  backgroundColor: "var(--chart-tooltip-bg)",
-                  borderColor: "var(--chart-tooltip-border)",
-                  borderRadius: 8,
-                  fontSize: 12,
-                }}
-              />
+              <XAxis dataKey="department" tick={CHART_AXIS_TICK} />
+              <YAxis unit="%" tick={CHART_AXIS_TICK} />
+              <Tooltip contentStyle={CHART_TOOLTIP_STYLE} />
               <Legend wrapperStyle={{ fontSize: 12 }} />
               <Bar dataKey="shallow_closure_rate" name="Shallow Closure %" fill="var(--chart-2)" radius={[4, 4, 0, 0]} />
               <Bar dataKey="reopen_rate" name="Reopen Rate %" fill="var(--chart-1)" radius={[4, 4, 0, 0]} />
               <Bar dataKey="repeat_rate" name="Repeat Rate %" fill="var(--chart-3)" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
-        </div>
-      </div>
+        </ChartWithTable>
+      </section>
 
-      <div className="card">
+      <section className="card" aria-labelledby="dept-scorecard-heading">
         <div className="card-header">
           <div>
-            <h2 className="card-title">Closure Quality Scorecard</h2>
-            <p className="card-subtitle">Sorted from lowest closure quality (highest intervention priority) to highest</p>
+            <h2 id="dept-scorecard-heading" className="card-title">
+              Closure Quality Scorecard
+            </h2>
+            <p className="card-subtitle">
+              Sorted from lowest closure quality (highest intervention priority) to highest
+            </p>
           </div>
         </div>
 
-        <div className="table-wrap">
+        <div className="table-wrap" role="region" tabIndex={0} aria-label="Department closure quality scorecard">
           <table className="data-table">
+            <caption className="sr-only">
+              Department performance scorecard with reopen rate, repeat rate, shallow closures, and quality score
+            </caption>
             <thead>
               <tr>
-                <th>Department</th>
-                <th>Tickets</th>
-                <th>Reopen Rate</th>
-                <th>Repeat Rate</th>
-                <th>Shallow Closures</th>
-                <th>Avg Days</th>
-                <th>Quality Score</th>
-                <th>Common Shallow Remarks</th>
+                <th scope="col">Department</th>
+                <th scope="col">Tickets</th>
+                <th scope="col">Reopen Rate</th>
+                <th scope="col">Repeat Rate</th>
+                <th scope="col">Shallow Closures</th>
+                <th scope="col">Avg Days</th>
+                <th scope="col">Quality Score</th>
+                <th scope="col">Common Shallow Remarks</th>
               </tr>
             </thead>
             <tbody>
@@ -84,12 +101,20 @@ export default function DepartmentsPage({ departmentsData, loading, error, onRet
                     : d.quality_tier === "medium"
                       ? "badge-severity-medium"
                       : "badge-severity-low";
+                const TierIcon =
+                  d.quality_tier === "low"
+                    ? AlertTriangle
+                    : d.quality_tier === "medium"
+                      ? AlertCircle
+                      : CheckCircle2;
                 return (
                   <tr key={d.department}>
-                    <td style={{ fontWeight: 650 }}>{d.department}</td>
+                    <th scope="row" style={{ fontWeight: 650 }}>
+                      {d.department}
+                    </th>
                     <td>
                       {d.total_complaints}
-                      <div style={{ fontSize: 11, color: "var(--text-muted)" }}>
+                      <div style={{ fontSize: 11, color: "var(--text-secondary)" }}>
                         {d.reopened_count} reopened / {d.open_count} open
                       </div>
                     </td>
@@ -100,9 +125,19 @@ export default function DepartmentsPage({ departmentsData, loading, error, onRet
                     <td style={{ minWidth: 130 }}>
                       <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
                         <strong>{d.closure_quality_score}</strong>
-                        <span className={`badge ${badgeCls}`}>{d.quality_tier}</span>
+                        <span className={`badge ${badgeCls}`}>
+                          <TierIcon size={12} aria-hidden="true" />
+                          <span>{d.quality_tier}</span>
+                        </span>
                       </div>
-                      <div className="progress-track">
+                      <div
+                        className="progress-track"
+                        role="progressbar"
+                        aria-label={`${d.department} closure quality score`}
+                        aria-valuenow={d.closure_quality_score}
+                        aria-valuemin={0}
+                        aria-valuemax={100}
+                      >
                         <div
                           className="progress-fill"
                           style={{ width: `${d.closure_quality_score}%` }}
@@ -124,8 +159,14 @@ export default function DepartmentsPage({ departmentsData, loading, error, onRet
             </tbody>
           </table>
         </div>
-      </div>
+      </section>
     </div>
   );
 }
 
+DepartmentsPage.propTypes = {
+  departmentsData: PropTypes.object,
+  loading: PropTypes.bool,
+  error: PropTypes.string,
+  onRetry: PropTypes.func.isRequired,
+};

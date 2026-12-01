@@ -1,10 +1,12 @@
 from contextlib import asynccontextmanager
 import io
+import logging
 from pathlib import Path
+from typing import Annotated
 import pandas as pd
-from fastapi import FastAPI, HTTPException, UploadFile, File
+from fastapi import FastAPI, HTTPException, Path as ApiPath, Request, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.config import settings
@@ -20,12 +22,30 @@ from app.models import (
     ReanalyzeRequest,
     StatusActionResponse,
 )
+from app.rate_limit import SlidingWindowRateLimiter
 from services.data_service import normalize_dataframe
 from services.pipeline_service import (
     state,
     load_or_build_cache,
     run_full_pipeline,
     triage_new_complaint,
+)
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+logger = logging.getLogger(__name__)
+
+rate_limiter = SlidingWindowRateLimiter(window_seconds=settings.RATE_LIMIT_WINDOW_SEC)
+
+CSP_HEADER = (
+    "default-src 'self'; "
+    "script-src 'self'; "
+    "style-src 'self' 'unsafe-inline'; "
+    "img-src 'self' data: https://*.tile.openstreetmap.org; "
+    "connect-src 'self'; "
+    "font-src 'self' data:; "
+    "object-src 'none'; "
+    "base-uri 'self'; "
+    "frame-ancestors 'none'"
 )
 
 
@@ -44,17 +64,47 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=settings.ALLOWED_ORIGINS,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type", "Accept"],
 )
+
+
+@app.middleware("http")
+async def security_headers_and_rate_limit(request: Request, call_next):
+    """Apply sliding-window rate limits to /api routes and security headers to all responses."""
+    path = request.url.path
+    if settings.RATE_LIMIT_ENABLED and path.startswith("/api/") and request.method != "OPTIONS":
+        client_ip = request.client.host if request.client else "unknown"
+        if path in ("/api/upload", "/api/reanalyze"):
+            bucket, limit = "mutation", settings.RATE_LIMIT_MUTATION_PER_MIN
+        elif path == "/api/triage":
+            bucket, limit = "triage", settings.RATE_LIMIT_TRIAGE_PER_MIN
+        else:
+            bucket, limit = "read", settings.RATE_LIMIT_READ_PER_MIN
+
+        allowed, retry_after = rate_limiter.check(client_ip, bucket, limit)
+        if not allowed:
+            return JSONResponse(
+                status_code=429,
+                content={"detail": "Rate limit exceeded. Please wait before retrying."},
+                headers={"Retry-After": str(retry_after)},
+            )
+
+    response = await call_next(request)
+    response.headers["Content-Security-Policy"] = CSP_HEADER
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    response.headers["Permissions-Policy"] = "geolocation=(), microphone=(), camera=()"
+    return response
 
 
 FRONTEND_DIST = Path(__file__).resolve().parent.parent.parent / "frontend" / "dist"
 
 
-def _ensure_ready():
+def _ensure_ready() -> None:
     if not state.ready:
         load_or_build_cache()
 
@@ -98,7 +148,7 @@ def get_clusters():
 
 
 @app.get("/api/clusters/{cluster_id}", response_model=ClusterDetailResponse)
-def get_cluster_detail(cluster_id: int):
+def get_cluster_detail(cluster_id: int = ApiPath(..., ge=0, le=10000)):
     _ensure_ready()
     if cluster_id not in state.cluster_details:
         raise HTTPException(status_code=404, detail=f"Cluster {cluster_id} not found")
@@ -136,23 +186,39 @@ def post_triage(req: TriageRequest):
 
 
 @app.post("/api/upload", response_model=StatusActionResponse)
-async def post_upload(file: UploadFile = File(...)):
-    if not file.filename or not file.filename.lower().endswith(".csv"):
+async def post_upload(file: Annotated[UploadFile, File(...)]):
+    safe_name = Path(file.filename or "").name
+    ext = Path(safe_name).suffix.lower()
+    if not safe_name or ext not in settings.ALLOWED_UPLOAD_EXTENSIONS:
         raise HTTPException(status_code=400, detail="Please upload a valid .csv file.")
 
+    content_type = (file.content_type or "").split(";")[0].strip().lower()
+    if content_type not in settings.ALLOWED_UPLOAD_MIME_TYPES:
+        raise HTTPException(status_code=400, detail="Unsupported file MIME type; expected CSV.")
+
+    raw_bytes = await file.read(settings.MAX_UPLOAD_BYTES + 1)
+    if len(raw_bytes) > settings.MAX_UPLOAD_BYTES:
+        raise HTTPException(
+            status_code=413,
+            detail=f"Uploaded CSV exceeds the {settings.MAX_UPLOAD_BYTES // (1024 * 1024)} MB limit.",
+        )
+
     try:
-        raw_bytes = await file.read()
         text = raw_bytes.decode("utf-8-sig")
         df = pd.read_csv(io.StringIO(text))
-        df = normalize_dataframe(df)
+        df = normalize_dataframe(df, enforce_row_limit=True)
         if df.empty:
             raise HTTPException(status_code=400, detail="Uploaded CSV contains no valid complaint rows.")
     except HTTPException:
         raise
     except ValueError as ve:
-        raise HTTPException(status_code=400, detail=str(ve))
+        raise HTTPException(status_code=400, detail=str(ve)) from ve
     except Exception as exc:
-        raise HTTPException(status_code=400, detail=f"Failed to parse CSV: {exc}")
+        logger.exception("CSV parse failed for upload '%s'", safe_name)
+        raise HTTPException(
+            status_code=400,
+            detail="Could not parse uploaded CSV file. Please check UTF-8 encoding and headers.",
+        ) from exc
 
     settings.ACTIVE_DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
     df.drop(columns=["date_filed_dt", "date_closed_dt"], errors="ignore").to_csv(
@@ -162,7 +228,7 @@ async def post_upload(file: UploadFile = File(...)):
     st = run_full_pipeline(use_seed=False)
     return {
         "status": "ok",
-        "message": f"Ingested {len(df)} complaints from {file.filename} and rebuilt intelligence cache.",
+        "message": f"Ingested {len(df)} complaints from {safe_name} and rebuilt intelligence cache.",
         "total_complaints": st.summary["total_complaints"],
         "clusters_found": st.summary["recurring_issues_count"],
         "alerts_triggered": st.summary["open_alerts_count"],
@@ -190,8 +256,8 @@ if (FRONTEND_DIST / "assets").exists():
 
 @app.get("/{full_path:path}", include_in_schema=False)
 def serve_spa(full_path: str):
-    if full_path.startswith("api/"):
-        raise HTTPException(status_code=404, detail="API endpoint not found")
+    if full_path.startswith("api/") or any(part.startswith(".") for part in Path(full_path).parts):
+        raise HTTPException(status_code=404, detail="Not found")
     index_file = FRONTEND_DIST / "index.html"
     if not index_file.exists():
         raise HTTPException(status_code=404, detail="Not found")
@@ -200,5 +266,3 @@ def serve_spa(full_path: str):
     if full_path and candidate.is_relative_to(dist_root) and candidate.is_file():
         return FileResponse(candidate)
     return FileResponse(index_file)
-
-

@@ -1039,14 +1039,6 @@
       "repeat_rate": 58.5,
       "reopen_rate": 38.1,
       "shallow_closure_rate": 51.6,
-      "root_cause": "Unsealed underground junction boxes and degraded cable insulation along road corridors in Ward 10, Ward 06 allow rainwater seepage, tripping MCBs after every rainfall episode.",
-      "evidence": [
-        "306 complaints tightly correlated with rain/drizzle events.",
-        "Concentrated heavily in Ward 10, Ward 06 (38.1% reopen rate).",
-        "Repeated closures using shallow remarks (resolved, rectified temporarily) without waterproofing junction boxes."
-      ],
-      "confidence": "high",
-      "severity": "high",
       "affected_wards": [
         "Ward 10",
         "Ward 06",
@@ -1056,6 +1048,14 @@
       "top_departments": [
         "Electrical Maintenance",
         "Public Works"
+      ],
+      "confidence": "high",
+      "severity": "high",
+      "root_cause": "Unsealed underground junction boxes and degraded cable insulation along road corridors in Ward 10, Ward 06 allow rainwater seepage, tripping MCBs after every rainfall episode.",
+      "evidence": [
+        "306 complaints tightly correlated with rain/drizzle events.",
+        "Concentrated heavily in Ward 10, Ward 06 (38.1% reopen rate).",
+        "Repeated closures using shallow remarks (resolved, rectified temporarily) without waterproofing junction boxes."
       ],
       "recommended_actions": [
         "Audit and waterproof-seal all underground feeder junction boxes in Ward 10, Ward 06 using IP68 resin joints.",
@@ -1276,7 +1276,7 @@
           "date_closed": "2026-10-27",
           "status": "closed",
           "resolution_remark": "checked and ok",
-          "citizen_id": "CIT-0316",
+          "citizen_id": "ANON-ab728d28",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -1293,7 +1293,7 @@
           "date_closed": "2026-06-15",
           "status": "closed",
           "resolution_remark": "resolved",
-          "citizen_id": "CIT-0306",
+          "citizen_id": "ANON-a8152213",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -1308,7 +1308,7 @@
           "date_closed": "2026-07-21",
           "status": "closed",
           "resolution_remark": "rectified temporarily",
-          "citizen_id": "CIT-R061",
+          "citizen_id": "ANON-ca9aed9c",
           "repeat_count": 2,
           "is_repeat": true,
           "repeat_reasons": [
@@ -1325,7 +1325,7 @@
           "date_closed": null,
           "status": "open",
           "resolution_remark": "assigned to junior engineer",
-          "citizen_id": "CIT-0657",
+          "citizen_id": "ANON-ae81bd2e",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -1340,7 +1340,7 @@
           "date_closed": "2026-10-12",
           "status": "reopened",
           "resolution_remark": "matter closed",
-          "citizen_id": "CIT-R053",
+          "citizen_id": "ANON-32029de8",
           "repeat_count": 3,
           "is_repeat": true,
           "repeat_reasons": [
@@ -1358,7 +1358,7 @@
           "date_closed": "2026-06-08",
           "status": "closed",
           "resolution_remark": "Deployed backup compactor truck and updated Monday/Thursday beat roster",
-          "citizen_id": "CIT-0580",
+          "citizen_id": "ANON-3b4e6e7c",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -1376,7 +1376,7 @@
           "date_closed": "2026-06-15",
           "status": "closed",
           "resolution_remark": "Completed biometric verification and pushed batch to treasury clearance",
-          "citizen_id": "CIT-R071",
+          "citizen_id": "ANON-e3601079",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -1393,7 +1393,7 @@
           "date_closed": "2026-05-07",
           "status": "closed",
           "resolution_remark": "Replaced faulty submersible starter relay and pressure-tested feeder line",
-          "citizen_id": "CIT-R058",
+          "citizen_id": "ANON-dce8fa75",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -1408,7 +1408,7 @@
           "date_closed": "2026-09-05",
           "status": "closed",
           "resolution_remark": "Completed biometric verification and pushed batch to treasury clearance",
-          "citizen_id": "CIT-R052",
+          "citizen_id": "ANON-552bf669",
           "repeat_count": 3,
           "is_repeat": true,
           "repeat_reasons": [
@@ -1426,7 +1426,7 @@
           "date_closed": "2026-08-08",
           "status": "reopened",
           "resolution_remark": "resolved",
-          "citizen_id": "CIT-0562",
+          "citizen_id": "ANON-5db3c0b8",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -1444,7 +1444,7 @@
           "date_closed": "2026-08-26",
           "status": "reopened",
           "resolution_remark": "checked and ok",
-          "citizen_id": "CIT-0565",
+          "citizen_id": "ANON-7db1c2e5",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -1462,7 +1462,7 @@
           "date_closed": "2026-09-02",
           "status": "reopened",
           "resolution_remark": "resolved",
-          "citizen_id": "CIT-R068",
+          "citizen_id": "ANON-ce84dea1",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -1481,7 +1481,7 @@
           "date_closed": null,
           "status": "open",
           "resolution_remark": "assigned to junior engineer",
-          "citizen_id": "CIT-0325",
+          "citizen_id": "ANON-84e8d4a1",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -1496,7 +1496,7 @@
           "date_closed": "2026-07-27",
           "status": "reopened",
           "resolution_remark": "matter closed",
-          "citizen_id": "CIT-0600",
+          "citizen_id": "ANON-b645830d",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -1514,7 +1514,7 @@
           "date_closed": null,
           "status": "open",
           "resolution_remark": "assigned to junior engineer",
-          "citizen_id": "CIT-R063",
+          "citizen_id": "ANON-e040716b",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -1533,14 +1533,6 @@
       "repeat_rate": 61.8,
       "reopen_rate": 44.2,
       "shallow_closure_rate": 47.5,
-      "root_cause": "Accumulated construction debris and silt inside the main drainage trunk serving Ward 03, Ward 12 is causing rapid sewage backflow. Superficial manual rodding clears flow for only 48 hours.",
-      "evidence": [
-        "280 drainage overflow complaints with Sharp recent surge: 56 complaints in last 14 days vs 10.9 baseline.",
-        "44.2% reopen rate and 47.5% shallow closures.",
-        "Severe spatial clustering in Ward 03, Ward 12."
-      ],
-      "confidence": "high",
-      "severity": "high",
       "affected_wards": [
         "Ward 03",
         "Ward 12",
@@ -1550,6 +1542,14 @@
       "top_departments": [
         "Sanitation",
         "Power Distribution"
+      ],
+      "confidence": "high",
+      "severity": "high",
+      "root_cause": "Accumulated construction debris and silt inside the main drainage trunk serving Ward 03, Ward 12 is causing rapid sewage backflow. Superficial manual rodding clears flow for only 48 hours.",
+      "evidence": [
+        "280 drainage overflow complaints with Sharp recent surge: 56 complaints in last 14 days vs 10.9 baseline.",
+        "44.2% reopen rate and 47.5% shallow closures.",
+        "Severe spatial clustering in Ward 03, Ward 12."
       ],
       "recommended_actions": [
         "Deploy high-pressure suction-cum-jetting units to desilt the full trunk line in Ward 03, Ward 12.",
@@ -1770,7 +1770,7 @@
           "date_closed": "2026-02-05",
           "status": "closed",
           "resolution_remark": "rectified temporarily",
-          "citizen_id": "CIT-0541",
+          "citizen_id": "ANON-380d255b",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -1785,7 +1785,7 @@
           "date_closed": "2026-02-17",
           "status": "reopened",
           "resolution_remark": "checked and ok",
-          "citizen_id": "CIT-0272",
+          "citizen_id": "ANON-82a711a6",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -1803,7 +1803,7 @@
           "date_closed": "2026-02-14",
           "status": "reopened",
           "resolution_remark": "checked and ok",
-          "citizen_id": "CIT-0252",
+          "citizen_id": "ANON-7d411115",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -1822,7 +1822,7 @@
           "date_closed": "2026-05-16",
           "status": "closed",
           "resolution_remark": "Milled damaged asphalt layer and laid hot-mix bitumen with side drain slope",
-          "citizen_id": "CIT-0249",
+          "citizen_id": "ANON-e84c99b8",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -1837,7 +1837,7 @@
           "date_closed": "2026-05-27",
           "status": "reopened",
           "resolution_remark": "issue resolved",
-          "citizen_id": "CIT-R178",
+          "citizen_id": "ANON-b7c0b5c0",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -1855,7 +1855,7 @@
           "date_closed": "2026-06-08",
           "status": "closed",
           "resolution_remark": "forwarded to department",
-          "citizen_id": "CIT-0069",
+          "citizen_id": "ANON-4b7077d4",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -1870,7 +1870,7 @@
           "date_closed": "2026-05-15",
           "status": "reopened",
           "resolution_remark": "resolved",
-          "citizen_id": "CIT-0104",
+          "citizen_id": "ANON-6b6f76e9",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -1888,7 +1888,7 @@
           "date_closed": "2026-08-17",
           "status": "reopened",
           "resolution_remark": "done",
-          "citizen_id": "CIT-0512",
+          "citizen_id": "ANON-fbcccba4",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -1906,7 +1906,7 @@
           "date_closed": "2026-11-20",
           "status": "closed",
           "resolution_remark": "Sealed underground junction box with waterproof resin and replaced MCB",
-          "citizen_id": "CIT-0634",
+          "citizen_id": "ANON-fc26feb4",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -1921,7 +1921,7 @@
           "date_closed": "2026-10-19",
           "status": "closed",
           "resolution_remark": "Deployed backup compactor truck and updated Monday/Thursday beat roster",
-          "citizen_id": "CIT-R182",
+          "citizen_id": "ANON-4966b53f",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -1936,7 +1936,7 @@
           "date_closed": "2026-09-01",
           "status": "closed",
           "resolution_remark": "action taken",
-          "citizen_id": "CIT-0300",
+          "citizen_id": "ANON-73948262",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -1951,7 +1951,7 @@
           "date_closed": "2026-10-26",
           "status": "closed",
           "resolution_remark": "attended by field staff",
-          "citizen_id": "CIT-0422",
+          "citizen_id": "ANON-48583aaa",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -1968,7 +1968,7 @@
           "date_closed": "2026-04-18",
           "status": "closed",
           "resolution_remark": "Deployed backup compactor truck and updated Monday/Thursday beat roster",
-          "citizen_id": "CIT-R160",
+          "citizen_id": "ANON-003339a4",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -1985,7 +1985,7 @@
           "date_closed": "2026-02-22",
           "status": "closed",
           "resolution_remark": "forwarded to department",
-          "citizen_id": "CIT-R157",
+          "citizen_id": "ANON-e291a310",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -2000,7 +2000,7 @@
           "date_closed": "2026-11-26",
           "status": "closed",
           "resolution_remark": "Desilted 120m main sewer trunk with suction jetting unit and removed debris",
-          "citizen_id": "CIT-0165",
+          "citizen_id": "ANON-2ef048f9",
           "repeat_count": 2,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2020,14 +2020,6 @@
       "repeat_rate": 56.7,
       "reopen_rate": 39.2,
       "shallow_closure_rate": 49.4,
-      "root_cause": "Chronic route gaps on Mondays and Thursdays across Ward 09, Ward 02, Ward 05 due to overlapping compactor maintenance schedules and unstaffed beat shifts. Tickets are marked resolved after ad-hoc clearance without fixing the recurring weekday roster deficit.",
-      "evidence": [
-        "217 complaints citing missed door-to-door garbage vans and overflowing bins.",
-        "Temporal pattern: 76% of complaints occur on Thursday and Monday; Sharp recent surge: 24 complaints in last 14 days vs 8.4 baseline.",
-        "56.7% repeat complaint rate with 49.4% shallow closures."
-      ],
-      "confidence": "high",
-      "severity": "high",
       "affected_wards": [
         "Ward 09",
         "Ward 02",
@@ -2037,6 +2029,14 @@
       "top_departments": [
         "Sanitation",
         "Enforcement & Parks"
+      ],
+      "confidence": "high",
+      "severity": "high",
+      "root_cause": "Chronic route gaps on Mondays and Thursdays across Ward 09, Ward 02, Ward 05 due to overlapping compactor maintenance schedules and unstaffed beat shifts. Tickets are marked resolved after ad-hoc clearance without fixing the recurring weekday roster deficit.",
+      "evidence": [
+        "217 complaints citing missed door-to-door garbage vans and overflowing bins.",
+        "Temporal pattern: 76% of complaints occur on Thursday and Monday; Sharp recent surge: 24 complaints in last 14 days vs 8.4 baseline.",
+        "56.7% repeat complaint rate with 49.4% shallow closures."
       ],
       "recommended_actions": [
         "Reassign standby tipper vehicles exclusively to Monday/Thursday morning beats in Ward 09, Ward 02, Ward 05.",
@@ -2253,7 +2253,7 @@
           "date_closed": "2026-01-03",
           "status": "reopened",
           "resolution_remark": "matter closed",
-          "citizen_id": "CIT-0483",
+          "citizen_id": "ANON-4cd73319",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2271,7 +2271,7 @@
           "date_closed": "2026-02-08",
           "status": "reopened",
           "resolution_remark": "resolved",
-          "citizen_id": "CIT-0099",
+          "citizen_id": "ANON-6ed10c58",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2289,7 +2289,7 @@
           "date_closed": "2026-03-28",
           "status": "closed",
           "resolution_remark": "issue resolved",
-          "citizen_id": "CIT-0494",
+          "citizen_id": "ANON-26c4de3f",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -2304,7 +2304,7 @@
           "date_closed": "2026-07-12",
           "status": "closed",
           "resolution_remark": "attended by field staff",
-          "citizen_id": "CIT-0067",
+          "citizen_id": "ANON-6143e6fc",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -2319,7 +2319,7 @@
           "date_closed": "2026-07-05",
           "status": "closed",
           "resolution_remark": "checked and ok",
-          "citizen_id": "CIT-0498",
+          "citizen_id": "ANON-6bc296d4",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2337,7 +2337,7 @@
           "date_closed": "2026-07-06",
           "status": "closed",
           "resolution_remark": "forwarded to department",
-          "citizen_id": "CIT-0284",
+          "citizen_id": "ANON-839989f4",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -2352,7 +2352,7 @@
           "date_closed": "2026-05-20",
           "status": "reopened",
           "resolution_remark": "done",
-          "citizen_id": "CIT-R033",
+          "citizen_id": "ANON-ee76b5c3",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2370,7 +2370,7 @@
           "date_closed": "2026-04-03",
           "status": "closed",
           "resolution_remark": "forwarded to department",
-          "citizen_id": "CIT-0509",
+          "citizen_id": "ANON-e49b08b3",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -2385,7 +2385,7 @@
           "date_closed": "2026-11-24",
           "status": "reopened",
           "resolution_remark": "action taken",
-          "citizen_id": "CIT-R027",
+          "citizen_id": "ANON-9c82a25a",
           "repeat_count": 5,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2403,7 +2403,7 @@
           "date_closed": "2026-10-20",
           "status": "closed",
           "resolution_remark": "forwarded to department",
-          "citizen_id": "CIT-R030",
+          "citizen_id": "ANON-4bf7c9bc",
           "repeat_count": 2,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2420,7 +2420,7 @@
           "date_closed": "2026-10-05",
           "status": "reopened",
           "resolution_remark": "resolved",
-          "citizen_id": "CIT-R044",
+          "citizen_id": "ANON-1b244ff1",
           "repeat_count": 2,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2438,7 +2438,7 @@
           "date_closed": "2026-11-08",
           "status": "reopened",
           "resolution_remark": "forwarded to department",
-          "citizen_id": "CIT-R043",
+          "citizen_id": "ANON-d016948b",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2456,7 +2456,7 @@
           "date_closed": "2026-10-11",
           "status": "reopened",
           "resolution_remark": "checked and ok",
-          "citizen_id": "CIT-R050",
+          "citizen_id": "ANON-daacd93a",
           "repeat_count": 3,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2475,7 +2475,7 @@
           "date_closed": "2026-09-18",
           "status": "reopened",
           "resolution_remark": "resolved",
-          "citizen_id": "CIT-0098",
+          "citizen_id": "ANON-373a0220",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2493,7 +2493,7 @@
           "date_closed": "2026-08-01",
           "status": "closed",
           "resolution_remark": "rectified temporarily",
-          "citizen_id": "CIT-0532",
+          "citizen_id": "ANON-77db562a",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -2510,13 +2510,6 @@
       "repeat_rate": 69.1,
       "reopen_rate": 58.6,
       "shallow_closure_rate": 56.2,
-      "root_cause": "Centralized stage-2 document verification backlog and officer unavailability cause approved ward-level KYC files to stall indefinitely, prompting citizens to refile multiple times.",
-      "evidence": [
-        "Highest repeat-filing rate (69.1%) and 58.6% reopen rate across Ward 01, Ward 05, Ward 03.",
-        "56.2% of closed tickets carry shallow remarks like 'forwarded' or 'matter closed' without disbursement confirmation."
-      ],
-      "confidence": "high",
-      "severity": "high",
       "affected_wards": [
         "Ward 01",
         "Ward 05",
@@ -2525,6 +2518,13 @@
       ],
       "top_departments": [
         "Social Welfare"
+      ],
+      "confidence": "high",
+      "severity": "high",
+      "root_cause": "Centralized stage-2 document verification backlog and officer unavailability cause approved ward-level KYC files to stall indefinitely, prompting citizens to refile multiple times.",
+      "evidence": [
+        "Highest repeat-filing rate (69.1%) and 58.6% reopen rate across Ward 01, Ward 05, Ward 03.",
+        "56.2% of closed tickets carry shallow remarks like 'forwarded' or 'matter closed' without disbursement confirmation."
       ],
       "recommended_actions": [
         "Clear the stage-2 verification backlog via a 7-day ward-level verification camp and delegate approval limits.",
@@ -2730,7 +2730,7 @@
           "date_closed": "2026-02-13",
           "status": "closed",
           "resolution_remark": "Installed new LED luminaire driver and tightened overhead neutral clamp",
-          "citizen_id": "CIT-0043",
+          "citizen_id": "ANON-7d50b0e7",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -2745,7 +2745,7 @@
           "date_closed": "2026-01-21",
           "status": "reopened",
           "resolution_remark": "issue resolved",
-          "citizen_id": "CIT-0280",
+          "citizen_id": "ANON-bdc02403",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2763,7 +2763,7 @@
           "date_closed": null,
           "status": "open",
           "resolution_remark": "inspection scheduled",
-          "citizen_id": "CIT-0631",
+          "citizen_id": "ANON-257be7b5",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -2778,7 +2778,7 @@
           "date_closed": null,
           "status": "open",
           "resolution_remark": "assigned to junior engineer",
-          "citizen_id": "CIT-0135",
+          "citizen_id": "ANON-dc48a47a",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -2793,7 +2793,7 @@
           "date_closed": null,
           "status": "open",
           "resolution_remark": "(none)",
-          "citizen_id": "CIT-R096",
+          "citizen_id": "ANON-aba26cec",
           "repeat_count": 4,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2810,7 +2810,7 @@
           "date_closed": "2026-05-13",
           "status": "closed",
           "resolution_remark": "Balanced 3-phase transformer load and replaced burnt LT feeder fuse",
-          "citizen_id": "CIT-R086",
+          "citizen_id": "ANON-a6240be0",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2827,7 +2827,7 @@
           "date_closed": null,
           "status": "open",
           "resolution_remark": "(none)",
-          "citizen_id": "CIT-0486",
+          "citizen_id": "ANON-5423b184",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -2842,7 +2842,7 @@
           "date_closed": "2026-04-28",
           "status": "closed",
           "resolution_remark": "Milled damaged asphalt layer and laid hot-mix bitumen with side drain slope",
-          "citizen_id": "CIT-R083",
+          "citizen_id": "ANON-f704f65f",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2859,7 +2859,7 @@
           "date_closed": "2026-09-05",
           "status": "reopened",
           "resolution_remark": "checked and ok",
-          "citizen_id": "CIT-R088",
+          "citizen_id": "ANON-50737ab7",
           "repeat_count": 3,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2877,7 +2877,7 @@
           "date_closed": "2026-07-31",
           "status": "reopened",
           "resolution_remark": "checked and ok",
-          "citizen_id": "CIT-0284",
+          "citizen_id": "ANON-839989f4",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2895,7 +2895,7 @@
           "date_closed": "2026-09-22",
           "status": "reopened",
           "resolution_remark": "resolved",
-          "citizen_id": "CIT-0392",
+          "citizen_id": "ANON-a87ce221",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2913,7 +2913,7 @@
           "date_closed": "2026-11-01",
           "status": "reopened",
           "resolution_remark": "forwarded to department",
-          "citizen_id": "CIT-R093",
+          "citizen_id": "ANON-64449f10",
           "repeat_count": 2,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2931,7 +2931,7 @@
           "date_closed": "2026-02-08",
           "status": "reopened",
           "resolution_remark": "matter closed",
-          "citizen_id": "CIT-R094",
+          "citizen_id": "ANON-80fad25a",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2949,7 +2949,7 @@
           "date_closed": "2026-03-01",
           "status": "reopened",
           "resolution_remark": "matter closed",
-          "citizen_id": "CIT-0489",
+          "citizen_id": "ANON-0a238472",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2967,7 +2967,7 @@
           "date_closed": "2026-01-22",
           "status": "reopened",
           "resolution_remark": "attended by field staff",
-          "citizen_id": "CIT-0640",
+          "citizen_id": "ANON-5bc3f1fd",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -2987,15 +2987,6 @@
       "repeat_rate": 80.0,
       "reopen_rate": 54.1,
       "shallow_closure_rate": 60.0,
-      "root_cause": "Aging feeder pipeline leaks combined with repeated booster pump starter/relay failures in Ward 04, Ward 07. Field teams perform temporary pump restarts and close tickets superficially without replacing corroded valves or worn pump starters, causing failures to recur roughly every 3 weeks.",
-      "evidence": [
-        "155 complaints clustered around water pressure drops and pump trips.",
-        "Temporal pattern: Spike episodes recur roughly every ~20 days.",
-        "60.0% of closures use generic remarks (resolved, forwarded to department), driving a 54.1% reopen rate.",
-        "Hotspot concentration in Ward 04, Ward 07, Ward 08."
-      ],
-      "confidence": "high",
-      "severity": "high",
       "affected_wards": [
         "Ward 04",
         "Ward 07",
@@ -3003,6 +2994,15 @@
       ],
       "top_departments": [
         "Water Works"
+      ],
+      "confidence": "high",
+      "severity": "high",
+      "root_cause": "Aging feeder pipeline leaks combined with repeated booster pump starter/relay failures in Ward 04, Ward 07. Field teams perform temporary pump restarts and close tickets superficially without replacing corroded valves or worn pump starters, causing failures to recur roughly every 3 weeks.",
+      "evidence": [
+        "155 complaints clustered around water pressure drops and pump trips.",
+        "Temporal pattern: Spike episodes recur roughly every ~20 days.",
+        "60.0% of closures use generic remarks (resolved, forwarded to department), driving a 54.1% reopen rate.",
+        "Hotspot concentration in Ward 04, Ward 07, Ward 08."
       ],
       "recommended_actions": [
         "Conduct ultrasonic leak detection & pressure logging along the primary feeder line in Ward 04, Ward 07.",
@@ -3190,7 +3190,7 @@
           "date_closed": null,
           "status": "open",
           "resolution_remark": "assigned to junior engineer",
-          "citizen_id": "CIT-R009",
+          "citizen_id": "ANON-42ac8ce8",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -3205,7 +3205,7 @@
           "date_closed": "2026-01-27",
           "status": "closed",
           "resolution_remark": "checked and ok",
-          "citizen_id": "CIT-0370",
+          "citizen_id": "ANON-e15aa695",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -3220,7 +3220,7 @@
           "date_closed": "2026-01-29",
           "status": "closed",
           "resolution_remark": "resolved",
-          "citizen_id": "CIT-R004",
+          "citizen_id": "ANON-3c18468a",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -3235,7 +3235,7 @@
           "date_closed": "2026-04-18",
           "status": "reopened",
           "resolution_remark": "attended by field staff",
-          "citizen_id": "CIT-0183",
+          "citizen_id": "ANON-820da72b",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3253,7 +3253,7 @@
           "date_closed": "2026-04-19",
           "status": "closed",
           "resolution_remark": "forwarded to department",
-          "citizen_id": "CIT-0400",
+          "citizen_id": "ANON-d747e37b",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -3268,7 +3268,7 @@
           "date_closed": "2026-05-30",
           "status": "closed",
           "resolution_remark": "checked and ok",
-          "citizen_id": "CIT-R007",
+          "citizen_id": "ANON-4dc8436a",
           "repeat_count": 2,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3285,7 +3285,7 @@
           "date_closed": "2026-08-07",
           "status": "reopened",
           "resolution_remark": "forwarded to department",
-          "citizen_id": "CIT-0457",
+          "citizen_id": "ANON-98157fc4",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3303,7 +3303,7 @@
           "date_closed": "2026-07-06",
           "status": "closed",
           "resolution_remark": "action taken",
-          "citizen_id": "CIT-R023",
+          "citizen_id": "ANON-8cfae0a3",
           "repeat_count": 2,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3320,7 +3320,7 @@
           "date_closed": "2026-06-19",
           "status": "closed",
           "resolution_remark": "forwarded to department",
-          "citizen_id": "CIT-R010",
+          "citizen_id": "ANON-634d43d6",
           "repeat_count": 3,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3337,7 +3337,7 @@
           "date_closed": "2026-06-24",
           "status": "reopened",
           "resolution_remark": "matter closed",
-          "citizen_id": "CIT-0240",
+          "citizen_id": "ANON-dfc21b76",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3355,7 +3355,7 @@
           "date_closed": null,
           "status": "open",
           "resolution_remark": "assigned to junior engineer",
-          "citizen_id": "CIT-0371",
+          "citizen_id": "ANON-5733fbe2",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -3370,7 +3370,7 @@
           "date_closed": "2026-05-31",
           "status": "closed",
           "resolution_remark": "matter closed",
-          "citizen_id": "CIT-0183",
+          "citizen_id": "ANON-820da72b",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3387,7 +3387,7 @@
           "date_closed": "2026-06-07",
           "status": "closed",
           "resolution_remark": "Sealed underground junction box with waterproof resin and replaced MCB",
-          "citizen_id": "CIT-R025",
+          "citizen_id": "ANON-d619fe18",
           "repeat_count": 9,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3405,7 +3405,7 @@
           "date_closed": "2026-05-09",
           "status": "closed",
           "resolution_remark": "matter closed",
-          "citizen_id": "CIT-R006",
+          "citizen_id": "ANON-4d516793",
           "repeat_count": 4,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3422,7 +3422,7 @@
           "date_closed": "2026-05-09",
           "status": "closed",
           "resolution_remark": "checked and ok",
-          "citizen_id": "CIT-R004",
+          "citizen_id": "ANON-3c18468a",
           "repeat_count": 2,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3442,15 +3442,6 @@
       "repeat_rate": 70.4,
       "reopen_rate": 40.2,
       "shallow_closure_rate": 56.1,
-      "root_cause": "Aging feeder pipeline leaks combined with repeated booster pump starter/relay failures in Ward 07, Ward 04. Field teams perform temporary pump restarts and close tickets superficially without replacing corroded valves or worn pump starters, causing failures to recur roughly every 3 weeks.",
-      "evidence": [
-        "125 complaints clustered around water pressure drops and pump trips.",
-        "Temporal pattern: Spike episodes recur roughly every ~17 days.",
-        "56.1% of closures use generic remarks (resolved, matter closed), driving a 40.2% reopen rate.",
-        "Hotspot concentration in Ward 07, Ward 04, Ward 05."
-      ],
-      "confidence": "high",
-      "severity": "high",
       "affected_wards": [
         "Ward 07",
         "Ward 04",
@@ -3460,6 +3451,15 @@
       "top_departments": [
         "Water Works",
         "Sanitation"
+      ],
+      "confidence": "high",
+      "severity": "high",
+      "root_cause": "Aging feeder pipeline leaks combined with repeated booster pump starter/relay failures in Ward 07, Ward 04. Field teams perform temporary pump restarts and close tickets superficially without replacing corroded valves or worn pump starters, causing failures to recur roughly every 3 weeks.",
+      "evidence": [
+        "125 complaints clustered around water pressure drops and pump trips.",
+        "Temporal pattern: Spike episodes recur roughly every ~17 days.",
+        "56.1% of closures use generic remarks (resolved, matter closed), driving a 40.2% reopen rate.",
+        "Hotspot concentration in Ward 07, Ward 04, Ward 05."
       ],
       "recommended_actions": [
         "Conduct ultrasonic leak detection & pressure logging along the primary feeder line in Ward 07, Ward 04.",
@@ -3687,7 +3687,7 @@
           "date_closed": "2026-01-23",
           "status": "reopened",
           "resolution_remark": "issue resolved",
-          "citizen_id": "CIT-R008",
+          "citizen_id": "ANON-a373d59b",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3705,7 +3705,7 @@
           "date_closed": "2026-02-21",
           "status": "closed",
           "resolution_remark": "checked and ok",
-          "citizen_id": "CIT-R025",
+          "citizen_id": "ANON-d619fe18",
           "repeat_count": 3,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3723,7 +3723,7 @@
           "date_closed": "2026-01-24",
           "status": "closed",
           "resolution_remark": "rectified temporarily",
-          "citizen_id": "CIT-R021",
+          "citizen_id": "ANON-e22b4174",
           "repeat_count": 2,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3740,7 +3740,7 @@
           "date_closed": "2026-03-28",
           "status": "reopened",
           "resolution_remark": "matter closed",
-          "citizen_id": "CIT-0374",
+          "citizen_id": "ANON-4085afd3",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3758,7 +3758,7 @@
           "date_closed": "2026-06-05",
           "status": "reopened",
           "resolution_remark": "action taken",
-          "citizen_id": "CIT-0419",
+          "citizen_id": "ANON-b1be68f4",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3776,7 +3776,7 @@
           "date_closed": "2026-05-24",
           "status": "closed",
           "resolution_remark": "matter closed",
-          "citizen_id": "CIT-R006",
+          "citizen_id": "ANON-4d516793",
           "repeat_count": 5,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3794,7 +3794,7 @@
           "date_closed": "2026-04-15",
           "status": "closed",
           "resolution_remark": "action taken",
-          "citizen_id": "CIT-R018",
+          "citizen_id": "ANON-4e79311d",
           "repeat_count": 2,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3811,7 +3811,7 @@
           "date_closed": "2026-04-01",
           "status": "reopened",
           "resolution_remark": "issue resolved",
-          "citizen_id": "CIT-0186",
+          "citizen_id": "ANON-c3e36c19",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3829,7 +3829,7 @@
           "date_closed": "2026-06-16",
           "status": "closed",
           "resolution_remark": "action taken",
-          "citizen_id": "CIT-0431",
+          "citizen_id": "ANON-b99edbf1",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -3844,7 +3844,7 @@
           "date_closed": "2026-10-25",
           "status": "closed",
           "resolution_remark": "matter closed",
-          "citizen_id": "CIT-0375",
+          "citizen_id": "ANON-68d3aacf",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3861,7 +3861,7 @@
           "date_closed": "2026-10-31",
           "status": "closed",
           "resolution_remark": "rectified temporarily",
-          "citizen_id": "CIT-0066",
+          "citizen_id": "ANON-6a657117",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -3876,7 +3876,7 @@
           "date_closed": "2026-11-16",
           "status": "reopened",
           "resolution_remark": "matter closed",
-          "citizen_id": "CIT-R009",
+          "citizen_id": "ANON-42ac8ce8",
           "repeat_count": 4,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3894,7 +3894,7 @@
           "date_closed": "2026-09-06",
           "status": "reopened",
           "resolution_remark": "done",
-          "citizen_id": "CIT-0362",
+          "citizen_id": "ANON-a84b6389",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3912,7 +3912,7 @@
           "date_closed": "2026-09-17",
           "status": "reopened",
           "resolution_remark": "action taken",
-          "citizen_id": "CIT-0217",
+          "citizen_id": "ANON-20f3641f",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3930,7 +3930,7 @@
           "date_closed": "2026-10-10",
           "status": "reopened",
           "resolution_remark": "done",
-          "citizen_id": "CIT-0388",
+          "citizen_id": "ANON-8f29db68",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -3950,15 +3950,6 @@
       "repeat_rate": 57.9,
       "reopen_rate": 34.3,
       "shallow_closure_rate": 52.4,
-      "root_cause": "Aging feeder pipeline leaks combined with repeated booster pump starter/relay failures in Ward 08, Ward 07. Field teams perform temporary pump restarts and close tickets superficially without replacing corroded valves or worn pump starters, causing failures to recur roughly every 3 weeks.",
-      "evidence": [
-        "121 complaints clustered around water pressure drops and pump trips.",
-        "Temporal pattern: Steady recurring baseline throughout the 12-month window.",
-        "52.4% of closures use generic remarks (resolved, attended by field staff), driving a 34.3% reopen rate.",
-        "Hotspot concentration in Ward 08, Ward 07, Ward 04."
-      ],
-      "confidence": "high",
-      "severity": "high",
       "affected_wards": [
         "Ward 08",
         "Ward 07",
@@ -3968,6 +3959,15 @@
       "top_departments": [
         "Water Works",
         "Public Works"
+      ],
+      "confidence": "high",
+      "severity": "high",
+      "root_cause": "Aging feeder pipeline leaks combined with repeated booster pump starter/relay failures in Ward 08, Ward 07. Field teams perform temporary pump restarts and close tickets superficially without replacing corroded valves or worn pump starters, causing failures to recur roughly every 3 weeks.",
+      "evidence": [
+        "121 complaints clustered around water pressure drops and pump trips.",
+        "Temporal pattern: Steady recurring baseline throughout the 12-month window.",
+        "52.4% of closures use generic remarks (resolved, attended by field staff), driving a 34.3% reopen rate.",
+        "Hotspot concentration in Ward 08, Ward 07, Ward 04."
       ],
       "recommended_actions": [
         "Conduct ultrasonic leak detection & pressure logging along the primary feeder line in Ward 08, Ward 07.",
@@ -4175,7 +4175,7 @@
           "date_closed": "2025-12-07",
           "status": "reopened",
           "resolution_remark": "resolved",
-          "citizen_id": "CIT-0397",
+          "citizen_id": "ANON-8a09a858",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -4193,7 +4193,7 @@
           "date_closed": null,
           "status": "open",
           "resolution_remark": "inspection scheduled",
-          "citizen_id": "CIT-R011",
+          "citizen_id": "ANON-f9222ed7",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -4208,7 +4208,7 @@
           "date_closed": null,
           "status": "open",
           "resolution_remark": "inspection scheduled",
-          "citizen_id": "CIT-R024",
+          "citizen_id": "ANON-75bbe886",
           "repeat_count": 11,
           "is_repeat": true,
           "repeat_reasons": [
@@ -4225,7 +4225,7 @@
           "date_closed": "2026-05-25",
           "status": "closed",
           "resolution_remark": "resolved",
-          "citizen_id": "CIT-0227",
+          "citizen_id": "ANON-3943be32",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -4243,7 +4243,7 @@
           "date_closed": "2026-11-17",
           "status": "reopened",
           "resolution_remark": "checked and ok",
-          "citizen_id": "CIT-0183",
+          "citizen_id": "ANON-820da72b",
           "repeat_count": 3,
           "is_repeat": true,
           "repeat_reasons": [
@@ -4261,7 +4261,7 @@
           "date_closed": "2026-11-19",
           "status": "closed",
           "resolution_remark": "matter closed",
-          "citizen_id": "CIT-0189",
+          "citizen_id": "ANON-3209be38",
           "repeat_count": 4,
           "is_repeat": true,
           "repeat_reasons": [
@@ -4278,7 +4278,7 @@
           "date_closed": "2026-04-01",
           "status": "reopened",
           "resolution_remark": "rectified temporarily",
-          "citizen_id": "CIT-R012",
+          "citizen_id": "ANON-b06caca5",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -4296,7 +4296,7 @@
           "date_closed": "2025-12-15",
           "status": "closed",
           "resolution_remark": "Replaced faulty submersible starter relay and pressure-tested feeder line",
-          "citizen_id": "CIT-R010",
+          "citizen_id": "ANON-634d43d6",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -4311,7 +4311,7 @@
           "date_closed": "2026-09-18",
           "status": "reopened",
           "resolution_remark": "resolved",
-          "citizen_id": "CIT-0440",
+          "citizen_id": "ANON-abd878f6",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -4329,7 +4329,7 @@
           "date_closed": "2026-05-09",
           "status": "closed",
           "resolution_remark": "Deployed backup compactor truck and updated Monday/Thursday beat roster",
-          "citizen_id": "CIT-0450",
+          "citizen_id": "ANON-a39a7fa1",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -4344,7 +4344,7 @@
           "date_closed": "2026-03-09",
           "status": "closed",
           "resolution_remark": "action taken",
-          "citizen_id": "CIT-0366",
+          "citizen_id": "ANON-333af6f8",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -4359,7 +4359,7 @@
           "date_closed": "2026-05-13",
           "status": "reopened",
           "resolution_remark": "attended by field staff",
-          "citizen_id": "CIT-R016",
+          "citizen_id": "ANON-d918fe51",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -4377,7 +4377,7 @@
           "date_closed": "2026-03-30",
           "status": "closed",
           "resolution_remark": "issue resolved",
-          "citizen_id": "CIT-0476",
+          "citizen_id": "ANON-8a795387",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -4392,7 +4392,7 @@
           "date_closed": "2025-12-17",
           "status": "reopened",
           "resolution_remark": "checked and ok",
-          "citizen_id": "CIT-0429",
+          "citizen_id": "ANON-8dbd5ee7",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -4410,7 +4410,7 @@
           "date_closed": "2026-05-15",
           "status": "closed",
           "resolution_remark": "resolved",
-          "citizen_id": "CIT-0453",
+          "citizen_id": "ANON-16f62dfd",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -4427,14 +4427,6 @@
       "repeat_rate": 57.1,
       "reopen_rate": 50.9,
       "shallow_closure_rate": 50.9,
-      "root_cause": "Accumulated construction debris and silt inside the main drainage trunk serving Ward 12, Ward 01 is causing rapid sewage backflow. Superficial manual rodding clears flow for only 48 hours.",
-      "evidence": [
-        "70 drainage overflow complaints with Sharp recent surge: 6 complaints in last 14 days vs 2.8 baseline.",
-        "50.9% reopen rate and 50.9% shallow closures.",
-        "Severe spatial clustering in Ward 12, Ward 01."
-      ],
-      "confidence": "high",
-      "severity": "high",
       "affected_wards": [
         "Ward 12",
         "Ward 01",
@@ -4444,6 +4436,14 @@
       "top_departments": [
         "Public Works",
         "Sanitation"
+      ],
+      "confidence": "high",
+      "severity": "high",
+      "root_cause": "Accumulated construction debris and silt inside the main drainage trunk serving Ward 12, Ward 01 is causing rapid sewage backflow. Superficial manual rodding clears flow for only 48 hours.",
+      "evidence": [
+        "70 drainage overflow complaints with Sharp recent surge: 6 complaints in last 14 days vs 2.8 baseline.",
+        "50.9% reopen rate and 50.9% shallow closures.",
+        "Severe spatial clustering in Ward 12, Ward 01."
       ],
       "recommended_actions": [
         "Deploy high-pressure suction-cum-jetting units to desilt the full trunk line in Ward 12, Ward 01.",
@@ -4664,7 +4664,7 @@
           "date_closed": null,
           "status": "open",
           "resolution_remark": "(none)",
-          "citizen_id": "CIT-0064",
+          "citizen_id": "ANON-8f90a81c",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -4679,7 +4679,7 @@
           "date_closed": "2026-01-18",
           "status": "reopened",
           "resolution_remark": "rectified temporarily",
-          "citizen_id": "CIT-R130",
+          "citizen_id": "ANON-be14c205",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -4697,7 +4697,7 @@
           "date_closed": null,
           "status": "open",
           "resolution_remark": "inspection scheduled",
-          "citizen_id": "CIT-0015",
+          "citizen_id": "ANON-a2fa96b9",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -4712,7 +4712,7 @@
           "date_closed": "2026-02-20",
           "status": "closed",
           "resolution_remark": "Balanced 3-phase transformer load and replaced burnt LT feeder fuse",
-          "citizen_id": "CIT-0623",
+          "citizen_id": "ANON-dbb18c8f",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -4727,7 +4727,7 @@
           "date_closed": "2026-04-23",
           "status": "closed",
           "resolution_remark": "Balanced 3-phase transformer load and replaced burnt LT feeder fuse",
-          "citizen_id": "CIT-0053",
+          "citizen_id": "ANON-50f612b1",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -4742,7 +4742,7 @@
           "date_closed": "2026-05-18",
           "status": "closed",
           "resolution_remark": "issue resolved",
-          "citizen_id": "CIT-R134",
+          "citizen_id": "ANON-903e82a7",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -4757,7 +4757,7 @@
           "date_closed": null,
           "status": "open",
           "resolution_remark": "assigned to junior engineer",
-          "citizen_id": "CIT-0057",
+          "citizen_id": "ANON-78276cf5",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -4772,7 +4772,7 @@
           "date_closed": "2026-03-25",
           "status": "reopened",
           "resolution_remark": "forwarded to department",
-          "citizen_id": "CIT-R140",
+          "citizen_id": "ANON-883c1e12",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -4790,7 +4790,7 @@
           "date_closed": "2026-06-11",
           "status": "closed",
           "resolution_remark": "forwarded to department",
-          "citizen_id": "CIT-0042",
+          "citizen_id": "ANON-57241c1b",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -4805,7 +4805,7 @@
           "date_closed": null,
           "status": "open",
           "resolution_remark": "(none)",
-          "citizen_id": "CIT-0018",
+          "citizen_id": "ANON-4d040536",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -4820,7 +4820,7 @@
           "date_closed": "2026-08-01",
           "status": "closed",
           "resolution_remark": "issue resolved",
-          "citizen_id": "CIT-R137",
+          "citizen_id": "ANON-6d00b208",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -4837,7 +4837,7 @@
           "date_closed": "2026-11-06",
           "status": "closed",
           "resolution_remark": "checked and ok",
-          "citizen_id": "CIT-0109",
+          "citizen_id": "ANON-cbbb959f",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -4854,7 +4854,7 @@
           "date_closed": null,
           "status": "open",
           "resolution_remark": "assigned to junior engineer",
-          "citizen_id": "CIT-0166",
+          "citizen_id": "ANON-d66d69d4",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -4871,7 +4871,7 @@
           "date_closed": "2026-08-17",
           "status": "reopened",
           "resolution_remark": "rectified temporarily",
-          "citizen_id": "CIT-R148",
+          "citizen_id": "ANON-53501e3f",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -4889,7 +4889,7 @@
           "date_closed": "2026-08-01",
           "status": "closed",
           "resolution_remark": "checked and ok",
-          "citizen_id": "CIT-0602",
+          "citizen_id": "ANON-a4aa2d78",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -4906,13 +4906,6 @@
       "repeat_rate": 51.0,
       "reopen_rate": 35.0,
       "shallow_closure_rate": 37.5,
-      "root_cause": "Unbalanced 3-phase residential load during 7\u201310 PM peak hours in Ward 11, Ward 06 overheats distribution transformers and triggers repeated LT fuse/feeder trips.",
-      "evidence": [
-        "51 complaints reporting evening voltage swings and transformer trips.",
-        "Temporal pattern: Steady recurring baseline throughout the 12-month window."
-      ],
-      "confidence": "medium",
-      "severity": "high",
       "affected_wards": [
         "Ward 11",
         "Ward 06",
@@ -4922,6 +4915,13 @@
       "top_departments": [
         "Power Distribution",
         "Electrical Maintenance"
+      ],
+      "confidence": "medium",
+      "severity": "high",
+      "root_cause": "Unbalanced 3-phase residential load during 7\u201310 PM peak hours in Ward 11, Ward 06 overheats distribution transformers and triggers repeated LT fuse/feeder trips.",
+      "evidence": [
+        "51 complaints reporting evening voltage swings and transformer trips.",
+        "Temporal pattern: Steady recurring baseline throughout the 12-month window."
       ],
       "recommended_actions": [
         "Perform phase-load balancing across LT feeders and upgrade undersized transformer jumpers in Ward 11, Ward 06.",
@@ -5122,7 +5122,7 @@
           "date_closed": "2025-12-25",
           "status": "closed",
           "resolution_remark": "Milled damaged asphalt layer and laid hot-mix bitumen with side drain slope",
-          "citizen_id": "CIT-R163",
+          "citizen_id": "ANON-8a169aa6",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -5137,7 +5137,7 @@
           "date_closed": null,
           "status": "open",
           "resolution_remark": "(none)",
-          "citizen_id": "CIT-0147",
+          "citizen_id": "ANON-20f297f2",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -5152,7 +5152,7 @@
           "date_closed": "2026-05-03",
           "status": "closed",
           "resolution_remark": "issue resolved",
-          "citizen_id": "CIT-0623",
+          "citizen_id": "ANON-dbb18c8f",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -5167,7 +5167,7 @@
           "date_closed": "2026-04-10",
           "status": "closed",
           "resolution_remark": "Desilted 120m main sewer trunk with suction jetting unit and removed debris",
-          "citizen_id": "CIT-0476",
+          "citizen_id": "ANON-8a795387",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -5182,7 +5182,7 @@
           "date_closed": "2026-07-09",
           "status": "closed",
           "resolution_remark": "issue resolved",
-          "citizen_id": "CIT-0450",
+          "citizen_id": "ANON-a39a7fa1",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -5197,7 +5197,7 @@
           "date_closed": "2026-08-01",
           "status": "closed",
           "resolution_remark": "rectified temporarily",
-          "citizen_id": "CIT-0655",
+          "citizen_id": "ANON-3d70d0d6",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -5214,7 +5214,7 @@
           "date_closed": "2026-06-13",
           "status": "closed",
           "resolution_remark": "Balanced 3-phase transformer load and replaced burnt LT feeder fuse",
-          "citizen_id": "CIT-0145",
+          "citizen_id": "ANON-d997e73b",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -5229,7 +5229,7 @@
           "date_closed": "2026-06-14",
           "status": "closed",
           "resolution_remark": "Completed biometric verification and pushed batch to treasury clearance",
-          "citizen_id": "CIT-0180",
+          "citizen_id": "ANON-0d06bacd",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -5244,7 +5244,7 @@
           "date_closed": "2026-11-30",
           "status": "closed",
           "resolution_remark": "Completed biometric verification and pushed batch to treasury clearance",
-          "citizen_id": "CIT-0136",
+          "citizen_id": "ANON-ff57474f",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -5259,7 +5259,7 @@
           "date_closed": "2026-03-05",
           "status": "reopened",
           "resolution_remark": "rectified temporarily",
-          "citizen_id": "CIT-0307",
+          "citizen_id": "ANON-bbe19648",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -5277,7 +5277,7 @@
           "date_closed": "2026-07-19",
           "status": "reopened",
           "resolution_remark": "resolved",
-          "citizen_id": "CIT-0577",
+          "citizen_id": "ANON-2df0acb5",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -5295,7 +5295,7 @@
           "date_closed": null,
           "status": "open",
           "resolution_remark": "assigned to junior engineer",
-          "citizen_id": "CIT-0305",
+          "citizen_id": "ANON-ecd8aef4",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -5310,7 +5310,7 @@
           "date_closed": "2026-04-28",
           "status": "reopened",
           "resolution_remark": "done",
-          "citizen_id": "CIT-R074",
+          "citizen_id": "ANON-bbd50d0f",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -5328,7 +5328,7 @@
           "date_closed": "2026-09-02",
           "status": "closed",
           "resolution_remark": "Replaced faulty submersible starter relay and pressure-tested feeder line",
-          "citizen_id": "CIT-0541",
+          "citizen_id": "ANON-380d255b",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
@@ -5345,7 +5345,7 @@
           "date_closed": null,
           "status": "open",
           "resolution_remark": "(none)",
-          "citizen_id": "CIT-R068",
+          "citizen_id": "ANON-ce84dea1",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []

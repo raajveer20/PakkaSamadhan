@@ -1,9 +1,13 @@
+import hashlib
 from pathlib import Path
+import re
 from typing import Tuple, Dict, Any
 import pandas as pd
 
 from app.config import settings
 from scripts.seed_data import generate_dataset
+
+_CONTROL_CHAR_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 
 # Spatial layout for the 12 municipal wards (both Leaflet lat/lng and 3x4 ward grid)
 WARD_GEO: Dict[str, Dict[str, Any]] = {
@@ -22,7 +26,29 @@ WARD_GEO: Dict[str, Dict[str, Any]] = {
 }
 
 
+def mask_citizen_id(citizen_id: str) -> str:
+    """Return a deterministic anonymized token for a citizen identifier."""
+    cleaned = (citizen_id or "").strip()
+    if not cleaned:
+        return ""
+    if cleaned.startswith("ANON-"):
+        return cleaned
+    digest = hashlib.sha256(f"{settings.ANON_SALT}:{cleaned}".encode("utf-8")).hexdigest()[:8]
+    return f"ANON-{digest}"
+
+
+def sanitize_cell_text(value: str, max_len: int = 2000) -> str:
+    """Strip control characters, truncate length, and neutralize CSV formula prefixes."""
+    cleaned = _CONTROL_CHAR_RE.sub("", str(value or "")).strip()
+    if len(cleaned) > max_len:
+        cleaned = cleaned[:max_len]
+    if cleaned.startswith(("=", "+", "@")):
+        cleaned = "'" + cleaned
+    return cleaned
+
+
 def get_ward_geo(ward_name: str, index: int = 0) -> Dict[str, Any]:
+    """Look up ward spatial coordinates and grid position, with deterministic fallback."""
     if ward_name in WARD_GEO:
         return WARD_GEO[ward_name]
     row = index // 4
@@ -37,6 +63,7 @@ def get_ward_geo(ward_name: str, index: int = 0) -> Dict[str, Any]:
 
 
 def get_active_csv_path(use_seed: bool = False) -> Path:
+    """Return the active uploaded CSV path or seed CSV path (auto-generating seed if absent)."""
     if not use_seed and settings.ACTIVE_DATA_PATH.exists():
         return settings.ACTIVE_DATA_PATH
     if not settings.DATA_PATH.exists():
@@ -44,18 +71,21 @@ def get_active_csv_path(use_seed: bool = False) -> Path:
     return settings.DATA_PATH
 
 
-def normalize_dataframe(df: pd.DataFrame) -> pd.DataFrame:
+def normalize_dataframe(df: pd.DataFrame, enforce_row_limit: bool = False) -> pd.DataFrame:
+    """Validate required columns, sanitize text fields, anonymize citizen IDs, and parse dates."""
     df = df.copy()
     df.columns = [str(c).strip().lower() for c in df.columns]
 
     if "complaint_text" not in df.columns:
-        # Try common alternate column names
         for alt in ["text", "description", "grievance", "complaint", "details"]:
             if alt in df.columns:
                 df["complaint_text"] = df[alt]
                 break
     if "complaint_text" not in df.columns:
         raise ValueError("CSV must contain a 'complaint_text' column.")
+
+    if enforce_row_limit and len(df) > settings.MAX_UPLOAD_ROWS:
+        raise ValueError(f"CSV exceeds maximum supported row limit ({settings.MAX_UPLOAD_ROWS}).")
 
     n = len(df)
     if "id" not in df.columns:
@@ -79,16 +109,18 @@ def normalize_dataframe(df: pd.DataFrame) -> pd.DataFrame:
     if "repeat_count" not in df.columns:
         df["repeat_count"] = 0
 
-    df["complaint_text"] = df["complaint_text"].fillna("").astype(str).str.strip()
+    df["complaint_text"] = df["complaint_text"].fillna("").astype(str).apply(
+        lambda v: sanitize_cell_text(v, settings.MAX_COMPLAINT_TEXT_LEN)
+    )
     df = df[df["complaint_text"] != ""].reset_index(drop=True)
 
-    for col in ["id", "category", "ward", "department", "date_filed", "date_closed", "status", "resolution_remark", "citizen_id"]:
-        df[col] = df[col].fillna("").astype(str).str.strip()
+    for col in ["id", "category", "ward", "department", "date_filed", "date_closed", "status", "resolution_remark"]:
+        df[col] = df[col].fillna("").astype(str).apply(lambda v: sanitize_cell_text(v, 240))
 
+    df["citizen_id"] = df["citizen_id"].fillna("").astype(str).apply(mask_citizen_id)
     df["status"] = df["status"].str.lower().replace({"": "open"})
     df["repeat_count"] = pd.to_numeric(df["repeat_count"], errors="coerce").fillna(0).astype(int)
 
-    # Parse dates safely
     df["date_filed_dt"] = pd.to_datetime(df["date_filed"], errors="coerce")
     fallback_dt = pd.Timestamp("2026-06-01")
     df["date_filed_dt"] = df["date_filed_dt"].fillna(fallback_dt)
@@ -99,9 +131,8 @@ def normalize_dataframe(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def load_complaints(use_seed: bool = False) -> Tuple[pd.DataFrame, str]:
+    """Load and normalize the active or seeded grievance CSV."""
     path = get_active_csv_path(use_seed=use_seed)
     df = pd.read_csv(path)
     df = normalize_dataframe(df)
-    dataset_name = path.name
-    return df, dataset_name
-
+    return df, path.name

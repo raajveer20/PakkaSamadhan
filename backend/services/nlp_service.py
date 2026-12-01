@@ -1,14 +1,16 @@
+import logging
 import re
-from typing import List, Tuple, Dict, Any, Optional
+from typing import List, Tuple, Dict
 import numpy as np
 import pandas as pd
 from sklearn.cluster import KMeans
-from sklearn.decomposition import TruncatedSVD
-from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS, TfidfVectorizer
 from sklearn.metrics import silhouette_score
 from sklearn.preprocessing import normalize
 
 from app.config import settings
+
+logger = logging.getLogger(__name__)
 
 _st_model = None
 _st_load_failed = False
@@ -25,13 +27,14 @@ def _get_sentence_transformer():
 
         _st_model = SentenceTransformer(settings.EMBEDDING_MODEL)
         return _st_model
-    except Exception:
+    except Exception as exc:
+        logger.warning("SentenceTransformer unavailable (%s); using TF-IDF fallback.", exc)
         _st_load_failed = True
         return None
 
 
 class FallbackVectorizer:
-    """Deterministic TF-IDF + SVD embedding fallback if SentenceTransformer cannot load."""
+    """Deterministic Hinglish-aware TF-IDF embedding fallback if SentenceTransformer cannot load."""
 
     _HINGLISH_MAP = {
         "paani": "water",
@@ -60,9 +63,7 @@ class FallbackVectorizer:
         "kagaz": "document",
     }
 
-    def __init__(self):
-        from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
-
+    def __init__(self) -> None:
         custom_stops = list(ENGLISH_STOP_WORDS) + [
             "ward", "chowk", "nagar", "colony", "market", "town", "station",
             "gandhi", "nehru", "subhash", "ambedkar", "shastri", "azad", "model",
@@ -78,7 +79,6 @@ class FallbackVectorizer:
             stop_words=custom_stops,
             sublinear_tf=True,
         )
-        self.svd: Optional[TruncatedSVD] = None
         self.fitted = False
 
     def _normalize_text(self, text: str) -> str:
@@ -103,7 +103,14 @@ class FallbackVectorizer:
 _fallback_embedder = FallbackVectorizer()
 
 
+def ensure_query_embedder_ready(texts: List[str], mode: str) -> None:
+    """Fit fallback vectorizer deterministically when booting from precomputed cache."""
+    if mode == "tfidf-svd-fallback" and not _fallback_embedder.fitted and texts:
+        _fallback_embedder.fit_transform(texts)
+
+
 def embed_texts(texts: List[str]) -> Tuple[np.ndarray, str]:
+    """Compute L2-normalized embeddings for a list of grievance texts."""
     model = _get_sentence_transformer()
     if model is not None:
         emb = model.encode(texts, batch_size=64, normalize_embeddings=True, show_progress_bar=False)
@@ -114,6 +121,7 @@ def embed_texts(texts: List[str]) -> Tuple[np.ndarray, str]:
 
 
 def embed_query(text: str, mode: str) -> np.ndarray:
+    """Compute a normalized embedding vector for a single triage query."""
     if mode != "tfidf-svd-fallback":
         model = _get_sentence_transformer()
         if model is not None:
@@ -133,7 +141,6 @@ def _choose_k(embeddings: np.ndarray) -> int:
     if not candidates:
         return min(6, n)
 
-    # Sample up to 600 points for fast silhouette evaluation
     sample_idx = np.linspace(0, n - 1, min(600, n), dtype=int)
     sample_emb = embeddings[sample_idx]
 
@@ -155,7 +162,6 @@ def _generate_cluster_label(texts: List[str], categories: List[str]) -> str:
     combined = " ".join(texts).lower()
     dominant_cat = pd.Series(categories).mode().iloc[0] if categories else "General"
 
-    # Extract top distinctive domain keywords using word boundaries
     keyword_rules = [
         (["pressure", "paani", "water", "pump", "pipeline", "nalkon", "booster"], "Water Pressure & Pump"),
         (["garbage", "kachra", "waste", "pickup", "dustbin", "sanitation", "safai", "tipper"], "Missed Garbage Pickup"),
@@ -177,8 +183,11 @@ def _generate_cluster_label(texts: List[str], categories: List[str]) -> str:
     if best_label and best_hits >= 5:
         return best_label
 
-    # Fallback: TF-IDF top 2 terms + dominant category
-    vec = TfidfVectorizer(stop_words="english", max_features=50, token_pattern=r"(?u)\b[a-zA-Z]{3,}\b")
+    vec = TfidfVectorizer(
+        stop_words="english",
+        max_features=50,
+        token_pattern=r"(?u)\b[a-zA-Z]{3,}\b",  # noqa: S106
+    )
     try:
         mat = vec.fit_transform(texts)
         scores = np.asarray(mat.mean(axis=0)).ravel()
@@ -188,16 +197,13 @@ def _generate_cluster_label(texts: List[str], categories: List[str]) -> str:
         words = [w for w in words if w]
         if words:
             return f"{dominant_cat}: {' & '.join(words)}"
-    except Exception:
-        pass
+    except Exception as exc:
+        logger.debug("TF-IDF fallback label generation skipped: %s", exc)
     return f"{dominant_cat} Cluster"
 
 
 def cluster_complaints(df: pd.DataFrame) -> Tuple[pd.DataFrame, np.ndarray, np.ndarray, Dict[int, str], str]:
-    """
-    Embeds complaint texts, runs KMeans clustering, computes centroids and short labels.
-    Returns (df_with_cluster_id, embeddings, centroids, cluster_labels, embedding_mode).
-    """
+    """Embed complaint texts, run KMeans clustering, and return labeled DataFrame and centroids."""
     df = df.copy()
     texts = df["complaint_text"].tolist()
     embeddings, emb_mode = embed_texts(texts)
@@ -207,7 +213,6 @@ def cluster_complaints(df: pd.DataFrame) -> Tuple[pd.DataFrame, np.ndarray, np.n
     raw_labels = km.fit_predict(embeddings)
     centroids = normalize(km.cluster_centers_, norm="l2").astype(np.float32)
 
-    # Re-index cluster IDs by descending cluster size (0 = largest)
     counts = pd.Series(raw_labels).value_counts()
     remap = {old_id: new_id for new_id, old_id in enumerate(counts.index.tolist())}
     mapped_labels = [remap[int(c)] for c in raw_labels]
@@ -227,4 +232,3 @@ def cluster_complaints(df: pd.DataFrame) -> Tuple[pd.DataFrame, np.ndarray, np.n
         )
 
     return df, embeddings, ordered_centroids, cluster_labels, emb_mode
-

@@ -1,5 +1,15 @@
+import re
 from typing import List, Optional, Dict, Any
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
+
+_CONTROL_CHAR_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
+
+
+def _clean_text(value: Optional[str]) -> Optional[str]:
+    if value is None:
+        return None
+    cleaned = _CONTROL_CHAR_RE.sub("", value).strip()
+    return cleaned or None
 
 
 class TrendPoint(BaseModel):
@@ -168,11 +178,26 @@ class DepartmentsResponse(BaseModel):
 
 
 class TriageRequest(BaseModel):
-    complaint_text: str = Field(..., min_length=5)
-    category: Optional[str] = None
-    ward: Optional[str] = None
-    department: Optional[str] = None
-    citizen_id: Optional[str] = None
+    """Strict validated payload for incoming grievance triage."""
+
+    complaint_text: str = Field(..., min_length=5, max_length=2000)
+    category: Optional[str] = Field(default=None, max_length=80)
+    ward: Optional[str] = Field(default=None, max_length=60)
+    department: Optional[str] = Field(default=None, max_length=80)
+    citizen_id: Optional[str] = Field(default=None, max_length=40, pattern=r"^[A-Za-z0-9_-]*$")
+
+    @field_validator("complaint_text")
+    @classmethod
+    def validate_complaint_text(cls, value: str) -> str:
+        cleaned = _clean_text(value)
+        if not cleaned or len(cleaned) < 5:
+            raise ValueError("complaint_text must contain at least 5 non-whitespace characters.")
+        return cleaned
+
+    @field_validator("category", "ward", "department", "citizen_id")
+    @classmethod
+    def sanitize_optional(cls, value: Optional[str]) -> Optional[str]:
+        return _clean_text(value)
 
 
 class SimilarComplaint(BaseModel):
@@ -212,4 +237,3 @@ class StatusActionResponse(BaseModel):
     total_complaints: int
     clusters_found: int
     alerts_triggered: int
-

@@ -1,4 +1,5 @@
 import React from "react";
+import PropTypes from "prop-types";
 import {
   ResponsiveContainer,
   LineChart,
@@ -10,16 +11,20 @@ import {
   Legend,
 } from "recharts";
 import { SeverityBadge } from "../components/Badges";
+import ChartWithTable from "../components/ChartWithTable";
 import { EmptyState, ErrorState, LoadingState } from "../components/StateBox";
+import { CHART_AXIS_TICK, CHART_TOOLTIP_STYLE } from "../constants/chartTheme";
 
 export default function OverviewPage({ summary, loading, error, onRetry, onOpenCluster, onNavigate }) {
   if (loading) return <LoadingState message="Loading overview dashboard..." />;
   if (error) return <ErrorState message={error} onRetry={onRetry} />;
   if (!summary) return <EmptyState message="No summary data available." />;
 
+  const trend = summary.trend || [];
+
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-      <div className="grid-4">
+      <section aria-label="Summary key metrics" className="grid-4">
         <div className="card">
           <div className="kpi-label">Total Complaints</div>
           <div className="kpi-value">{summary.total_complaints.toLocaleString()}</div>
@@ -40,42 +45,47 @@ export default function OverviewPage({ summary, loading, error, onRetry, onOpenC
           <div className="kpi-hint">Detected via {summary.embedding_mode}</div>
         </div>
 
-        <div
-          className="card"
-          style={{ cursor: "pointer" }}
+        <button
+          type="button"
+          className="card card-interactive"
           onClick={() => onNavigate("alerts")}
+          aria-label={`Open Early-Warning Alerts: ${summary.open_alerts_count} open alerts. View alerts page.`}
         >
-          <div className="kpi-label">Open Early-Warning Alerts</div>
-          <div className="kpi-value">{summary.open_alerts_count}</div>
-          <div className="kpi-hint">
+          <span className="kpi-label">Open Early-Warning Alerts</span>
+          <span className="kpi-value">{summary.open_alerts_count}</span>
+          <span className="kpi-hint">
             Reopen rate: {summary.reopen_rate}% | Avg quality: {summary.avg_closure_quality}/100
-          </div>
-        </div>
-      </div>
+          </span>
+        </button>
+      </section>
 
-      <div className="grid-2">
+      <section aria-label="Trends and top recurring issues" className="grid-2">
         <div className="card">
           <div className="card-header">
             <div>
-              <h2 className="card-title">12-Month Grievance & Repeat Trend</h2>
+              <h2 className="card-title">12-Month Grievance &amp; Repeat Trend</h2>
               <p className="card-subtitle">Monthly complaint volume vs. repeat and reopened tickets</p>
             </div>
           </div>
-          {summary.trend && summary.trend.length > 0 ? (
-            <div style={{ width: "100%", height: 290 }}>
+          {trend.length > 0 ? (
+            <ChartWithTable
+              title="12-Month Grievance and Repeat Trend"
+              summary={`Line chart across ${trend.length} months showing ${summary.total_complaints} total complaints and ${summary.repeat_complaints} repeat complaints (${summary.repeat_rate}%).`}
+              columns={[
+                { key: "period", label: "Month" },
+                { key: "total", label: "Total Filed" },
+                { key: "repeats", label: "Repeats" },
+                { key: "reopened", label: "Reopened" },
+              ]}
+              rows={trend}
+              height={290}
+            >
               <ResponsiveContainer>
-                <LineChart data={summary.trend} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
+                <LineChart data={trend} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
-                  <XAxis dataKey="period" tick={{ fill: "var(--chart-axis)", fontSize: 11 }} />
-                  <YAxis tick={{ fill: "var(--chart-axis)", fontSize: 11 }} />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: "var(--chart-tooltip-bg)",
-                      borderColor: "var(--chart-tooltip-border)",
-                      borderRadius: 8,
-                      fontSize: 12,
-                    }}
-                  />
+                  <XAxis dataKey="period" tick={CHART_AXIS_TICK} />
+                  <YAxis tick={CHART_AXIS_TICK} />
+                  <Tooltip contentStyle={CHART_TOOLTIP_STYLE} />
                   <Legend wrapperStyle={{ fontSize: 12 }} />
                   <Line
                     type="monotone"
@@ -104,7 +114,7 @@ export default function OverviewPage({ summary, loading, error, onRetry, onOpenC
                   />
                 </LineChart>
               </ResponsiveContainer>
-            </div>
+            </ChartWithTable>
           ) : (
             <EmptyState message="No timeline data to chart." />
           )}
@@ -114,30 +124,41 @@ export default function OverviewPage({ summary, loading, error, onRetry, onOpenC
           <div className="card-header">
             <div>
               <h2 className="card-title">Top 5 Recurring Issues</h2>
-              <p className="card-subtitle">Click any issue cluster to inspect root cause & prevention</p>
+              <p className="card-subtitle">Select any issue cluster to inspect root cause &amp; prevention</p>
             </div>
             <button type="button" className="btn" onClick={() => onNavigate("explorer")}>
-              View All
+              View All Issues
             </button>
           </div>
 
           {summary.top_clusters && summary.top_clusters.length > 0 ? (
-            <div className="table-wrap">
+            <div className="table-wrap" role="region" tabIndex={0} aria-label="Top 5 recurring issues table">
               <table className="data-table">
+                <caption className="sr-only">
+                  Top 5 recurring grievance clusters ranked by complaint volume
+                </caption>
                 <thead>
                   <tr>
-                    <th>Issue Cluster</th>
-                    <th>Volume</th>
-                    <th>Repeat %</th>
-                    <th>Severity</th>
+                    <th scope="col">Issue Cluster</th>
+                    <th scope="col">Volume</th>
+                    <th scope="col">Repeat %</th>
+                    <th scope="col">Severity</th>
                   </tr>
                 </thead>
                 <tbody>
                   {summary.top_clusters.map((c) => (
-                    <tr key={c.id} className="clickable" onClick={() => onOpenCluster(c.id)}>
+                    <tr key={c.id}>
                       <td>
-                        <div style={{ fontWeight: 600 }}>{c.label}</div>
-                        <div style={{ fontSize: 11.5, color: "var(--text-muted)" }}>{c.issue_title}</div>
+                        <button
+                          type="button"
+                          className="link-btn"
+                          onClick={() => onOpenCluster(c.id)}
+                        >
+                          <span>{c.label}</span>
+                          <span style={{ fontSize: 11.5, fontWeight: 400, color: "var(--text-secondary)" }}>
+                            {c.issue_title}
+                          </span>
+                        </button>
                       </td>
                       <td>{c.count}</td>
                       <td>{c.repeat_rate}%</td>
@@ -153,8 +174,16 @@ export default function OverviewPage({ summary, loading, error, onRetry, onOpenC
             <EmptyState message="No recurring clusters detected." />
           )}
         </div>
-      </div>
+      </section>
     </div>
   );
 }
 
+OverviewPage.propTypes = {
+  summary: PropTypes.object,
+  loading: PropTypes.bool,
+  error: PropTypes.string,
+  onRetry: PropTypes.func.isRequired,
+  onOpenCluster: PropTypes.func.isRequired,
+  onNavigate: PropTypes.func.isRequired,
+};

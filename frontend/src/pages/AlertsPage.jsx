@@ -1,4 +1,5 @@
 import React from "react";
+import PropTypes from "prop-types";
 import {
   ResponsiveContainer,
   LineChart,
@@ -9,7 +10,9 @@ import {
   Tooltip,
 } from "recharts";
 import { SeverityBadge } from "../components/Badges";
+import ChartWithTable from "../components/ChartWithTable";
 import { EmptyState, ErrorState, LoadingState } from "../components/StateBox";
+import { CHART_AXIS_TICK_SM, CHART_TOOLTIP_STYLE } from "../constants/chartTheme";
 
 export default function AlertsPage({ alertsData, loading, error, onRetry, onOpenCluster }) {
   if (loading) return <LoadingState message="Evaluating weekly baseline z-scores..." />;
@@ -22,16 +25,16 @@ export default function AlertsPage({ alertsData, loading, error, onRetry, onOpen
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-      <div className="banner">
+      <section className="banner" aria-label="Early-warning detection threshold criteria">
         <div>
           <strong>Early-Warning Detection Active</strong> — Flagging clusters whose recent 2-week complaint velocity
-          exceeds their 12-month moving baseline (z-score ≥ 1.1 or ≥ 45% surge).
+          exceeds their 12-month moving baseline (z-score ≥ 1.3 or ≥ 75% surge).
         </div>
         <span className="tag">{alertsData.total_alerts} active alert(s)</span>
-      </div>
+      </section>
 
       {alertsData.alerts.map((alert) => (
-        <div key={alert.id} className="card">
+        <article key={alert.id} className="card" aria-labelledby={`alert-title-${alert.id}`}>
           <div className="card-header">
             <div>
               <div className="pill-row" style={{ marginBottom: 8 }}>
@@ -40,7 +43,7 @@ export default function AlertsPage({ alertsData, loading, error, onRetry, onOpen
                 <span className="tag">+{alert.pct_increase}% vs baseline</span>
                 <span className="tag">{alert.department}</span>
               </div>
-              <h2 className="card-title" style={{ fontSize: 17 }}>
+              <h2 id={`alert-title-${alert.id}`} className="card-title" style={{ fontSize: 17 }}>
                 {alert.issue_title}
               </h2>
               <p className="card-subtitle" style={{ marginTop: 4 }}>
@@ -70,9 +73,9 @@ export default function AlertsPage({ alertsData, loading, error, onRetry, onOpen
               </div>
 
               <div>
-                <div style={{ fontSize: 12, color: "var(--text-muted)", marginBottom: 4 }}>
+                <h3 style={{ margin: "0 0 4px", fontSize: 12, color: "var(--text-secondary)", fontWeight: 600 }}>
                   Hotspot Wards Triggering Surge
-                </div>
+                </h3>
                 <div className="pill-row">
                   {alert.affected_wards.map((w) => (
                     <span key={w} className="tag">
@@ -96,20 +99,23 @@ export default function AlertsPage({ alertsData, loading, error, onRetry, onOpen
               </div>
             </div>
 
-            <div style={{ width: "100%", height: 210 }}>
+            <ChartWithTable
+              title={`${alert.issue_title} Weekly Surge`}
+              summary={`Recent weekly volume ${alert.current_weekly_volume}/wk compared to 12-month baseline ${alert.baseline_weekly_avg}/wk (+${alert.pct_increase}%).`}
+              columns={[
+                { key: "week", label: "Week" },
+                { key: "count", label: "Volume" },
+                { key: "baseline", label: "Baseline" },
+              ]}
+              rows={alert.weekly_series}
+              height={210}
+            >
               <ResponsiveContainer>
                 <LineChart data={alert.weekly_series} margin={{ top: 8, right: 10, left: -16, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
-                  <XAxis dataKey="week" tick={{ fill: "var(--chart-axis)", fontSize: 10 }} />
-                  <YAxis tick={{ fill: "var(--chart-axis)", fontSize: 10 }} />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: "var(--chart-tooltip-bg)",
-                      borderColor: "var(--chart-tooltip-border)",
-                      borderRadius: 8,
-                      fontSize: 12,
-                    }}
-                  />
+                  <XAxis dataKey="week" tick={CHART_AXIS_TICK_SM} />
+                  <YAxis tick={CHART_AXIS_TICK_SM} />
+                  <Tooltip contentStyle={CHART_TOOLTIP_STYLE} />
                   <Line
                     type="monotone"
                     dataKey="count"
@@ -129,11 +135,18 @@ export default function AlertsPage({ alertsData, loading, error, onRetry, onOpen
                   />
                 </LineChart>
               </ResponsiveContainer>
-            </div>
+            </ChartWithTable>
           </div>
-        </div>
+        </article>
       ))}
     </div>
   );
 }
 
+AlertsPage.propTypes = {
+  alertsData: PropTypes.object,
+  loading: PropTypes.bool,
+  error: PropTypes.string,
+  onRetry: PropTypes.func.isRequired,
+  onOpenCluster: PropTypes.func.isRequired,
+};

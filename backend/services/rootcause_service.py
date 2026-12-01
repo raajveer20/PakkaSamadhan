@@ -1,10 +1,13 @@
 import json
-from typing import Dict, List, Any, Tuple
+import logging
+from typing import Dict, Any, Tuple
 import httpx
 import numpy as np
 import pandas as pd
 
 from app.config import settings
+
+logger = logging.getLogger(__name__)
 
 
 def _extract_temporal_pattern(g: pd.DataFrame) -> str:
@@ -315,7 +318,11 @@ def _call_gemini(cluster_summary: Dict[str, Any]) -> Tuple[Dict[str, Any], bool]
 
     try:
         with httpx.Client(timeout=20.0) as client:
-            resp = client.post(url, params={"key": api_key}, json=payload)
+            resp = client.post(
+                url,
+                headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
+                json=payload,
+            )
             resp.raise_for_status()
             data = resp.json()
             text = data["candidates"][0]["content"]["parts"][0]["text"]
@@ -335,8 +342,8 @@ def _call_gemini(cluster_summary: Dict[str, Any]) -> Tuple[Dict[str, Any], bool]
                     conf = "medium"
                 parsed["confidence"] = conf
                 return parsed, True
-    except Exception:
-        pass
+    except Exception as exc:
+        logger.warning("Gemini API call failed (%s); falling back to rule-based analysis.", exc)
 
     return _rule_based_analysis(cluster_summary), False
 
