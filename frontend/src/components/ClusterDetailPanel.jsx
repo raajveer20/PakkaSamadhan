@@ -201,3 +201,4 @@ export default function ClusterDetailPanel({ detail }) {
 ClusterDetailPanel.propTypes = {
   detail: ClusterDetailShape.isRequired,
 };
+

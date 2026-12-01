@@ -57,3 +57,4 @@ Topbar.propTypes = {
   onUploadFile: PropTypes.func.isRequired,
   onResetSeed: PropTypes.func.isRequired,
 };
+

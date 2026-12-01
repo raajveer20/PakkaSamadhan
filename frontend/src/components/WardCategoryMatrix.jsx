@@ -86,3 +86,4 @@ WardCategoryMatrix.propTypes = {
   categories: PropTypes.arrayOf(PropTypes.string).isRequired,
   matrix: PropTypes.arrayOf(MatrixCellShape).isRequired,
 };
+

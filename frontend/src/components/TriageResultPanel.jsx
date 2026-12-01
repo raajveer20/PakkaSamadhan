@@ -105,3 +105,4 @@ TriageResultPanel.propTypes = {
   result: TriageResultShape.isRequired,
   onOpenCluster: PropTypes.func.isRequired,
 };
+

@@ -58,3 +58,4 @@ WardDetailCard.propTypes = {
   ward: WardHotspotShape,
   onOpenCluster: PropTypes.func.isRequired,
 };
+

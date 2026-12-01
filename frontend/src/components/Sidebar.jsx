@@ -81,3 +81,4 @@ Sidebar.propTypes = {
   openAlertsCount: PropTypes.number.isRequired,
   summary: SummaryShape,
 };
+
