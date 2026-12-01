@@ -1,90 +1,87 @@
 /* ==========================================================================
    PakkaSamadhan Theme Tokens (src/theme.css)
    --------------------------------------------------------------------------
-   ALL colors in the entire application are defined strictly in this file.
-   No chromatic color palette has been chosen — neutral grayscale placeholders
-   are used so the UI remains legible out of the box. Replace each variable
-   value below with your chosen color palette.
+   Simple, WCAG 2.1 AA compliant civic palette. All colors in the entire
+   application live strictly in this file.
    ========================================================================== */
 
 :root {
   /* Surfaces & Backgrounds */
-  --bg-app: #f7f7f7;              /* Fill in: page canvas background */
-  --bg-sidebar: #ffffff;          /* Fill in: navigation sidebar background */
-  --bg-surface: #ffffff;          /* Fill in: card & panel background */
-  --bg-surface-muted: #f0f0f0;    /* Fill in: subtle inset surface */
-  --bg-surface-hover: #eaeaea;    /* Fill in: row/item hover background */
-  --bg-overlay: rgba(0, 0, 0, 0.45); /* Fill in: modal/backdrop overlay */
+  --bg-app: #f8fafc;
+  --bg-sidebar: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-surface-muted: #f1f5f9;
+  --bg-surface-hover: #e2e8f0;
+  --bg-overlay: rgba(15, 23, 42, 0.5);
 
   /* Typography */
-  --text-primary: #141414;        /* Fill in: primary heading & body text */
-  --text-secondary: #404040;      /* Fill in: secondary descriptive text */
-  --text-muted: #737373;          /* Fill in: captions, axes, metadata */
-  --text-inverse: #ffffff;        /* Fill in: text on primary accent buttons */
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --text-inverse: #ffffff;
 
   /* Borders & Dividers */
-  --border-subtle: #949494;       /* Fill in: card & table dividers (>=3:1 vs #fff) */
-  --border-strong: #767676;       /* Fill in: focused inputs & active borders (>=4.5:1 vs #fff) */
+  --border-subtle: #7e8e9f;
+  --border-strong: #475569;
 
-  /* Interactive Accent */
-  --accent-primary: #1f1f1f;      /* Fill in: primary action & active nav color */
-  --accent-primary-hover: #000000;/* Fill in: primary button hover */
-  --accent-soft: #ebebeb;         /* Fill in: active nav & pill tint */
-  --accent-text: #141414;         /* Fill in: accent text on soft background */
+  /* Interactive Accent (Civic Blue) */
+  --accent-primary: #1d4ed8;
+  --accent-primary-hover: #1e40af;
+  --accent-soft: #dbeafe;
+  --accent-text: #1e3a8a;
 
   /* Severity Badges (high / medium / low) */
-  --severity-high-bg: #262626;    /* Fill in: high severity badge background */
-  --severity-high-text: #ffffff;  /* Fill in: high severity badge text */
-  --severity-high-border: #262626;/* Fill in: high severity badge border */
+  --severity-high-bg: #b91c1c;
+  --severity-high-text: #ffffff;
+  --severity-high-border: #991b1b;
 
-  --severity-medium-bg: #dcdcdc;  /* Fill in: medium severity badge background */
-  --severity-medium-text: #1f1f1f;/* Fill in: medium severity badge text */
-  --severity-medium-border: #a3a3a3;/* Fill in: medium severity badge border */
+  --severity-medium-bg: #fef3c7;
+  --severity-medium-text: #78350f;
+  --severity-medium-border: #92400e;
 
-  --severity-low-bg: #f3f3f3;     /* Fill in: low severity badge background */
-  --severity-low-text: #525252;   /* Fill in: low severity badge text */
-  --severity-low-border: #d4d4d4; /* Fill in: low severity badge border */
+  --severity-low-bg: #dcfce7;
+  --severity-low-text: #14532d;
+  --severity-low-border: #166534;
 
   /* Confidence Badges (high / medium / low) */
-  --confidence-high-bg: #e8e8e8;  /* Fill in: high confidence background */
-  --confidence-high-text: #141414;/* Fill in: high confidence text */
-  --confidence-high-border: #9e9e9e;/* Fill in: high confidence border */
+  --confidence-high-bg: #dbeafe;
+  --confidence-high-text: #1e3a8a;
+  --confidence-high-border: #1d4ed8;
 
-  --confidence-medium-bg: #f2f2f2;/* Fill in: medium confidence background */
-  --confidence-medium-text: #404040;/* Fill in: medium confidence text */
-  --confidence-medium-border: #c7c7c7;/* Fill in: medium confidence border */
+  --confidence-medium-bg: #f1f5f9;
+  --confidence-medium-text: #334155;
+  --confidence-medium-border: #475569;
 
-  --confidence-low-bg: #fafafa;   /* Fill in: low confidence background */
-  --confidence-low-text: #6b6b6b; /* Fill in: low confidence text */
-  --confidence-low-border: #e0e0e0;/* Fill in: low confidence border */
+  --confidence-low-bg: #fef2f2;
+  --confidence-low-text: #991b1b;
+  --confidence-low-border: #b91c1c;
 
   /* Ticket Status Badges */
-  --status-open-bg: #ededed;      /* Fill in: open status background */
-  --status-open-text: #1f1f1f;    /* Fill in: open status text */
-  --status-closed-bg: #f5f5f5;    /* Fill in: closed status background */
-  --status-closed-text: #595959;  /* Fill in: closed status text */
-  --status-reopened-bg: #2b2b2b;  /* Fill in: reopened status background */
-  --status-reopened-text: #ffffff;/* Fill in: reopened status text */
+  --status-open-bg: #dbeafe;
+  --status-open-text: #1e3a8a;
+  --status-closed-bg: #dcfce7;
+  --status-closed-text: #14532d;
+  --status-reopened-bg: #991b1b;
+  --status-reopened-text: #ffffff;
 
   /* Heatmap Intensity Scale (0 = lowest, 4 = highest) */
-  --heat-0: #f7f7f7;              /* Fill in: heat level 0 */
-  --heat-1: #e4e4e4;              /* Fill in: heat level 1 */
-  --heat-2: #c4c4c4;              /* Fill in: heat level 2 */
-  --heat-3: #8c8c8c;              /* Fill in: heat level 3 */
-  --heat-4: #383838;              /* Fill in: heat level 4 */
-  --heat-high-text: #ffffff;      /* Fill in: text on darkest heat cell */
+  --heat-0: #f8fafc;
+  --heat-1: #fef9c3;
+  --heat-2: #fed7aa;
+  --heat-3: #fca5a5;
+  --heat-4: #b91c1c;
+  --heat-high-text: #ffffff;
 
   /* Charts (Recharts) */
-  --chart-1: #1f1f1f;             /* Fill in: primary chart series */
-  --chart-2: #595959;             /* Fill in: secondary chart series */
-  --chart-3: #8a8a8a;             /* Fill in: tertiary / baseline series (>=3:1 vs #fff) */
-  --chart-grid: #e5e5e5;          /* Fill in: chart gridlines */
-  --chart-axis: #737373;          /* Fill in: chart axis labels */
-  --chart-tooltip-bg: #ffffff;    /* Fill in: chart tooltip background */
-  --chart-tooltip-border: #cccccc;/* Fill in: chart tooltip border */
+  --chart-1: #1d4ed8;
+  --chart-2: #b45309;
+  --chart-3: #0f766e;
+  --chart-grid: #cbd5e1;
+  --chart-axis: #475569;
+  --chart-tooltip-bg: #ffffff;
+  --chart-tooltip-border: #475569;
 
   /* Elevation Shadows */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05); /* Fill in: subtle card shadow */
-  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.08);/* Fill in: elevated panel shadow */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.1);
 }
-
