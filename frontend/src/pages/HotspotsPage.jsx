@@ -3,6 +3,7 @@ import PropTypes from "prop-types";
 import WardLeafletMap from "../components/WardLeafletMap";
 import { SeverityBadge } from "../components/Badges";
 import { EmptyState, ErrorState, LoadingState } from "../components/StateBox";
+import { HotspotsShape } from "../constants/propTypes";
 
 function getHeatClass(value, maxVal) {
   if (!value || maxVal <= 0) return "heat-0";
@@ -226,7 +227,7 @@ export default function HotspotsPage({ hotspots, loading, error, onRetry, onOpen
 }
 
 HotspotsPage.propTypes = {
-  hotspots: PropTypes.object,
+  hotspots: HotspotsShape,
   loading: PropTypes.bool,
   error: PropTypes.string,
   onRetry: PropTypes.func.isRequired,

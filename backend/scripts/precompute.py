@@ -11,7 +11,7 @@ from pathlib import Path
 BACKEND_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BACKEND_DIR))
 
-from services.pipeline_service import run_full_pipeline
+from services.pipeline_service import run_full_pipeline  # noqa: E402
 
 
 if __name__ == "__main__":

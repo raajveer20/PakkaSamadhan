@@ -1,5 +1,5 @@
 import re
-from typing import List, Optional, Dict, Any
+from typing import List, Optional
 from pydantic import BaseModel, Field, field_validator
 
 _CONTROL_CHAR_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
@@ -17,6 +17,23 @@ class TrendPoint(BaseModel):
     total: int
     repeats: int
     reopened: int
+
+
+class WardBreakdownItem(BaseModel):
+    ward: str
+    count: int
+    repeat_rate: float
+
+
+class RemarkCountItem(BaseModel):
+    remark: str
+    count: int
+
+
+class WeeklySeriesPoint(BaseModel):
+    week: str
+    count: int
+    baseline: float
 
 
 class TopClusterSummary(BaseModel):
@@ -98,8 +115,8 @@ class ClusterDetailResponse(BaseModel):
     recommended_actions: List[str]
     preventive_measures: List[str]
     timeline: List[TrendPoint]
-    ward_breakdown: List[Dict[str, Any]]
-    closure_remarks_breakdown: List[Dict[str, Any]]
+    ward_breakdown: List[WardBreakdownItem]
+    closure_remarks_breakdown: List[RemarkCountItem]
     sample_complaints: List[ComplaintSample]
 
 
@@ -148,7 +165,7 @@ class AlertItem(BaseModel):
     department: str
     summary: str
     recommended_action: str
-    weekly_series: List[Dict[str, Any]]
+    weekly_series: List[WeeklySeriesPoint]
 
 
 class AlertsResponse(BaseModel):
@@ -169,7 +186,7 @@ class DepartmentMetric(BaseModel):
     shallow_closure_rate: float
     closure_quality_score: float
     avg_resolution_days: float
-    top_shallow_remarks: List[Dict[str, Any]]
+    top_shallow_remarks: List[RemarkCountItem]
     quality_tier: str
 
 

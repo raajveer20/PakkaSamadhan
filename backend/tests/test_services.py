@@ -41,45 +41,12 @@ def test_repeat_detection_within_30_day_window_and_shallow_remarks():
     assert is_shallow_remark("Replaced corroded starter relay and tested pressure", "closed") is False
     assert is_shallow_remark("", "open") is False
 
-    df = normalize_dataframe(
-        pd.DataFrame(
-            [
-                {
-                    "id": "G-1",
-                    "complaint_text": "No water in tap",
-                    "ward": "Ward 04",
-                    "category": "Water Supply",
-                    "date_filed": "2026-10-01",
-                    "status": "closed",
-                    "resolution_remark": "issue resolved",
-                    "citizen_id": "CIT-10",
-                    "repeat_count": 0,
-                },
-                {
-                    "id": "G-2",
-                    "complaint_text": "Still no water in tap",
-                    "ward": "Ward 04",
-                    "category": "Water Supply",
-                    "date_filed": "2026-10-15",
-                    "status": "closed",
-                    "resolution_remark": "Replaced valve",
-                    "citizen_id": "CIT-10",
-                    "repeat_count": 0,
-                },
-                {
-                    "id": "G-3",
-                    "complaint_text": "No water again much later",
-                    "ward": "Ward 04",
-                    "category": "Water Supply",
-                    "date_filed": "2026-12-01",
-                    "status": "open",
-                    "resolution_remark": "",
-                    "citizen_id": "CIT-10",
-                    "repeat_count": 0,
-                },
-            ]
-        )
-    )
+    rows = [
+        {"id": "G-1", "complaint_text": "No water", "ward": "Ward 04", "category": "Water Supply", "date_filed": "2026-10-01", "status": "closed", "resolution_remark": "issue resolved", "citizen_id": "CIT-10", "repeat_count": 0},
+        {"id": "G-2", "complaint_text": "Still no water", "ward": "Ward 04", "category": "Water Supply", "date_filed": "2026-10-15", "status": "closed", "resolution_remark": "Replaced valve", "citizen_id": "CIT-10", "repeat_count": 0},
+        {"id": "G-3", "complaint_text": "No water later", "ward": "Ward 04", "category": "Water Supply", "date_filed": "2026-12-01", "status": "open", "resolution_remark": "", "citizen_id": "CIT-10", "repeat_count": 0},
+    ]
+    df = normalize_dataframe(pd.DataFrame(rows))
     df["cluster_id"] = [0, 0, 0]
     out = detect_repeats_and_quality(df).set_index("id")
     assert bool(out.loc["G-1", "is_repeat"]) is False

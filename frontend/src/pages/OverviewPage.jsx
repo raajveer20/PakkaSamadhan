@@ -14,6 +14,7 @@ import { SeverityBadge } from "../components/Badges";
 import ChartWithTable from "../components/ChartWithTable";
 import { EmptyState, ErrorState, LoadingState } from "../components/StateBox";
 import { CHART_AXIS_TICK, CHART_TOOLTIP_STYLE } from "../constants/chartTheme";
+import { SummaryShape } from "../constants/propTypes";
 
 export default function OverviewPage({ summary, loading, error, onRetry, onOpenCluster, onNavigate }) {
   if (loading) return <LoadingState message="Loading overview dashboard..." />;
@@ -180,7 +181,7 @@ export default function OverviewPage({ summary, loading, error, onRetry, onOpenC
 }
 
 OverviewPage.propTypes = {
-  summary: PropTypes.object,
+  summary: SummaryShape,
   loading: PropTypes.bool,
   error: PropTypes.string,
   onRetry: PropTypes.func.isRequired,

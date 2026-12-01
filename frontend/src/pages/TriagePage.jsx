@@ -4,6 +4,7 @@ import { AlertTriangle, CheckCircle2 } from "lucide-react";
 import { api } from "../api/client";
 import { StatusBadge } from "../components/Badges";
 import { EmptyState, ErrorState } from "../components/StateBox";
+import { HotspotsShape } from "../constants/propTypes";
 
 const SAMPLE_COMPLAINTS = [
   {
@@ -318,6 +319,6 @@ export default function TriagePage({ hotspots, onOpenCluster }) {
 }
 
 TriagePage.propTypes = {
-  hotspots: PropTypes.object,
+  hotspots: HotspotsShape,
   onOpenCluster: PropTypes.func.isRequired,
 };

@@ -247,183 +247,95 @@ LANDMARKS = [
 ]
 
 
+def _pick_weekday_aligned(rng: random.Random, total_days: int, weekdays: list[int]) -> datetime:
+    dt = START_DATE + timedelta(days=rng.randint(0, total_days))
+    if rng.random() >= 0.82:
+        return dt
+    target_wd = rng.choice(weekdays)
+    cand = dt + timedelta(days=(target_wd - dt.weekday()) % 7)
+    return cand if cand <= END_DATE else dt - timedelta(days=(dt.weekday() - target_wd) % 7)
+
+
 def _pick_date_for_pattern(rng: random.Random, pattern: dict) -> datetime:
     key = pattern["key"]
     total_days = (END_DATE - START_DATE).days
 
     if pattern.get("recent_surge"):
-        # 42% of complaints concentrated in the last 24 days to trigger a strong early-warning alert
-        if rng.random() < 0.42:
-            offset = rng.randint(total_days - 24, total_days)
-        else:
-            offset = rng.randint(0, total_days - 25)
+        offset = rng.randint(total_days - 24, total_days) if rng.random() < 0.42 else rng.randint(0, total_days - 25)
         return START_DATE + timedelta(days=offset)
-
     if pattern.get("moderate_surge"):
-        if rng.random() < 0.26:
-            offset = rng.randint(total_days - 21, total_days)
-        else:
-            offset = rng.randint(0, total_days - 22)
+        offset = rng.randint(total_days - 21, total_days) if rng.random() < 0.26 else rng.randint(0, total_days - 22)
         return START_DATE + timedelta(days=offset)
-
     if key == "water_pressure":
-        # Cluster around 21-day pump failure cycles (+/- 2 days)
-        cycle = rng.randint(0, 16)
-        center = min(total_days - 2, cycle * 21 + 5)
-        offset = max(0, min(total_days, center + rng.randint(-2, 2)))
-        return START_DATE + timedelta(days=offset)
-
+        center = min(total_days - 2, rng.randint(0, 16) * 21 + 5)
+        return START_DATE + timedelta(days=max(0, min(total_days, center + rng.randint(-2, 2))))
     if key == "garbage_weekdays":
-        # 82% on Mondays (0) or Thursdays (3)
-        offset = rng.randint(0, total_days)
-        dt = START_DATE + timedelta(days=offset)
-        if rng.random() < 0.82:
-            target_wd = rng.choice(pattern["weekdays"])
-            delta = (target_wd - dt.weekday()) % 7
-            cand = dt + timedelta(days=delta)
-            if cand <= END_DATE:
-                dt = cand
-            else:
-                dt = dt - timedelta(days=(dt.weekday() - target_wd) % 7)
-        return dt
-
+        return _pick_weekday_aligned(rng, total_days, pattern["weekdays"])
     if key == "streetlight_rain":
-        # Simulate ~18 rainy episodes across the year (more during monsoon months Jun-Sep)
-        rain_days = [
-            38, 64, 92, 145, 178, 192, 204, 211, 219, 226,
-            234, 241, 249, 258, 267, 279, 298, 322,
-        ]
+        rain_days = [38, 64, 92, 145, 178, 192, 204, 211, 219, 226, 234, 241, 249, 258, 267, 279, 298, 322]
         if rng.random() < 0.85:
-            base = rng.choice(rain_days)
-            offset = max(0, min(total_days, base + rng.randint(0, 2)))
-        else:
-            offset = rng.randint(0, total_days)
-        return START_DATE + timedelta(days=offset)
+            return START_DATE + timedelta(days=max(0, min(total_days, rng.choice(rain_days) + rng.randint(0, 2))))
+    return START_DATE + timedelta(days=rng.randint(0, total_days))
 
-    offset = rng.randint(0, total_days)
-    return START_DATE + timedelta(days=offset)
+
+def _build_complaint_row(
+    rng: random.Random,
+    idx: int,
+    dt_filed: datetime,
+    p: dict,
+    ward_citizens: dict,
+    repeat_citizens_by_pattern: dict,
+    citizen_pattern_counts: dict,
+) -> dict:
+    ward = rng.choice(p["wards"]) if rng.random() < 0.88 else rng.choice(p["secondary_wards"])
+    citizen_id = rng.choice(repeat_citizens_by_pattern[p["key"]]) if rng.random() < p["repeat_citizen_prob"] else rng.choice(ward_citizens[ward])
+    prev_count = citizen_pattern_counts.get((citizen_id, p["key"]), 0)
+    citizen_pattern_counts[(citizen_id, p["key"])] = prev_count + 1
+
+    days_waiting = rng.randint(4, 18) if p["key"] != "pension_bottleneck" else rng.randint(35, 130)
+    text = rng.choice(p["templates"]).format(ward=ward, landmark=rng.choice(LANDMARKS), weekday=dt_filed.strftime("%A"), days=days_waiting)
+    days_since_filed = (END_DATE - dt_filed).days
+    r_status = rng.random()
+    status = "open" if (days_since_filed <= 4 and rng.random() < 0.55) or r_status < p["open_prob"] else (
+        "reopened" if r_status < p["open_prob"] + p["reopen_prob"] else "closed"
+    )
+    if status == "open":
+        date_closed, remark = "", rng.choice(["", "assigned to junior engineer", "inspection scheduled"])
+    else:
+        dt_closed = min(END_DATE, dt_filed + timedelta(days=rng.randint(1, min(14, max(1, days_since_filed)))))
+        date_closed = dt_closed.strftime("%Y-%m-%d")
+        remark = rng.choice(SHALLOW_REMARKS) if (status == "reopened" or rng.random() < p["shallow_prob"]) else rng.choice(THOROUGH_REMARKS)
+
+    return {
+        "id": f"GRV-{idx:05d}", "complaint_text": text, "category": p["category"], "ward": ward,
+        "department": p["department"], "date_filed": dt_filed.strftime("%Y-%m-%d"), "date_closed": date_closed,
+        "status": status, "resolution_remark": remark, "citizen_id": citizen_id,
+        "repeat_count": prev_count + (1 if status == "reopened" and prev_count == 0 else 0),
+    }
 
 
 def generate_dataset(output_path: Path, count: int = TOTAL_COMPLAINTS) -> int:
     rng = random.Random(SEED)
     output_path.parent.mkdir(parents=True, exist_ok=True)
+    ward_citizens = {w: [f"CIT-{i:04d}" for i in range(wi * 60 + 1, (wi + 1) * 60 + 1)] for wi, w in enumerate(WARD_METADATA)}
+    repeat_citizens = {p["key"]: [f"CIT-R{i:03d}" for i in range(pi * 25 + 1, (pi + 1) * 25 + 1)] for pi, p in enumerate(PATTERNS)}
 
-    # Create pool of citizens per ward so repeat filings are realistic
-    ward_citizens = {
-        ward: [f"CIT-{idx:04d}" for idx in range(w_i * 60 + 1, (w_i + 1) * 60 + 1)]
-        for w_i, ward in enumerate(WARD_METADATA.keys())
-    }
-    repeat_citizens_by_pattern = {
-        p["key"]: [f"CIT-R{i:03d}" for i in range(p_i * 25 + 1, (p_i + 1) * 25 + 1)]
-        for p_i, p in enumerate(PATTERNS)
-    }
-
-    rows = []
-    # Track how many times each citizen filed in same pattern for repeat_count
-    citizen_pattern_counts = {}
-
-    raw_items = []
-    for p in PATTERNS:
-        for _ in range(p["count"]):
-            dt = _pick_date_for_pattern(rng, p)
-            raw_items.append((dt, p))
-
-    # Adjust exact count if needed
+    raw_items = [( _pick_date_for_pattern(rng, p), p ) for p in PATTERNS for _ in range(p["count"])]
     while len(raw_items) < count:
         p = rng.choice(PATTERNS)
         raw_items.append((_pick_date_for_pattern(rng, p), p))
-    raw_items = raw_items[:count]
+    raw_items = sorted(raw_items[:count], key=lambda x: x[0])
 
-    # Sort chronologically so IDs and repeat_counts are ordered naturally
-    raw_items.sort(key=lambda x: x[0])
-
-    for idx, (dt_filed, p) in enumerate(raw_items, start=1):
-        if rng.random() < 0.88:
-            ward = rng.choice(p["wards"])
-        else:
-            ward = rng.choice(p["secondary_wards"])
-
-        if rng.random() < p["repeat_citizen_prob"]:
-            citizen_id = rng.choice(repeat_citizens_by_pattern[p["key"]])
-        else:
-            citizen_id = rng.choice(ward_citizens[ward])
-
-        cp_key = (citizen_id, p["key"])
-        prev_count = citizen_pattern_counts.get(cp_key, 0)
-        citizen_pattern_counts[cp_key] = prev_count + 1
-
-        weekday_name = dt_filed.strftime("%A")
-        landmark = rng.choice(LANDMARKS)
-        days_waiting = rng.randint(4, 18) if p["key"] != "pension_bottleneck" else rng.randint(35, 130)
-
-        template = rng.choice(p["templates"])
-        text = template.format(
-            ward=ward,
-            landmark=landmark,
-            weekday=weekday_name,
-            days=days_waiting,
-        )
-
-        # Determine status & dates
-        days_since_filed = (END_DATE - dt_filed).days
-        r_status = rng.random()
-        if days_since_filed <= 4 and rng.random() < 0.55:
-            status = "open"
-        elif r_status < p["open_prob"]:
-            status = "open"
-        elif r_status < p["open_prob"] + p["reopen_prob"]:
-            status = "reopened"
-        else:
-            status = "closed"
-
-        if status == "open":
-            date_closed = ""
-            resolution_remark = rng.choice(["", "assigned to junior engineer", "inspection scheduled"])
-        else:
-            resolve_days = rng.randint(1, min(14, max(1, days_since_filed)))
-            dt_closed = min(END_DATE, dt_filed + timedelta(days=resolve_days))
-            date_closed = dt_closed.strftime("%Y-%m-%d")
-            if status == "reopened" or rng.random() < p["shallow_prob"]:
-                resolution_remark = rng.choice(SHALLOW_REMARKS)
-            else:
-                resolution_remark = rng.choice(THOROUGH_REMARKS)
-
-        repeat_count = prev_count + (1 if status == "reopened" and prev_count == 0 else 0)
-
-        rows.append(
-            {
-                "id": f"GRV-{idx:05d}",
-                "complaint_text": text,
-                "category": p["category"],
-                "ward": ward,
-                "department": p["department"],
-                "date_filed": dt_filed.strftime("%Y-%m-%d"),
-                "date_closed": date_closed,
-                "status": status,
-                "resolution_remark": resolution_remark,
-                "citizen_id": citizen_id,
-                "repeat_count": repeat_count,
-            }
-        )
-
-    fieldnames = [
-        "id",
-        "complaint_text",
-        "category",
-        "ward",
-        "department",
-        "date_filed",
-        "date_closed",
-        "status",
-        "resolution_remark",
-        "citizen_id",
-        "repeat_count",
+    citizen_counts: dict = {}
+    rows = [
+        _build_complaint_row(rng, idx, dt, p, ward_citizens, repeat_citizens, citizen_counts)
+        for idx, (dt, p) in enumerate(raw_items, start=1)
     ]
+    fieldnames = ["id", "complaint_text", "category", "ward", "department", "date_filed", "date_closed", "status", "resolution_remark", "citizen_id", "repeat_count"]
     with output_path.open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(rows)
-
     return len(rows)
 
 

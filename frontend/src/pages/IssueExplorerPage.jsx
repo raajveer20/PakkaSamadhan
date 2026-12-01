@@ -14,6 +14,7 @@ import { ConfidenceBadge, SeverityBadge, StatusBadge } from "../components/Badge
 import ChartWithTable from "../components/ChartWithTable";
 import { EmptyState, ErrorState, LoadingState } from "../components/StateBox";
 import { CHART_AXIS_TICK_SM, CHART_TOOLTIP_STYLE } from "../constants/chartTheme";
+import { ClusterListItemShape } from "../constants/propTypes";
 
 export default function IssueExplorerPage({
   clusters,
@@ -349,7 +350,7 @@ export default function IssueExplorerPage({
 }
 
 IssueExplorerPage.propTypes = {
-  clusters: PropTypes.arrayOf(PropTypes.object),
+  clusters: PropTypes.arrayOf(ClusterListItemShape),
   selectedClusterId: PropTypes.number,
   onSelectCluster: PropTypes.func.isRequired,
   loading: PropTypes.bool,

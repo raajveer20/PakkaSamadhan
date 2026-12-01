@@ -14,6 +14,7 @@ import { AlertTriangle, AlertCircle, CheckCircle2 } from "lucide-react";
 import ChartWithTable from "../components/ChartWithTable";
 import { EmptyState, ErrorState, LoadingState } from "../components/StateBox";
 import { CHART_AXIS_TICK, CHART_TOOLTIP_STYLE } from "../constants/chartTheme";
+import { DepartmentsDataShape } from "../constants/propTypes";
 
 export default function DepartmentsPage({ departmentsData, loading, error, onRetry }) {
   if (loading) return <LoadingState message="Auditing department closure quality..." />;
@@ -46,7 +47,12 @@ export default function DepartmentsPage({ departmentsData, loading, error, onRet
             { key: "reopen_rate", label: "Reopen %" },
             { key: "repeat_rate", label: "Repeat %" },
           ]}
-          rows={depts}
+          rows={depts.map((d) => ({
+            department: d.department,
+            shallow_closure_rate: d.shallow_closure_rate,
+            reopen_rate: d.reopen_rate,
+            repeat_rate: d.repeat_rate,
+          }))}
           height={300}
         >
           <ResponsiveContainer>
@@ -165,7 +171,7 @@ export default function DepartmentsPage({ departmentsData, loading, error, onRet
 }
 
 DepartmentsPage.propTypes = {
-  departmentsData: PropTypes.object,
+  departmentsData: DepartmentsDataShape,
   loading: PropTypes.bool,
   error: PropTypes.string,
   onRetry: PropTypes.func.isRequired,

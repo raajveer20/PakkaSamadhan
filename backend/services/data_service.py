@@ -1,16 +1,16 @@
 import hashlib
 from pathlib import Path
 import re
-from typing import Tuple, Dict, Any
+from typing import Dict, Tuple
 import pandas as pd
 
 from app.config import settings
+from app.domain_types import WardGeo
 from scripts.seed_data import generate_dataset
 
 _CONTROL_CHAR_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 
-# Spatial layout for the 12 municipal wards (both Leaflet lat/lng and 3x4 ward grid)
-WARD_GEO: Dict[str, Dict[str, Any]] = {
+WARD_GEO: Dict[str, WardGeo] = {
     "Ward 01": {"zone": "North Zone", "lat": 28.648, "lng": 77.185, "grid_row": 0, "grid_col": 0},
     "Ward 02": {"zone": "North Zone", "lat": 28.649, "lng": 77.210, "grid_row": 0, "grid_col": 1},
     "Ward 09": {"zone": "North Zone", "lat": 28.647, "lng": 77.235, "grid_row": 0, "grid_col": 2},
@@ -47,7 +47,7 @@ def sanitize_cell_text(value: str, max_len: int = 2000) -> str:
     return cleaned
 
 
-def get_ward_geo(ward_name: str, index: int = 0) -> Dict[str, Any]:
+def get_ward_geo(ward_name: str, index: int = 0) -> WardGeo:
     """Look up ward spatial coordinates and grid position, with deterministic fallback."""
     if ward_name in WARD_GEO:
         return WARD_GEO[ward_name]
@@ -71,11 +71,7 @@ def get_active_csv_path(use_seed: bool = False) -> Path:
     return settings.DATA_PATH
 
 
-def normalize_dataframe(df: pd.DataFrame, enforce_row_limit: bool = False) -> pd.DataFrame:
-    """Validate required columns, sanitize text fields, anonymize citizen IDs, and parse dates."""
-    df = df.copy()
-    df.columns = [str(c).strip().lower() for c in df.columns]
-
+def _fill_missing_columns(df: pd.DataFrame) -> pd.DataFrame:
     if "complaint_text" not in df.columns:
         for alt in ["text", "description", "grievance", "complaint", "details"]:
             if alt in df.columns:
@@ -84,31 +80,33 @@ def normalize_dataframe(df: pd.DataFrame, enforce_row_limit: bool = False) -> pd
     if "complaint_text" not in df.columns:
         raise ValueError("CSV must contain a 'complaint_text' column.")
 
+    n = len(df)
+    defaults: Dict[str, object] = {
+        "id": [f"GRV-{i:05d}" for i in range(1, n + 1)],
+        "category": "General",
+        "ward": "Ward 01",
+        "department": "General Administration",
+        "date_filed": pd.Timestamp.today().strftime("%Y-%m-%d"),
+        "date_closed": "",
+        "status": "open",
+        "resolution_remark": "",
+        "citizen_id": [f"CIT-{i:04d}" for i in range(1, n + 1)],
+        "repeat_count": 0,
+    }
+    for col, val in defaults.items():
+        if col not in df.columns:
+            df[col] = val
+    return df
+
+
+def normalize_dataframe(df: pd.DataFrame, enforce_row_limit: bool = False) -> pd.DataFrame:
+    """Validate required columns, sanitize text fields, anonymize citizen IDs, and parse dates."""
+    df = df.copy()
+    df.columns = [str(c).strip().lower() for c in df.columns]
     if enforce_row_limit and len(df) > settings.MAX_UPLOAD_ROWS:
         raise ValueError(f"CSV exceeds maximum supported row limit ({settings.MAX_UPLOAD_ROWS}).")
 
-    n = len(df)
-    if "id" not in df.columns:
-        df["id"] = [f"GRV-{i:05d}" for i in range(1, n + 1)]
-    if "category" not in df.columns:
-        df["category"] = "General"
-    if "ward" not in df.columns:
-        df["ward"] = "Ward 01"
-    if "department" not in df.columns:
-        df["department"] = "General Administration"
-    if "date_filed" not in df.columns:
-        df["date_filed"] = pd.Timestamp.today().strftime("%Y-%m-%d")
-    if "date_closed" not in df.columns:
-        df["date_closed"] = ""
-    if "status" not in df.columns:
-        df["status"] = "open"
-    if "resolution_remark" not in df.columns:
-        df["resolution_remark"] = ""
-    if "citizen_id" not in df.columns:
-        df["citizen_id"] = [f"CIT-{i:04d}" for i in range(1, n + 1)]
-    if "repeat_count" not in df.columns:
-        df["repeat_count"] = 0
-
+    df = _fill_missing_columns(df)
     df["complaint_text"] = df["complaint_text"].fillna("").astype(str).apply(
         lambda v: sanitize_cell_text(v, settings.MAX_COMPLAINT_TEXT_LEN)
     )
@@ -121,11 +119,8 @@ def normalize_dataframe(df: pd.DataFrame, enforce_row_limit: bool = False) -> pd
     df["status"] = df["status"].str.lower().replace({"": "open"})
     df["repeat_count"] = pd.to_numeric(df["repeat_count"], errors="coerce").fillna(0).astype(int)
 
-    df["date_filed_dt"] = pd.to_datetime(df["date_filed"], errors="coerce")
-    fallback_dt = pd.Timestamp("2026-06-01")
-    df["date_filed_dt"] = df["date_filed_dt"].fillna(fallback_dt)
+    df["date_filed_dt"] = pd.to_datetime(df["date_filed"], errors="coerce").fillna(pd.Timestamp("2026-06-01"))
     df["date_filed"] = df["date_filed_dt"].dt.strftime("%Y-%m-%d")
-
     df["date_closed_dt"] = pd.to_datetime(df["date_closed"], errors="coerce")
     return df
 

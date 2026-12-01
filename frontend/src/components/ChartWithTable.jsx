@@ -91,7 +91,7 @@ ChartWithTable.propTypes = {
       label: PropTypes.string.isRequired,
     })
   ),
-  rows: PropTypes.arrayOf(PropTypes.object),
+  rows: PropTypes.arrayOf(PropTypes.objectOf(PropTypes.oneOfType([PropTypes.string, PropTypes.number]))),
   height: PropTypes.number,
   children: PropTypes.node.isRequired,
 };

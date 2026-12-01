@@ -7,9 +7,10 @@
       "issue_title": "Post-Rain Streetlight Feeder Short-Circuits",
       "root_cause": "Unsealed underground junction boxes and degraded cable insulation along road corridors in Ward 10, Ward 06 allow rainwater seepage, tripping MCBs after every rainfall episode.",
       "evidence": [
-        "306 complaints tightly correlated with rain/drizzle events.",
-        "Concentrated heavily in Ward 10, Ward 06 (38.1% reopen rate).",
-        "Repeated closures using shallow remarks (resolved, rectified temporarily) without waterproofing junction boxes."
+        "306 semantically similar complaints detected in this cluster.",
+        "Temporal pattern: Steady recurring baseline throughout the 12-month window.",
+        "51.6% shallow closures (resolved, rectified temporarily) driving 38.1% reopen and 58.5% repeat rates.",
+        "Primary concentration in Ward 10, Ward 06, Ward 11."
       ],
       "confidence": "high",
       "affected_wards": [
@@ -31,11 +32,12 @@
     },
     "1": {
       "issue_title": "Main Sewer Trunk Siltation & Construction Debris Blockage",
-      "root_cause": "Accumulated construction debris and silt inside the main drainage trunk serving Ward 03, Ward 12 is causing rapid sewage backflow. Superficial manual rodding clears flow for only 48 hours.",
+      "root_cause": "Accumulated construction debris and silt inside the main drainage trunk serving Ward 03, Ward 12 causes rapid sewage backflow. Superficial manual rodding clears flow for only 48 hours.",
       "evidence": [
-        "280 drainage overflow complaints with Sharp recent surge: 56 complaints in last 14 days vs 10.9 baseline.",
-        "44.2% reopen rate and 47.5% shallow closures.",
-        "Severe spatial clustering in Ward 03, Ward 12."
+        "280 semantically similar complaints detected in this cluster.",
+        "Temporal pattern: Sharp recent surge: 56 complaints in last 14 days vs 10.9 baseline.",
+        "47.5% shallow closures (attended by field staff, action taken) driving 44.2% reopen and 61.8% repeat rates.",
+        "Primary concentration in Ward 03, Ward 12, Ward 11."
       ],
       "confidence": "high",
       "affected_wards": [
@@ -57,11 +59,12 @@
     },
     "2": {
       "issue_title": "Scheduled Monday/Thursday Solid Waste Collection Breakdown",
-      "root_cause": "Chronic route gaps on Mondays and Thursdays across Ward 09, Ward 02, Ward 05 due to overlapping compactor maintenance schedules and unstaffed beat shifts. Tickets are marked resolved after ad-hoc clearance without fixing the recurring weekday roster deficit.",
+      "root_cause": "Chronic route gaps on Mondays and Thursdays across Ward 09, Ward 02, Ward 05 due to overlapping compactor maintenance schedules and unstaffed beat shifts. Tickets are closed after ad-hoc clearance without fixing the roster deficit.",
       "evidence": [
-        "217 complaints citing missed door-to-door garbage vans and overflowing bins.",
+        "217 semantically similar complaints detected in this cluster.",
         "Temporal pattern: 76% of complaints occur on Thursday and Monday; Sharp recent surge: 24 complaints in last 14 days vs 8.4 baseline.",
-        "56.7% repeat complaint rate with 49.4% shallow closures."
+        "49.4% shallow closures (forwarded to department, rectified temporarily) driving 39.2% reopen and 56.7% repeat rates.",
+        "Primary concentration in Ward 09, Ward 02, Ward 05."
       ],
       "confidence": "high",
       "affected_wards": [
@@ -86,8 +89,10 @@
       "issue_title": "Welfare & Pension Document Verification Bottleneck",
       "root_cause": "Centralized stage-2 document verification backlog and officer unavailability cause approved ward-level KYC files to stall indefinitely, prompting citizens to refile multiple times.",
       "evidence": [
-        "Highest repeat-filing rate (69.1%) and 58.6% reopen rate across Ward 01, Ward 05, Ward 03.",
-        "56.2% of closed tickets carry shallow remarks like 'forwarded' or 'matter closed' without disbursement confirmation."
+        "175 semantically similar complaints detected in this cluster.",
+        "Temporal pattern: Spike episodes recur roughly every ~19 days.",
+        "56.2% shallow closures (resolved, rectified temporarily) driving 58.6% reopen and 69.1% repeat rates.",
+        "Primary concentration in Ward 01, Ward 05, Ward 03."
       ],
       "confidence": "high",
       "affected_wards": [
@@ -109,12 +114,12 @@
     },
     "4": {
       "issue_title": "Recurring Low Water Pressure & Tri-Weekly Pump Failures",
-      "root_cause": "Aging feeder pipeline leaks combined with repeated booster pump starter/relay failures in Ward 04, Ward 07. Field teams perform temporary pump restarts and close tickets superficially without replacing corroded valves or worn pump starters, causing failures to recur roughly every 3 weeks.",
+      "root_cause": "Aging feeder pipeline leaks combined with repeated booster pump starter/relay failures in Ward 04, Ward 07. Field teams perform temporary pump restarts and close tickets superficially without replacing corroded valves or worn starters.",
       "evidence": [
-        "155 complaints clustered around water pressure drops and pump trips.",
+        "155 semantically similar complaints detected in this cluster.",
         "Temporal pattern: Spike episodes recur roughly every ~20 days.",
-        "60.0% of closures use generic remarks (resolved, forwarded to department), driving a 54.1% reopen rate.",
-        "Hotspot concentration in Ward 04, Ward 07, Ward 08."
+        "60.0% shallow closures (resolved, forwarded to department) driving 54.1% reopen and 80.0% repeat rates.",
+        "Primary concentration in Ward 04, Ward 07, Ward 08."
       ],
       "confidence": "high",
       "affected_wards": [
@@ -137,12 +142,12 @@
     },
     "5": {
       "issue_title": "Recurring Low Water Pressure & Tri-Weekly Pump Failures",
-      "root_cause": "Aging feeder pipeline leaks combined with repeated booster pump starter/relay failures in Ward 07, Ward 04. Field teams perform temporary pump restarts and close tickets superficially without replacing corroded valves or worn pump starters, causing failures to recur roughly every 3 weeks.",
+      "root_cause": "Aging feeder pipeline leaks combined with repeated booster pump starter/relay failures in Ward 07, Ward 04. Field teams perform temporary pump restarts and close tickets superficially without replacing corroded valves or worn starters.",
       "evidence": [
-        "125 complaints clustered around water pressure drops and pump trips.",
+        "125 semantically similar complaints detected in this cluster.",
         "Temporal pattern: Spike episodes recur roughly every ~17 days.",
-        "56.1% of closures use generic remarks (resolved, matter closed), driving a 40.2% reopen rate.",
-        "Hotspot concentration in Ward 07, Ward 04, Ward 05."
+        "56.1% shallow closures (resolved, matter closed) driving 40.2% reopen and 70.4% repeat rates.",
+        "Primary concentration in Ward 07, Ward 04, Ward 05."
       ],
       "confidence": "high",
       "affected_wards": [
@@ -166,12 +171,12 @@
     },
     "6": {
       "issue_title": "Recurring Low Water Pressure & Tri-Weekly Pump Failures",
-      "root_cause": "Aging feeder pipeline leaks combined with repeated booster pump starter/relay failures in Ward 08, Ward 07. Field teams perform temporary pump restarts and close tickets superficially without replacing corroded valves or worn pump starters, causing failures to recur roughly every 3 weeks.",
+      "root_cause": "Aging feeder pipeline leaks combined with repeated booster pump starter/relay failures in Ward 08, Ward 07. Field teams perform temporary pump restarts and close tickets superficially without replacing corroded valves or worn starters.",
       "evidence": [
-        "121 complaints clustered around water pressure drops and pump trips.",
+        "121 semantically similar complaints detected in this cluster.",
         "Temporal pattern: Steady recurring baseline throughout the 12-month window.",
-        "52.4% of closures use generic remarks (resolved, attended by field staff), driving a 34.3% reopen rate.",
-        "Hotspot concentration in Ward 08, Ward 07, Ward 04."
+        "52.4% shallow closures (resolved, attended by field staff) driving 34.3% reopen and 57.9% repeat rates.",
+        "Primary concentration in Ward 08, Ward 07, Ward 04."
       ],
       "confidence": "high",
       "affected_wards": [
@@ -195,11 +200,12 @@
     },
     "7": {
       "issue_title": "Main Sewer Trunk Siltation & Construction Debris Blockage",
-      "root_cause": "Accumulated construction debris and silt inside the main drainage trunk serving Ward 12, Ward 01 is causing rapid sewage backflow. Superficial manual rodding clears flow for only 48 hours.",
+      "root_cause": "Accumulated construction debris and silt inside the main drainage trunk serving Ward 12, Ward 01 causes rapid sewage backflow. Superficial manual rodding clears flow for only 48 hours.",
       "evidence": [
-        "70 drainage overflow complaints with Sharp recent surge: 6 complaints in last 14 days vs 2.8 baseline.",
-        "50.9% reopen rate and 50.9% shallow closures.",
-        "Severe spatial clustering in Ward 12, Ward 01."
+        "70 semantically similar complaints detected in this cluster.",
+        "Temporal pattern: Sharp recent surge: 6 complaints in last 14 days vs 2.8 baseline.",
+        "50.9% shallow closures (attended by field staff, issue resolved) driving 50.9% reopen and 57.1% repeat rates.",
+        "Primary concentration in Ward 12, Ward 01, Ward 03."
       ],
       "confidence": "high",
       "affected_wards": [
@@ -223,8 +229,10 @@
       "issue_title": "Evening Peak-Load Transformer Overheating & Phase Imbalance",
       "root_cause": "Unbalanced 3-phase residential load during 7\u201310 PM peak hours in Ward 11, Ward 06 overheats distribution transformers and triggers repeated LT fuse/feeder trips.",
       "evidence": [
-        "51 complaints reporting evening voltage swings and transformer trips.",
-        "Temporal pattern: Steady recurring baseline throughout the 12-month window."
+        "51 semantically similar complaints detected in this cluster.",
+        "Temporal pattern: Steady recurring baseline throughout the 12-month window.",
+        "37.5% shallow closures (rectified temporarily, issue resolved) driving 35.0% reopen and 51.0% repeat rates.",
+        "Primary concentration in Ward 11, Ward 06, Ward 10."
       ],
       "confidence": "medium",
       "affected_wards": [
@@ -853,7 +861,7 @@
       "confidence": "high",
       "severity": "high",
       "trend_direction": "rising",
-      "root_cause_preview": "Accumulated construction debris and silt inside the main drainage trunk serving Ward 03, Ward 12 is causing rapid sewage backflow. Superficial manual roddi..."
+      "root_cause_preview": "Accumulated construction debris and silt inside the main drainage trunk serving Ward 03, Ward 12 causes rapid sewage backflow. Superficial manual rodding c..."
     },
     {
       "id": 2,
@@ -1000,7 +1008,7 @@
       "confidence": "high",
       "severity": "high",
       "trend_direction": "rising",
-      "root_cause_preview": "Accumulated construction debris and silt inside the main drainage trunk serving Ward 12, Ward 01 is causing rapid sewage backflow. Superficial manual roddi..."
+      "root_cause_preview": "Accumulated construction debris and silt inside the main drainage trunk serving Ward 12, Ward 01 causes rapid sewage backflow. Superficial manual rodding c..."
     },
     {
       "id": 8,
@@ -1039,6 +1047,15 @@
       "repeat_rate": 58.5,
       "reopen_rate": 38.1,
       "shallow_closure_rate": 51.6,
+      "root_cause": "Unsealed underground junction boxes and degraded cable insulation along road corridors in Ward 10, Ward 06 allow rainwater seepage, tripping MCBs after every rainfall episode.",
+      "evidence": [
+        "306 semantically similar complaints detected in this cluster.",
+        "Temporal pattern: Steady recurring baseline throughout the 12-month window.",
+        "51.6% shallow closures (resolved, rectified temporarily) driving 38.1% reopen and 58.5% repeat rates.",
+        "Primary concentration in Ward 10, Ward 06, Ward 11."
+      ],
+      "confidence": "high",
+      "severity": "high",
       "affected_wards": [
         "Ward 10",
         "Ward 06",
@@ -1048,14 +1065,6 @@
       "top_departments": [
         "Electrical Maintenance",
         "Public Works"
-      ],
-      "confidence": "high",
-      "severity": "high",
-      "root_cause": "Unsealed underground junction boxes and degraded cable insulation along road corridors in Ward 10, Ward 06 allow rainwater seepage, tripping MCBs after every rainfall episode.",
-      "evidence": [
-        "306 complaints tightly correlated with rain/drizzle events.",
-        "Concentrated heavily in Ward 10, Ward 06 (38.1% reopen rate).",
-        "Repeated closures using shallow remarks (resolved, rectified temporarily) without waterproofing junction boxes."
       ],
       "recommended_actions": [
         "Audit and waterproof-seal all underground feeder junction boxes in Ward 10, Ward 06 using IP68 resin joints.",
@@ -1284,21 +1293,6 @@
           ]
         },
         {
-          "id": "GRV-00699",
-          "complaint_text": "Moisture entering underground streetlight cable in Ward 06, causing frequent post-rain blackouts.",
-          "category": "Streetlights",
-          "ward": "Ward 06",
-          "department": "Electrical Maintenance",
-          "date_filed": "2026-06-12",
-          "date_closed": "2026-06-15",
-          "status": "closed",
-          "resolution_remark": "resolved",
-          "citizen_id": "ANON-a8152213",
-          "repeat_count": 0,
-          "is_repeat": false,
-          "repeat_reasons": []
-        },
-        {
           "id": "GRV-00828",
           "complaint_text": "Dark road near Station Road school after rain shower; lights were fixed last month and failed again.",
           "category": "Streetlights",
@@ -1316,16 +1310,16 @@
           ]
         },
         {
-          "id": "GRV-00598",
-          "complaint_text": "Damaged footpath slabs and uneven road edge near Model Town bus stop.",
-          "category": "Roads & Footpaths",
-          "ward": "Ward 11",
-          "department": "Public Works",
-          "date_filed": "2026-05-15",
-          "date_closed": null,
-          "status": "open",
-          "resolution_remark": "assigned to junior engineer",
-          "citizen_id": "ANON-ae81bd2e",
+          "id": "GRV-00699",
+          "complaint_text": "Moisture entering underground streetlight cable in Ward 06, causing frequent post-rain blackouts.",
+          "category": "Streetlights",
+          "ward": "Ward 06",
+          "department": "Electrical Maintenance",
+          "date_filed": "2026-06-12",
+          "date_closed": "2026-06-15",
+          "status": "closed",
+          "resolution_remark": "resolved",
+          "citizen_id": "ANON-a8152213",
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
@@ -1349,41 +1343,6 @@
           ]
         },
         {
-          "id": "GRV-00669",
-          "complaint_text": "Moisture entering underground streetlight cable in Ward 10, causing frequent post-rain blackouts.",
-          "category": "Streetlights",
-          "ward": "Ward 10",
-          "department": "Electrical Maintenance",
-          "date_filed": "2026-05-31",
-          "date_closed": "2026-06-08",
-          "status": "closed",
-          "resolution_remark": "Deployed backup compactor truck and updated Monday/Thursday beat roster",
-          "citizen_id": "ANON-3b4e6e7c",
-          "repeat_count": 1,
-          "is_repeat": true,
-          "repeat_reasons": [
-            "Repeat count (1)",
-            "Same citizen refiled within 30d"
-          ]
-        },
-        {
-          "id": "GRV-00702",
-          "complaint_text": "Dark road near Station Road school after rain shower; lights were fixed last month and failed again.",
-          "category": "Streetlights",
-          "ward": "Ward 10",
-          "department": "Electrical Maintenance",
-          "date_filed": "2026-06-12",
-          "date_closed": "2026-06-15",
-          "status": "closed",
-          "resolution_remark": "Completed biometric verification and pushed batch to treasury clearance",
-          "citizen_id": "ANON-e3601079",
-          "repeat_count": 1,
-          "is_repeat": true,
-          "repeat_reasons": [
-            "Repeat count (1)"
-          ]
-        },
-        {
           "id": "GRV-00487",
           "complaint_text": "Dark road near Model Town school after rain shower; lights were fixed last month and failed again.",
           "category": "Streetlights",
@@ -1397,42 +1356,6 @@
           "repeat_count": 0,
           "is_repeat": false,
           "repeat_reasons": []
-        },
-        {
-          "id": "GRV-01029",
-          "complaint_text": "Dark road near Old Bus Stand school after rain shower; lights were fixed last month and failed again.",
-          "category": "Streetlights",
-          "ward": "Ward 10",
-          "department": "Electrical Maintenance",
-          "date_filed": "2026-08-27",
-          "date_closed": "2026-09-05",
-          "status": "closed",
-          "resolution_remark": "Completed biometric verification and pushed batch to treasury clearance",
-          "citizen_id": "ANON-552bf669",
-          "repeat_count": 3,
-          "is_repeat": true,
-          "repeat_reasons": [
-            "Repeat count (3)",
-            "Same citizen refiled within 30d"
-          ]
-        },
-        {
-          "id": "GRV-00931",
-          "complaint_text": "Dark road near Ambedkar Park school after rain shower; lights were fixed last month and failed again.",
-          "category": "Streetlights",
-          "ward": "Ward 10",
-          "department": "Electrical Maintenance",
-          "date_filed": "2026-08-02",
-          "date_closed": "2026-08-08",
-          "status": "reopened",
-          "resolution_remark": "resolved",
-          "citizen_id": "ANON-5db3c0b8",
-          "repeat_count": 1,
-          "is_repeat": true,
-          "repeat_reasons": [
-            "Ticket reopened after closure",
-            "Repeat count (1)"
-          ]
         },
         {
           "id": "GRV-00988",
@@ -1451,6 +1374,21 @@
             "Ticket reopened after closure",
             "Repeat count (1)"
           ]
+        },
+        {
+          "id": "GRV-01027",
+          "complaint_text": "Barish ke baad Ward 10 ki saari street lights band ho gayi hain, raat mein pura andhera hai.",
+          "category": "Streetlights",
+          "ward": "Ward 10",
+          "department": "Electrical Maintenance",
+          "date_filed": "2026-08-27",
+          "date_closed": "2026-09-04",
+          "status": "closed",
+          "resolution_remark": "checked and ok",
+          "citizen_id": "ANON-f7b82521",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
         },
         {
           "id": "GRV-00999",
@@ -1487,21 +1425,21 @@
           "repeat_reasons": []
         },
         {
-          "id": "GRV-00878",
+          "id": "GRV-00669",
           "complaint_text": "Moisture entering underground streetlight cable in Ward 10, causing frequent post-rain blackouts.",
           "category": "Streetlights",
           "ward": "Ward 10",
           "department": "Electrical Maintenance",
-          "date_filed": "2026-07-24",
-          "date_closed": "2026-07-27",
-          "status": "reopened",
-          "resolution_remark": "matter closed",
-          "citizen_id": "ANON-b645830d",
+          "date_filed": "2026-05-31",
+          "date_closed": "2026-06-08",
+          "status": "closed",
+          "resolution_remark": "Deployed backup compactor truck and updated Monday/Thursday beat roster",
+          "citizen_id": "ANON-3b4e6e7c",
           "repeat_count": 1,
           "is_repeat": true,
           "repeat_reasons": [
-            "Ticket reopened after closure",
-            "Repeat count (1)"
+            "Repeat count (1)",
+            "Same citizen refiled within 30d"
           ]
         },
         {
@@ -1520,6 +1458,74 @@
           "repeat_reasons": [
             "Repeat count (1)"
           ]
+        },
+        {
+          "id": "GRV-00702",
+          "complaint_text": "Dark road near Station Road school after rain shower; lights were fixed last month and failed again.",
+          "category": "Streetlights",
+          "ward": "Ward 10",
+          "department": "Electrical Maintenance",
+          "date_filed": "2026-06-12",
+          "date_closed": "2026-06-15",
+          "status": "closed",
+          "resolution_remark": "Completed biometric verification and pushed batch to treasury clearance",
+          "citizen_id": "ANON-e3601079",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-00931",
+          "complaint_text": "Dark road near Ambedkar Park school after rain shower; lights were fixed last month and failed again.",
+          "category": "Streetlights",
+          "ward": "Ward 10",
+          "department": "Electrical Maintenance",
+          "date_filed": "2026-08-02",
+          "date_closed": "2026-08-08",
+          "status": "reopened",
+          "resolution_remark": "resolved",
+          "citizen_id": "ANON-5db3c0b8",
+          "repeat_count": 1,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Ticket reopened after closure",
+            "Repeat count (1)"
+          ]
+        },
+        {
+          "id": "GRV-00598",
+          "complaint_text": "Damaged footpath slabs and uneven road edge near Model Town bus stop.",
+          "category": "Roads & Footpaths",
+          "ward": "Ward 11",
+          "department": "Public Works",
+          "date_filed": "2026-05-15",
+          "date_closed": null,
+          "status": "open",
+          "resolution_remark": "assigned to junior engineer",
+          "citizen_id": "ANON-ae81bd2e",
+          "repeat_count": 0,
+          "is_repeat": false,
+          "repeat_reasons": []
+        },
+        {
+          "id": "GRV-01029",
+          "complaint_text": "Dark road near Old Bus Stand school after rain shower; lights were fixed last month and failed again.",
+          "category": "Streetlights",
+          "ward": "Ward 10",
+          "department": "Electrical Maintenance",
+          "date_filed": "2026-08-27",
+          "date_closed": "2026-09-05",
+          "status": "closed",
+          "resolution_remark": "Completed biometric verification and pushed batch to treasury clearance",
+          "citizen_id": "ANON-552bf669",
+          "repeat_count": 3,
+          "is_repeat": true,
+          "repeat_reasons": [
+            "Repeat count (3)",
+            "Same citizen refiled within 30d"
+          ]
         }
       ]
     },
@@ -1533,6 +1539,15 @@
       "repeat_rate": 61.8,
       "reopen_rate": 44.2,
       "shallow_closure_rate": 47.5,
+      "root_cause": "Accumulated construction debris and silt inside the main drainage trunk serving Ward 03, Ward 12 causes rapid sewage backflow. Superficial manual rodding clears flow for only 48 hours.",
+      "evidence": [
+        "280 semantically similar complaints detected in this cluster.",
+        "Temporal pattern: Sharp recent surge: 56 complaints in last 14 days vs 10.9 baseline.",
+        "47.5% shallow closures (attended by field staff, action taken) driving 44.2% reopen and 61.8% repeat rates.",
+        "Primary concentration in Ward 03, Ward 12, Ward 11."
+      ],
+      "confidence": "high",
+      "severity": "high",
       "affected_wards": [
         "Ward 03",
         "Ward 12",
@@ -1542,14 +1557,6 @@
       "top_departments": [
         "Sanitation",
         "Power Distribution"
-      ],
-      "confidence": "high",
-      "severity": "high",
-      "root_cause": "Accumulated construction debris and silt inside the main drainage trunk serving Ward 03, Ward 12 is causing rapid sewage backflow. Superficial manual rodding clears flow for only 48 hours.",
-      "evidence": [
-        "280 drainage overflow complaints with Sharp recent surge: 56 complaints in last 14 days vs 10.9 baseline.",
-        "44.2% reopen rate and 47.5% shallow closures.",
-        "Severe spatial clustering in Ward 03, Ward 12."
       ],
       "recommended_actions": [
         "Deploy high-pressure suction-cum-jetting units to desilt the full trunk line in Ward 03, Ward 12.",
@@ -2020,6 +2027,15 @@
       "repeat_rate": 56.7,
       "reopen_rate": 39.2,
       "shallow_closure_rate": 49.4,
+      "root_cause": "Chronic route gaps on Mondays and Thursdays across Ward 09, Ward 02, Ward 05 due to overlapping compactor maintenance schedules and unstaffed beat shifts. Tickets are closed after ad-hoc clearance without fixing the roster deficit.",
+      "evidence": [
+        "217 semantically similar complaints detected in this cluster.",
+        "Temporal pattern: 76% of complaints occur on Thursday and Monday; Sharp recent surge: 24 complaints in last 14 days vs 8.4 baseline.",
+        "49.4% shallow closures (forwarded to department, rectified temporarily) driving 39.2% reopen and 56.7% repeat rates.",
+        "Primary concentration in Ward 09, Ward 02, Ward 05."
+      ],
+      "confidence": "high",
+      "severity": "high",
       "affected_wards": [
         "Ward 09",
         "Ward 02",
@@ -2029,14 +2045,6 @@
       "top_departments": [
         "Sanitation",
         "Enforcement & Parks"
-      ],
-      "confidence": "high",
-      "severity": "high",
-      "root_cause": "Chronic route gaps on Mondays and Thursdays across Ward 09, Ward 02, Ward 05 due to overlapping compactor maintenance schedules and unstaffed beat shifts. Tickets are marked resolved after ad-hoc clearance without fixing the recurring weekday roster deficit.",
-      "evidence": [
-        "217 complaints citing missed door-to-door garbage vans and overflowing bins.",
-        "Temporal pattern: 76% of complaints occur on Thursday and Monday; Sharp recent surge: 24 complaints in last 14 days vs 8.4 baseline.",
-        "56.7% repeat complaint rate with 49.4% shallow closures."
       ],
       "recommended_actions": [
         "Reassign standby tipper vehicles exclusively to Monday/Thursday morning beats in Ward 09, Ward 02, Ward 05.",
@@ -2510,6 +2518,15 @@
       "repeat_rate": 69.1,
       "reopen_rate": 58.6,
       "shallow_closure_rate": 56.2,
+      "root_cause": "Centralized stage-2 document verification backlog and officer unavailability cause approved ward-level KYC files to stall indefinitely, prompting citizens to refile multiple times.",
+      "evidence": [
+        "175 semantically similar complaints detected in this cluster.",
+        "Temporal pattern: Spike episodes recur roughly every ~19 days.",
+        "56.2% shallow closures (resolved, rectified temporarily) driving 58.6% reopen and 69.1% repeat rates.",
+        "Primary concentration in Ward 01, Ward 05, Ward 03."
+      ],
+      "confidence": "high",
+      "severity": "high",
       "affected_wards": [
         "Ward 01",
         "Ward 05",
@@ -2518,13 +2535,6 @@
       ],
       "top_departments": [
         "Social Welfare"
-      ],
-      "confidence": "high",
-      "severity": "high",
-      "root_cause": "Centralized stage-2 document verification backlog and officer unavailability cause approved ward-level KYC files to stall indefinitely, prompting citizens to refile multiple times.",
-      "evidence": [
-        "Highest repeat-filing rate (69.1%) and 58.6% reopen rate across Ward 01, Ward 05, Ward 03.",
-        "56.2% of closed tickets carry shallow remarks like 'forwarded' or 'matter closed' without disbursement confirmation."
       ],
       "recommended_actions": [
         "Clear the stage-2 verification backlog via a 7-day ward-level verification camp and delegate approval limits.",
@@ -2987,6 +2997,15 @@
       "repeat_rate": 80.0,
       "reopen_rate": 54.1,
       "shallow_closure_rate": 60.0,
+      "root_cause": "Aging feeder pipeline leaks combined with repeated booster pump starter/relay failures in Ward 04, Ward 07. Field teams perform temporary pump restarts and close tickets superficially without replacing corroded valves or worn starters.",
+      "evidence": [
+        "155 semantically similar complaints detected in this cluster.",
+        "Temporal pattern: Spike episodes recur roughly every ~20 days.",
+        "60.0% shallow closures (resolved, forwarded to department) driving 54.1% reopen and 80.0% repeat rates.",
+        "Primary concentration in Ward 04, Ward 07, Ward 08."
+      ],
+      "confidence": "high",
+      "severity": "high",
       "affected_wards": [
         "Ward 04",
         "Ward 07",
@@ -2994,15 +3013,6 @@
       ],
       "top_departments": [
         "Water Works"
-      ],
-      "confidence": "high",
-      "severity": "high",
-      "root_cause": "Aging feeder pipeline leaks combined with repeated booster pump starter/relay failures in Ward 04, Ward 07. Field teams perform temporary pump restarts and close tickets superficially without replacing corroded valves or worn pump starters, causing failures to recur roughly every 3 weeks.",
-      "evidence": [
-        "155 complaints clustered around water pressure drops and pump trips.",
-        "Temporal pattern: Spike episodes recur roughly every ~20 days.",
-        "60.0% of closures use generic remarks (resolved, forwarded to department), driving a 54.1% reopen rate.",
-        "Hotspot concentration in Ward 04, Ward 07, Ward 08."
       ],
       "recommended_actions": [
         "Conduct ultrasonic leak detection & pressure logging along the primary feeder line in Ward 04, Ward 07.",
@@ -3442,6 +3452,15 @@
       "repeat_rate": 70.4,
       "reopen_rate": 40.2,
       "shallow_closure_rate": 56.1,
+      "root_cause": "Aging feeder pipeline leaks combined with repeated booster pump starter/relay failures in Ward 07, Ward 04. Field teams perform temporary pump restarts and close tickets superficially without replacing corroded valves or worn starters.",
+      "evidence": [
+        "125 semantically similar complaints detected in this cluster.",
+        "Temporal pattern: Spike episodes recur roughly every ~17 days.",
+        "56.1% shallow closures (resolved, matter closed) driving 40.2% reopen and 70.4% repeat rates.",
+        "Primary concentration in Ward 07, Ward 04, Ward 05."
+      ],
+      "confidence": "high",
+      "severity": "high",
       "affected_wards": [
         "Ward 07",
         "Ward 04",
@@ -3451,15 +3470,6 @@
       "top_departments": [
         "Water Works",
         "Sanitation"
-      ],
-      "confidence": "high",
-      "severity": "high",
-      "root_cause": "Aging feeder pipeline leaks combined with repeated booster pump starter/relay failures in Ward 07, Ward 04. Field teams perform temporary pump restarts and close tickets superficially without replacing corroded valves or worn pump starters, causing failures to recur roughly every 3 weeks.",
-      "evidence": [
-        "125 complaints clustered around water pressure drops and pump trips.",
-        "Temporal pattern: Spike episodes recur roughly every ~17 days.",
-        "56.1% of closures use generic remarks (resolved, matter closed), driving a 40.2% reopen rate.",
-        "Hotspot concentration in Ward 07, Ward 04, Ward 05."
       ],
       "recommended_actions": [
         "Conduct ultrasonic leak detection & pressure logging along the primary feeder line in Ward 07, Ward 04.",
@@ -3950,6 +3960,15 @@
       "repeat_rate": 57.9,
       "reopen_rate": 34.3,
       "shallow_closure_rate": 52.4,
+      "root_cause": "Aging feeder pipeline leaks combined with repeated booster pump starter/relay failures in Ward 08, Ward 07. Field teams perform temporary pump restarts and close tickets superficially without replacing corroded valves or worn starters.",
+      "evidence": [
+        "121 semantically similar complaints detected in this cluster.",
+        "Temporal pattern: Steady recurring baseline throughout the 12-month window.",
+        "52.4% shallow closures (resolved, attended by field staff) driving 34.3% reopen and 57.9% repeat rates.",
+        "Primary concentration in Ward 08, Ward 07, Ward 04."
+      ],
+      "confidence": "high",
+      "severity": "high",
       "affected_wards": [
         "Ward 08",
         "Ward 07",
@@ -3959,15 +3978,6 @@
       "top_departments": [
         "Water Works",
         "Public Works"
-      ],
-      "confidence": "high",
-      "severity": "high",
-      "root_cause": "Aging feeder pipeline leaks combined with repeated booster pump starter/relay failures in Ward 08, Ward 07. Field teams perform temporary pump restarts and close tickets superficially without replacing corroded valves or worn pump starters, causing failures to recur roughly every 3 weeks.",
-      "evidence": [
-        "121 complaints clustered around water pressure drops and pump trips.",
-        "Temporal pattern: Steady recurring baseline throughout the 12-month window.",
-        "52.4% of closures use generic remarks (resolved, attended by field staff), driving a 34.3% reopen rate.",
-        "Hotspot concentration in Ward 08, Ward 07, Ward 04."
       ],
       "recommended_actions": [
         "Conduct ultrasonic leak detection & pressure logging along the primary feeder line in Ward 08, Ward 07.",
@@ -4427,6 +4437,15 @@
       "repeat_rate": 57.1,
       "reopen_rate": 50.9,
       "shallow_closure_rate": 50.9,
+      "root_cause": "Accumulated construction debris and silt inside the main drainage trunk serving Ward 12, Ward 01 causes rapid sewage backflow. Superficial manual rodding clears flow for only 48 hours.",
+      "evidence": [
+        "70 semantically similar complaints detected in this cluster.",
+        "Temporal pattern: Sharp recent surge: 6 complaints in last 14 days vs 2.8 baseline.",
+        "50.9% shallow closures (attended by field staff, issue resolved) driving 50.9% reopen and 57.1% repeat rates.",
+        "Primary concentration in Ward 12, Ward 01, Ward 03."
+      ],
+      "confidence": "high",
+      "severity": "high",
       "affected_wards": [
         "Ward 12",
         "Ward 01",
@@ -4436,14 +4455,6 @@
       "top_departments": [
         "Public Works",
         "Sanitation"
-      ],
-      "confidence": "high",
-      "severity": "high",
-      "root_cause": "Accumulated construction debris and silt inside the main drainage trunk serving Ward 12, Ward 01 is causing rapid sewage backflow. Superficial manual rodding clears flow for only 48 hours.",
-      "evidence": [
-        "70 drainage overflow complaints with Sharp recent surge: 6 complaints in last 14 days vs 2.8 baseline.",
-        "50.9% reopen rate and 50.9% shallow closures.",
-        "Severe spatial clustering in Ward 12, Ward 01."
       ],
       "recommended_actions": [
         "Deploy high-pressure suction-cum-jetting units to desilt the full trunk line in Ward 12, Ward 01.",
@@ -4906,6 +4917,15 @@
       "repeat_rate": 51.0,
       "reopen_rate": 35.0,
       "shallow_closure_rate": 37.5,
+      "root_cause": "Unbalanced 3-phase residential load during 7\u201310 PM peak hours in Ward 11, Ward 06 overheats distribution transformers and triggers repeated LT fuse/feeder trips.",
+      "evidence": [
+        "51 semantically similar complaints detected in this cluster.",
+        "Temporal pattern: Steady recurring baseline throughout the 12-month window.",
+        "37.5% shallow closures (rectified temporarily, issue resolved) driving 35.0% reopen and 51.0% repeat rates.",
+        "Primary concentration in Ward 11, Ward 06, Ward 10."
+      ],
+      "confidence": "medium",
+      "severity": "high",
       "affected_wards": [
         "Ward 11",
         "Ward 06",
@@ -4915,13 +4935,6 @@
       "top_departments": [
         "Power Distribution",
         "Electrical Maintenance"
-      ],
-      "confidence": "medium",
-      "severity": "high",
-      "root_cause": "Unbalanced 3-phase residential load during 7\u201310 PM peak hours in Ward 11, Ward 06 overheats distribution transformers and triggers repeated LT fuse/feeder trips.",
-      "evidence": [
-        "51 complaints reporting evening voltage swings and transformer trips.",
-        "Temporal pattern: Steady recurring baseline throughout the 12-month window."
       ],
       "recommended_actions": [
         "Perform phase-load balancing across LT feeders and upgrade undersized transformer jumpers in Ward 11, Ward 06.",

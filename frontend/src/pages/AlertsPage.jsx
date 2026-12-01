@@ -13,6 +13,7 @@ import { SeverityBadge } from "../components/Badges";
 import ChartWithTable from "../components/ChartWithTable";
 import { EmptyState, ErrorState, LoadingState } from "../components/StateBox";
 import { CHART_AXIS_TICK_SM, CHART_TOOLTIP_STYLE } from "../constants/chartTheme";
+import { AlertsDataShape } from "../constants/propTypes";
 
 export default function AlertsPage({ alertsData, loading, error, onRetry, onOpenCluster }) {
   if (loading) return <LoadingState message="Evaluating weekly baseline z-scores..." />;
@@ -144,7 +145,7 @@ export default function AlertsPage({ alertsData, loading, error, onRetry, onOpen
 }
 
 AlertsPage.propTypes = {
-  alertsData: PropTypes.object,
+  alertsData: AlertsDataShape,
   loading: PropTypes.bool,
   error: PropTypes.string,
   onRetry: PropTypes.func.isRequired,

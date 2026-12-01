@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from "react";
 import PropTypes from "prop-types";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
+import { WardHotspotShape } from "../constants/propTypes";
 
 export default function WardLeafletMap({ wards = [], selectedWard, onSelectWard }) {
   const containerRef = useRef(null);
@@ -94,7 +95,7 @@ export default function WardLeafletMap({ wards = [], selectedWard, onSelectWard 
 }
 
 WardLeafletMap.propTypes = {
-  wards: PropTypes.arrayOf(PropTypes.object),
+  wards: PropTypes.arrayOf(WardHotspotShape),
   selectedWard: PropTypes.string,
   onSelectWard: PropTypes.func,
 };
